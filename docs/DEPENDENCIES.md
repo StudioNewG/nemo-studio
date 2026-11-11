@@ -26,8 +26,6 @@ Chaque paquet installé dans ce repo a sa ligne ici, ajoutée avant son installa
 | class-variance-authority           | prod | Variantes des composants shadcn                               | 01 Design system | 2026-11-11 |
 | cn                                 | prod | Helper cn() de fusion des classes Tailwind (shadcn)           | 01 Design system | 2026-11-11 |
 | lucide-react                       | prod | Icônes de l'interface (rule icones.md)                        | 01 Design system | 2026-11-11 |
-| shadcn                             | prod | Feuille CSS de base importée par app.css, et CLI              | 01 Design system | 2026-11-11 |
-| tw-animate-css                     | prod | Animations des composants shadcn (menu mobile)                | 01 Design system | 2026-11-11 |
 | @fontsource-variable/space-grotesk | prod | Police des titres, auto-hébergée                              | 01 Design system | 2026-11-11 |
 | @fontsource-variable/inter         | prod | Police du texte, auto-hébergée                                | 01 Design system | 2026-11-11 |
 | @fontsource-variable/geist-mono    | prod | Police des petits labels, auto-hébergée                       | 01 Design system | 2026-11-11 |

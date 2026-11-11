@@ -21,7 +21,12 @@ const to = requiredEnv('CONTACT_TO_EMAIL')
 
 export const POST = createContactHandler({
   isAllowed: async (ip) => (await ratelimit.limit(ip)).success,
-  // Vérifié dans resend 6.38 : send ne lève pas d'erreur, il la renvoie dans `error`.
-  sendEmail: async (email) => (await resend.emails.send({ from, to, ...email })).error === null,
+  // Vérifié dans resend 6.38 : send ne lève pas d'erreur, il la renvoie dans `error`, et ne la
+  // journalise pas hors mode debug. Seul son nom est journalisé, jamais les données du visiteur.
+  sendEmail: async (email) => {
+    const { error } = await resend.emails.send({ from, to, ...email })
+    if (error) console.error('contact : Resend a refusé l’envoi', error.name)
+    return error === null
+  },
   now: () => new Date(),
 })

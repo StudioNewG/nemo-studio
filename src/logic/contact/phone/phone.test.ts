@@ -8,7 +8,10 @@ describe('normalizePhone', () => {
     ['06.12.34.56.78', '0612345678'],
     ['06-12-34-56-78', '0612345678'],
     [' 0612345678 ', '0612345678'],
-  ])('ne garde que les chiffres de « %s »', (typedPhone, normalizedPhone) => {
+    ['+33 6 12 34 56 78', '0612345678'],
+    ['+33612345678', '0612345678'],
+    ['0033 6 12 34 56 78', '0612345678'],
+  ])('ramène « %s » à 10 chiffres', (typedPhone, normalizedPhone) => {
     expect(normalizePhone(typedPhone)).toBe(normalizedPhone)
   })
 })

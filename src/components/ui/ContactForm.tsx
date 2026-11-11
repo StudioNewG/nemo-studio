@@ -113,6 +113,7 @@ export default function ContactForm({
             <Input
               {...fieldProps}
               {...form.register('name')}
+              aria-required
               autoComplete="name"
               maxLength={120}
               placeholder={fields.name.placeholder}
@@ -136,6 +137,7 @@ export default function ContactForm({
               <Input
                 {...fieldProps}
                 {...form.register('phone')}
+                aria-required
                 type="tel"
                 autoComplete="tel"
                 placeholder={fields.phone.placeholder}

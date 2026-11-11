@@ -44,6 +44,12 @@ describe('contactFormSchema', () => {
     expect(errorCodesOf(formWithBlankName)).toEqual({ name: 'required' })
   })
 
+  test('accepte un numéro saisi au format international', () => {
+    const formWithInternationalPhone = { ...completeForm, phone: '+33 6 12 34 56 78' }
+
+    expect(contactFormSchema.parse(formWithInternationalPhone).phone).toBe('0612345678')
+  })
+
   test('exige le téléphone', () => {
     const formWithoutPhone = { ...completeForm, phone: '' }
 
