@@ -6,7 +6,6 @@ export const home = {
       'Restaurant, garage, boutique ou salon, nous créons le site qui vous ressemble et qui vous amène des clients. On en discute d’abord, on construit ensuite.',
     contactCta: { label: 'Parler de mon projet', to: '/#contact' },
     demosCta: { label: 'Voir des exemples', to: '/#exemples' },
-    reassurances: ['Premier échange gratuit', 'Devis sans surprise', 'Un seul interlocuteur'],
     chips: { google: 'Visible sur Google', together: 'Construit avec vous' },
   },
   services: {

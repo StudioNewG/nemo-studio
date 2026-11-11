@@ -32,4 +32,19 @@ export const pages = {
       'Relecture du texte modèle',
     ],
   },
+  automation: {
+    path: '/automatisation',
+    title: 'Automatisation et agents IA · Nemo Studio',
+    description:
+      'Demandes clients, documents, relances, rapports. Nous automatisons une tâche précise de votre activité, avec un devis clair, et vous gardez la main.',
+    pendingConfirmations: [
+      'Domaine de production',
+      'Choix des six automatisations',
+      'Textes des étapes et des garanties',
+      'Numéro de téléphone',
+      'Adresse email',
+      'Horaires de contact',
+      'Image de partage 1200 × 630',
+    ],
+  },
 }

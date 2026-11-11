@@ -1,9 +1,12 @@
 import type { Page, Route } from '@playwright/test'
 
-export async function fillContactForm(page: Page, values: { name: string; phone: string }) {
+export async function fillContactForm(
+  page: Page,
+  values: { name: string; phone: string; businessLabel?: string },
+) {
   const form = page.locator('#contact form')
   await form.getByLabel('Votre nom').fill(values.name)
-  await form.getByLabel('Nom de votre commerce').fill('Chez Lucien')
+  await form.getByLabel(values.businessLabel ?? 'Nom de votre commerce').fill('Chez Lucien')
   await form.getByLabel('Téléphone').fill(values.phone)
   await form.getByLabel('Votre projet').fill('Un site simple avec ma carte et mes horaires.')
 }

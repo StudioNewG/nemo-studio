@@ -1,21 +1,25 @@
 import SectionHeading from '@/components/ui/SectionHeading'
 import StepCard from '@/components/ui/StepCard'
-import { home } from '@/data/home'
 
-export default function MethodSection() {
-  const { method } = home
-
+export default function StepsSection({
+  id,
+  eyebrow,
+  title,
+  subtitle,
+  steps,
+}: {
+  id: string
+  eyebrow: string
+  title: string
+  subtitle: string
+  steps: readonly { title: string; text: string }[]
+}) {
   return (
-    <section id="methode" aria-labelledby="methode-title" className="bg-muted px-5 py-16 lg:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="bg-muted px-5 py-16 lg:py-24">
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:gap-12">
-        <SectionHeading
-          id="methode-title"
-          eyebrow={method.eyebrow}
-          title={method.title}
-          subtitle={method.subtitle}
-        />
+        <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} subtitle={subtitle} />
         <ol className="grid gap-4 md:grid-cols-2 lg:gap-8">
-          {method.steps.map((step, index) => (
+          {steps.map((step, index) => (
             <li key={step.title} className="grid">
               <StepCard number={index + 1} title={step.title} text={step.text} />
             </li>

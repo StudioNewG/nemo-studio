@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test'
 const pages = [
   { path: '/', heading: 'Un site à votre image, pensé avec vous.' },
   { path: '/mentions-legales', heading: 'Mentions légales' },
+  { path: '/automatisation', heading: 'Récupérez les heures perdues chaque semaine.' },
 ]
 
 test.describe('Référencement', () => {
