@@ -24,7 +24,11 @@ export default function ContactSection({
   businessLabel: string
 }) {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-page px-5 py-16 lg:py-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-title"
+      className="bg-page px-5 py-16 lg:section-screen lg:py-24"
+    >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
         <div className="flex flex-col gap-4 lg:w-[380px] lg:gap-5">
           <Eyebrow>{eyebrow}</Eyebrow>

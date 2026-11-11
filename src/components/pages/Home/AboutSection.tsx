@@ -10,7 +10,7 @@ export default function AboutSection() {
     <section
       id="a-propos"
       aria-labelledby="a-propos-title"
-      className="bg-surface px-5 py-16 lg:py-24"
+      className="bg-surface px-5 py-16 lg:section-screen lg:py-24"
     >
       <div className="mx-auto flex max-w-[904px] flex-col gap-6 lg:flex-row lg:items-center lg:gap-12">
         <div className="flex h-[200px] w-40 shrink-0 flex-col items-center justify-center gap-2 rounded-xl bg-accent-soft font-medium text-accent-strong lg:h-[350px] lg:w-[280px]">

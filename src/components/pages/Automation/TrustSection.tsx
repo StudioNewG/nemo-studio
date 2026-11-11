@@ -18,7 +18,7 @@ export default function TrustSection() {
     <section
       id="garanties"
       aria-labelledby="garanties-title"
-      className="bg-page px-5 py-16 lg:py-24"
+      className="bg-page px-5 py-16 lg:section-screen lg:py-24"
     >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
         <div className="flex flex-col gap-3 lg:w-[380px] lg:gap-5">
