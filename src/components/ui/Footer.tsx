@@ -4,6 +4,7 @@ import Logo from '@/components/ui/Logo'
 import { contact } from '@/data/contact'
 import { footer } from '@/data/footer'
 import { navigation } from '@/data/navigation'
+import { site } from '@/data/site'
 
 const columnHeadingClassName = 'font-mono text-eyebrow font-medium text-on-inverse-muted uppercase'
 
@@ -42,7 +43,7 @@ export default function Footer() {
                     {contact.email.label}
                   </a>
                 </li>
-                <li>{contact.area}</li>
+                <li>{site.area}</li>
               </ul>
             </div>
           </div>

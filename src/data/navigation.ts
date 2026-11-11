@@ -8,7 +8,6 @@ export const navigation = {
     { label: 'Automatisation', to: '/automatisation' },
   ],
   quoteCta: { label: 'Demander un devis', to: '/#contact' },
-  callCta: 'Appeler',
   homeLabel: 'Nemo Studio, accueil',
   mainLabel: 'Navigation principale',
   menuTitle: 'Menu',

@@ -1,6 +1,7 @@
+import { cn } from 'cn'
 import { Link } from 'react-router'
 
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import Logo from '@/components/ui/Logo'
 import MobileMenu from '@/components/ui/MobileMenu'
 import { navigation } from '@/data/navigation'
@@ -23,13 +24,9 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <Button
-          className="hidden lg:inline-flex"
-          nativeButton={false}
-          render={<Link to={navigation.quoteCta.to} />}
-        >
+        <Link to={navigation.quoteCta.to} className={cn(buttonVariants(), 'hidden lg:inline-flex')}>
           {navigation.quoteCta.label}
-        </Button>
+        </Link>
         <div className="lg:hidden">
           <MobileMenu />
         </div>

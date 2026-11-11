@@ -3,11 +3,17 @@ import { renderToString } from 'react-dom/server'
 import { StaticRouterProvider, createStaticHandler, createStaticRouter } from 'react-router'
 
 import { routes } from '@/App'
+import { pages } from '@/data/pages'
+import { site } from '@/data/site'
 import { localAssetPaths } from '@/logic/prerender/assets/assets'
 import { buildDocument } from '@/logic/prerender/document/document'
 import { pageFileName } from '@/logic/prerender/fileName/fileName'
+import { isIndexable } from '@/logic/seo/indexability/indexability'
+import { buildLlmsTxt } from '@/logic/seo/llms/llms'
+import { buildRobotsTxt } from '@/logic/seo/robots/robots'
+import { buildSitemap } from '@/logic/seo/sitemap/sitemap'
 
-const pagePaths = ['/']
+const prerenderedPages = Object.values(pages)
 
 const handler = createStaticHandler(routes)
 
@@ -25,18 +31,30 @@ async function renderPage(template: string, path: string, isHydrated: boolean): 
 }
 
 export async function prerender(template: string) {
-  const pages = await Promise.all(
-    pagePaths.map(async (path) => ({
-      fileName: pageFileName(path),
-      content: await renderPage(template, path, true),
+  const htmlFiles = await Promise.all(
+    prerenderedPages.map(async (page) => ({
+      fileName: pageFileName(page.path),
+      content: await renderPage(template, page.path, true),
     })),
   )
   // 404.html sert pour n'importe quelle adresse, il ne peut donc pas être hydraté.
-  const notFound = { fileName: '404.html', content: await renderPage(template, '/404', false) }
-  const files = [...pages, notFound]
+  htmlFiles.push({ fileName: '404.html', content: await renderPage(template, '/404', false) })
+
+  const indexablePages = prerenderedPages.filter(isIndexable)
 
   return {
-    files,
-    assetPaths: [...new Set(files.flatMap((file) => localAssetPaths(file.content)))],
+    files: [
+      ...htmlFiles,
+      {
+        fileName: 'sitemap.xml',
+        content: buildSitemap(
+          site.url,
+          indexablePages.map((page) => page.path),
+        ),
+      },
+      { fileName: 'robots.txt', content: buildRobotsTxt(site.url) },
+      { fileName: 'llms.txt', content: buildLlmsTxt(site, indexablePages) },
+    ],
+    assetPaths: [...new Set(htmlFiles.flatMap((file) => localAssetPaths(file.content)))],
   }
 }

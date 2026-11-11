@@ -2,7 +2,7 @@ import { MenuIcon, PhoneIcon, XIcon } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 import Logo from '@/components/ui/Logo'
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { contact } from '@/data/contact'
@@ -46,16 +46,13 @@ export default function MobileMenu() {
           </ul>
         </nav>
         <div className="flex flex-col gap-3 px-5 pt-8 pb-5">
-          <Button
-            nativeButton={false}
-            render={<Link to={navigation.quoteCta.to} onClick={close} />}
-          >
+          <Link to={navigation.quoteCta.to} onClick={close} className={buttonVariants()}>
             {navigation.quoteCta.label}
-          </Button>
-          <Button variant="secondary" nativeButton={false} render={<a href={contact.phone.href} />}>
+          </Link>
+          <a href={contact.phone.href} className={buttonVariants({ variant: 'secondary' })}>
             <PhoneIcon aria-hidden="true" />
-            {navigation.callCta}
-          </Button>
+            {contact.callLabel}
+          </a>
         </div>
       </SheetContent>
     </Sheet>

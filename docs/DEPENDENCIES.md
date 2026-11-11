@@ -31,3 +31,4 @@ Chaque paquet installé dans ce repo a sa ligne ici, ajoutée avant son installa
 | @fontsource-variable/space-grotesk | prod | Police des titres, auto-hébergée                      | 01 Design system | 2026-11-11 |
 | @fontsource-variable/inter         | prod | Police du texte, auto-hébergée                        | 01 Design system | 2026-11-11 |
 | @fontsource-variable/geist-mono    | prod | Police des petits labels, auto-hébergée               | 01 Design system | 2026-11-11 |
+| @playwright/test                   | dev  | Tests end-to-end des parcours de la page 02 · Flows   | 02 Home          | 2026-11-11 |
