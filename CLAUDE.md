@@ -21,7 +21,7 @@ Site vitrine de l'agence Nemo Studio (création de sites web et automatisation I
 
 ## Workflow
 
-Pas de `.claude/workflow.json` ni de `backlog-to-dev` : le travail suit les étapes données par l'utilisateur, une branche et une PR par étape, vers `dev`, sans jamais merger. Branches nommées `<NN>-<slug>` (`01-design-system`, `02-home`…). Chaque commit attend l'accord de l'utilisateur. Toute modification de code respecte `.claude/rules/` et se termine par typecheck, lint et tests au vert.
+Pas de `.claude/workflow.json` ni de `backlog-to-dev` : le travail suit les étapes données par l'utilisateur (design system, Home, formulaire de contact, Mentions légales, Automatisation, puis `dev-flow:check-seo`). Tout se fait directement sur `main`, sans branche, sans `dev` ni PR, tant que le repo n'a pas de remote (décision de l'utilisateur, 2026-11-11). Chaque commit attend l'accord de l'utilisateur, et ce qui ne se vérifie qu'à la main se liste dans le message de fin d'étape. Toute modification de code respecte `.claude/rules/` et se termine par typecheck, lint et tests au vert.
 
 ## Spécificités du projet
 

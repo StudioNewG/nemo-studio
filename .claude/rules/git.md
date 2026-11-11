@@ -2,8 +2,7 @@
 
 ## Branches
 
-- Une branche par ticket, créée depuis la branche de base à jour (`dev` si elle existe, sinon `main`), nommée `<ID>-<slug>` où `<ID>` est l'identifiant du ticket sur le board et `<slug>` un kebab-case court tiré du titre.
-- Jamais de commit direct sur `main` ni sur `dev`. Seule exception, le commit d'initialisation du projet fait par `setup-project`, avant que `dev` existe.
+Sur ce repo, tout se fait directement sur `main`, sans branche ni `dev` (décision de l'utilisateur, 2026-11-11, voir `CLAUDE.md`). Le jour où un remote existe, revenir à une branche par étape vers `dev` et le réécrire ici.
 
 ## Commits
 
