@@ -18,6 +18,7 @@ Site vitrine de l'agence Nemo Studio (création de sites web et automatisation I
 - `pnpm test`
 - `pnpm build`
 - `pnpm preview`, sert `dist/` avec la page 404 au bon statut
+- `pnpm test:e2e`, les tests Playwright sur le site prérendu
 
 ## Workflow
 
@@ -29,5 +30,6 @@ Pas de `.claude/workflow.json` ni de `backlog-to-dev` : le travail suit les éta
 - **Aucun prix affiché**, chaque projet reçoit un devis. Le composant `Card/Pricing` du design system n'est pas codé.
 - **Prérendu** (ADR 0001, `seo.md`). `src/App.tsx` exporte les routes, `src/main.tsx` reprend le HTML, `src/prerender.tsx` rend chaque page au build et `scripts/prerender.ts` écrit les fichiers dans `dist/`. Une nouvelle page s'ajoute à `pagePaths` de `src/prerender.tsx` dans le commit de sa route. La page d'un écran est `src/components/pages/<Écran>/<Écran>Page.tsx`.
 - **Domaine de production pas encore choisi.** Il s'écrira une seule fois dans `src/data/`, avec une valeur provisoire d'ici là. Tant qu'aucun domaine n'est vérifié dans Resend, l'email du formulaire part de `onboarding@resend.dev` vers l'adresse du compte Resend.
-- **Serveur.** Une seule fonction Vercel, `api/contact.ts` à la racine du repo. Elle revalide avec le même schéma Zod que le client, puis envoie l'email via Resend. Rien n'est stocké, sauf le compteur anti-spam dans Upstash Redis.
+- **Serveur.** Une seule fonction Vercel, `api/contact.ts` à la racine du repo. Elle revalide avec le même schéma Zod que le client, puis envoie l'email via Resend. Rien n'est stocké, sauf le compteur anti-spam dans Upstash Redis. Sa logique testable vit dans `api/_contact/` (le `_` l'exclut des fonctions). Vercel compile `api/` fichier par fichier sans résoudre l'alias `@/` : les modules de `src/` qu'elle importe (`src/logic/contact/`, `src/types/apiContract.ts`) s'importent entre eux en relatif, avec l'extension `.js`, par exception à `imports-frontend.md`.
+- **Tester l'envoi en local.** `pnpm dev` ne sert pas `api/`. Avec le projet relié à Vercel, `vercel dev` sert le site et la fonction avec les variables de `.env`. Les tests Playwright simulent la réponse de l'API pour ne pas envoyer de vrais emails.
 - **Tests.** Pas de dossier `testing/`, ni inventaire, ni fichier de smoke : ce qui ne se vérifie qu'à la main tient en une courte liste dans la description de la PR. Tests unitaires écrits avant le code, à côté du fichier testé. Un test Playwright par parcours de la page `02 · Flows`, dans `e2e/`.

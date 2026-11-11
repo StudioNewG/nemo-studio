@@ -1,0 +1,27 @@
+import { Ratelimit } from '@upstash/ratelimit'
+import { Redis } from '@upstash/redis'
+import { Resend } from 'resend'
+
+import { createContactHandler } from './_contact/handler.js'
+
+function requiredEnv(name: string): string {
+  const value = process.env[name]
+  if (!value) throw new Error(`Variable d'environnement manquante : ${name}`)
+  return value
+}
+
+const ratelimit = new Ratelimit({
+  redis: Redis.fromEnv(),
+  limiter: Ratelimit.slidingWindow(5, '1 h'),
+  prefix: 'contact',
+})
+const resend = new Resend(requiredEnv('RESEND_API_KEY'))
+const from = requiredEnv('CONTACT_FROM_EMAIL')
+const to = requiredEnv('CONTACT_TO_EMAIL')
+
+export const POST = createContactHandler({
+  isAllowed: async (ip) => (await ratelimit.limit(ip)).success,
+  // Vérifié dans resend 6.38 : send ne lève pas d'erreur, il la renvoie dans `error`.
+  sendEmail: async (email) => (await resend.emails.send({ from, to, ...email })).error === null,
+  now: () => new Date(),
+})

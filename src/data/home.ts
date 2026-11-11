@@ -160,5 +160,6 @@ export const home = {
     title: 'Parlons de votre projet',
     subtitle:
       'Racontez-nous votre activité en quelques lignes. Nous vous rappelons pour en discuter, sans engagement.',
+    businessLabel: 'Nom de votre commerce',
   },
 } as const

@@ -26,6 +26,7 @@ test.describe('Référencement', () => {
 
       await page.goto(path)
       await page.waitForLoadState('networkidle')
+      await expect(page.getByRole('button', { name: 'Envoyer ma demande' })).toBeEnabled()
 
       expect(errors).toEqual([])
       await expect(page.locator('title')).toHaveCount(1)
