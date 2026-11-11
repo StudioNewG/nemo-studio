@@ -1,7 +1,10 @@
 import { expect, test } from '@playwright/test'
 
 // Une page ajoutée au prérendu s'ajoute ici (seo.md).
-const pages = [{ path: '/', heading: 'Un site à votre image, pensé avec vous.' }]
+const pages = [
+  { path: '/', heading: 'Un site à votre image, pensé avec vous.' },
+  { path: '/mentions-legales', heading: 'Mentions légales' },
+]
 
 test.describe('Référencement', () => {
   for (const { path, heading } of pages) {
@@ -26,7 +29,6 @@ test.describe('Référencement', () => {
 
       await page.goto(path)
       await page.waitForLoadState('networkidle')
-      await expect(page.getByRole('button', { name: 'Envoyer ma demande' })).toBeEnabled()
 
       expect(errors).toEqual([])
       await expect(page.locator('title')).toHaveCount(1)

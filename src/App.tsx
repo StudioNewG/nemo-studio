@@ -1,6 +1,7 @@
 import type { RouteObject } from 'react-router'
 
 import HomePage from '@/components/pages/Home/HomePage'
+import LegalNoticePage from '@/components/pages/LegalNotice/LegalNoticePage'
 import NotFoundPage from '@/components/pages/NotFound/NotFoundPage'
 import SiteLayout from '@/components/ui/SiteLayout'
 
@@ -10,6 +11,7 @@ export const routes: RouteObject[] = [
     Component: SiteLayout,
     children: [
       { index: true, Component: HomePage },
+      { path: 'mentions-legales', Component: LegalNoticePage },
       { path: '*', Component: NotFoundPage },
     ],
   },
