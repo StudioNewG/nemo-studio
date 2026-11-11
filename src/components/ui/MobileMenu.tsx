@@ -11,7 +11,7 @@ import { navigation } from '@/data/navigation'
 const iconButtonClassName =
   'flex size-11 cursor-pointer items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-accent'
 
-export default function MobileMenu() {
+export default function MobileMenu({ quoteTo }: { quoteTo: string }) {
   const [isOpen, setIsOpen] = useState(false)
   const close = () => setIsOpen(false)
 
@@ -46,7 +46,7 @@ export default function MobileMenu() {
           </ul>
         </nav>
         <div className="flex flex-col gap-3 px-5 pt-8 pb-5">
-          <Link to={navigation.quoteCta.to} onClick={close} className={buttonVariants()}>
+          <Link to={quoteTo} onClick={close} className={buttonVariants()}>
             {navigation.quoteCta.label}
           </Link>
           <a href={contact.phone.href} className={buttonVariants({ variant: 'secondary' })}>

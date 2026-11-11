@@ -8,6 +8,8 @@ export const navigation = {
     { label: 'Automatisation', to: '/automatisation' },
   ],
   quoteCta: { label: 'Demander un devis', to: '/#contact' },
+  // Sur la page Automatisation, le devis se demande dans son propre formulaire (offre automatisation).
+  automationQuoteTo: '/automatisation#contact',
   homeLabel: 'Nemo Studio, accueil',
   mainLabel: 'Navigation principale',
   menuTitle: 'Menu',

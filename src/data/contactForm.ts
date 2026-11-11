@@ -35,6 +35,9 @@ export const contactForm = {
     title: 'L’envoi n’a pas abouti',
     text: (phone: string) =>
       `Réessayez dans un instant ou appelez-nous au ${phone}. Votre message est conservé.`,
+    // Validé par Nicolas le 2026-11-11, absent de la maquette.
+    rateLimitedText: (phone: string) =>
+      `Vous nous avez déjà envoyé plusieurs demandes. Pour aller plus vite, appelez-nous au ${phone}.`,
   },
   confirmation: {
     title: (firstName: string) => `Merci ${firstName}, votre demande est bien partie`,

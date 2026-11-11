@@ -4,6 +4,7 @@ import { contactRequestSchema } from '../../src/logic/contact/schema/schema.js'
 
 type ContactHandlerDeps = {
   isAllowed: (ip: string) => Promise<boolean>
+  isUnderDailyLimit: () => Promise<boolean>
   sendEmail: (email: ContactEmail) => Promise<boolean>
   now: () => Date
 }
@@ -16,7 +17,12 @@ const errorResponse = (error: ContactErrorCode, status: number) =>
 const clientIp = (request: Request) =>
   request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
 
-export function createContactHandler({ isAllowed, sendEmail, now }: ContactHandlerDeps) {
+export function createContactHandler({
+  isAllowed,
+  isUnderDailyLimit,
+  sendEmail,
+  now,
+}: ContactHandlerDeps) {
   return async function handleContact(request: Request): Promise<Response> {
     const body: unknown = await request.json().catch(() => null)
 
@@ -29,6 +35,7 @@ export function createContactHandler({ isAllowed, sendEmail, now }: ContactHandl
 
     try {
       if (!(await isAllowed(clientIp(request)))) return errorResponse('RATE_LIMITED', 429)
+      if (!(await isUnderDailyLimit())) return errorResponse('DAILY_LIMIT_REACHED', 503)
       if (!(await sendEmail(buildContactEmail(parsedRequest.data, now())))) {
         return errorResponse('SEND_FAILED', 502)
       }

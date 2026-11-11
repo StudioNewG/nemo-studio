@@ -19,7 +19,8 @@ export function answerContactApi(page: Page, status: number, { delayMs = 0 } = {
     await new Promise((resolve) => setTimeout(resolve, delayMs))
     await route.fulfill({
       status,
-      json: status === 200 ? { ok: true } : { error: 'SEND_FAILED' },
+      json:
+        status === 200 ? { ok: true } : { error: status === 429 ? 'RATE_LIMITED' : 'SEND_FAILED' },
     })
   }
   return { requests, ready: page.route('**/api/contact', handler) }
