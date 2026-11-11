@@ -75,3 +75,11 @@
     @apply bg-page font-sans text-primary;
   }
 }
+
+/* Sur grand écran, une section occupe au moins toute la hauteur de l'écran, contenu centré. */
+@utility section-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+}

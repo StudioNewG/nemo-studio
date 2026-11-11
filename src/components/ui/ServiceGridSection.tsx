@@ -17,7 +17,11 @@ export default function ServiceGridSection({
   services: readonly { icon: LucideIcon; title: string; text: string }[]
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="bg-surface px-5 py-16 lg:py-24">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="bg-surface px-5 py-16 lg:section-screen lg:py-24"
+    >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:gap-12">
         <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} subtitle={subtitle} />
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">

@@ -15,7 +15,11 @@ export default function ValuesSection() {
   const { values } = home
 
   return (
-    <section id="valeurs" aria-labelledby="valeurs-title" className="bg-muted px-5 py-16 lg:py-24">
+    <section
+      id="valeurs"
+      aria-labelledby="valeurs-title"
+      className="bg-muted px-5 py-16 lg:section-screen lg:py-24"
+    >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:gap-12">
         <SectionHeading
           id="valeurs-title"

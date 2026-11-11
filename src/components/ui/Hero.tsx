@@ -24,7 +24,7 @@ export default function Hero({
   visual: ReactNode
 }) {
   return (
-    <section className="px-5 pt-8 pb-16 xl:pt-16 xl:pb-24">
+    <section className="px-5 pt-8 pb-16 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center xl:pt-16 xl:pb-24">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 xl:flex-row xl:items-center xl:justify-between xl:gap-12">
         <div className="flex flex-col gap-5 xl:w-[580px] xl:gap-6">
           <Eyebrow>{eyebrow}</Eyebrow>
