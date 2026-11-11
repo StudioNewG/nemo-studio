@@ -1,0 +1,33 @@
+# Nemo Studio
+
+Site vitrine de l'agence Nemo Studio (création de sites web et automatisation IA), destiné aux commerçants, artisans et petites entreprises, en React 19, TypeScript strict, Vite, React Router 8 avec prérendu statique, Tailwind v4, hébergé sur Vercel avec une seule fonction serveur pour le formulaire de contact.
+
+## Sources de vérité
+
+- Maquette Figma, https://www.figma.com/design/9f3iOtk8SOB45Vzaf9aoWP. Pages `00 · Cover` (brief), `01 · Design system`, `02 · Flows` (parcours), puis un écran par page (`10 · Home`, `20 · Contact`, `30 · Mentions légales`, `40 · Automatisation`), chacun avec son frame `Notes / …` qui porte les règles. Les pages qui commencent par `_` sont ignorées
+- Pas de board Notion sur ce projet
+- Contrat d'API dans le code, `src/types/apiContract.ts`, créé avec le formulaire de contact
+- Conventions de code dans `.claude/rules/`
+- Décisions d'architecture dans `docs/adr/`, dépendances et leur raison d'être dans `docs/DEPENDENCIES.md`
+
+## Commandes
+
+- `pnpm dev`
+- `pnpm typecheck`
+- `pnpm lint`
+- `pnpm test`
+- `pnpm build`
+- `pnpm preview`, sert `dist/` avec la page 404 au bon statut
+
+## Workflow
+
+Pas de `.claude/workflow.json` ni de `backlog-to-dev` : le travail suit les étapes données par l'utilisateur, une branche et une PR par étape, vers `dev`, sans jamais merger. Branches nommées `<NN>-<slug>` (`01-design-system`, `02-home`…). Chaque commit attend l'accord de l'utilisateur. Toute modification de code respecte `.claude/rules/` et se termine par typecheck, lint et tests au vert.
+
+## Spécificités du projet
+
+- **Textes.** Repris de la maquette tels quels, rangés dans `src/data/`. Ce qui est noté « À confirmer par Nico » dans les notes Figma garde la valeur de la maquette comme valeur provisoire.
+- **Aucun prix affiché**, chaque projet reçoit un devis. Le composant `Card/Pricing` du design system n'est pas codé.
+- **Prérendu** (ADR 0001, `seo.md`). `src/App.tsx` exporte les routes, `src/main.tsx` reprend le HTML, `src/prerender.tsx` rend chaque page au build et `scripts/prerender.ts` écrit les fichiers dans `dist/`. Une nouvelle page s'ajoute à `pagePaths` de `src/prerender.tsx` dans le commit de sa route. La page d'un écran est `src/components/pages/<Écran>/<Écran>Page.tsx`.
+- **Domaine de production pas encore choisi.** Il s'écrira une seule fois dans `src/data/`, avec une valeur provisoire d'ici là. Tant qu'aucun domaine n'est vérifié dans Resend, l'email du formulaire part de `onboarding@resend.dev` vers l'adresse du compte Resend.
+- **Serveur.** Une seule fonction Vercel, `api/contact.ts` à la racine du repo. Elle revalide avec le même schéma Zod que le client, puis envoie l'email via Resend. Rien n'est stocké, sauf le compteur anti-spam dans Upstash Redis.
+- **Tests.** Pas de dossier `testing/`, ni inventaire, ni fichier de smoke : ce qui ne se vérifie qu'à la main tient en une courte liste dans la description de la PR. Tests unitaires écrits avant le code, à côté du fichier testé. Un test Playwright par parcours de la page `02 · Flows`, dans `e2e/`.

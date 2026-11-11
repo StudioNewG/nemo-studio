@@ -1,0 +1,21 @@
+.DS_Store
+/node_modules/
+
+# Build
+/dist/
+/dist-ssr/
+
+# Vercel
+.vercel
+
+# Playwright
+/test-results/
+/playwright-report/
+
+# dev-flow
+.dev-flow/
+
+# Env
+.env
+.env.*
+!.env.example
