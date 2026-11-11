@@ -37,14 +37,14 @@ export default function AutomationHeroVisual() {
         <div className="absolute top-[262px] left-[296px] flex w-[250px] flex-col gap-3 rounded-lg border bg-surface p-4 shadow-card">
           <span className="font-mono text-eyebrow font-medium text-accent uppercase">
             {draft.title}
-          </span>
+          </span>{' '}
           <span className="flex flex-col gap-2">
             <span className="h-2 w-full rounded-full bg-disabled" />
             <span className="h-2 w-full rounded-full bg-disabled" />
             <span className="h-2 w-[130px] rounded-full bg-disabled" />
           </span>
           <span className="flex gap-2 text-sm font-medium">
-            <span className="rounded-md bg-accent px-4 py-2 text-on-accent">{draft.approve}</span>
+            <span className="rounded-md bg-accent px-4 py-2 text-on-accent">{draft.approve}</span>{' '}
             <span className="rounded-md border border-strong bg-surface px-4 py-2">
               {draft.edit}
             </span>

@@ -1,5 +1,5 @@
 import { site } from '@/data/site'
-import { canonicalUrl } from '@/logic/seo/canonical/canonical'
+import { canonicalUrl, declaredCanonicalUrl } from '@/logic/seo/canonical/canonical'
 import { serializeJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function Seo({
@@ -15,12 +15,14 @@ export default function Seo({
   isIndexable: boolean
   jsonLd?: object
 }) {
+  const canonical = path ? declaredCanonicalUrl(site.url, { path, isIndexable }) : undefined
+
   return (
     <>
       <title>{title}</title>
       {description && <meta name="description" content={description} />}
       {!isIndexable && <meta name="robots" content="noindex" />}
-      {path && <link rel="canonical" href={canonicalUrl(site.url, path)} />}
+      {canonical && <link rel="canonical" href={canonical} />}
       <meta property="og:site_name" content={site.name} />
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="fr_FR" />

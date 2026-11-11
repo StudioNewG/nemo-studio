@@ -36,7 +36,7 @@ export default function ContactSection({
             <a href={contact.phone.href} className={quickActionClassName}>
               <PhoneIcon aria-hidden="true" />
               {contact.callLabel}
-            </a>
+            </a>{' '}
             <a
               href={contact.whatsapp.href}
               target="_blank"

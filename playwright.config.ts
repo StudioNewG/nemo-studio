@@ -1,6 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const port = 4322
+// E2E_BASE_URL rejoue les tests contre un déploiement (préversion Vercel ou production).
+const deployedUrl = process.env.E2E_BASE_URL
 
 export default defineConfig({
   testDir: 'e2e',
@@ -8,7 +10,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: deployedUrl ?? `http://localhost:${port}`,
   },
   projects: [
     {
@@ -21,10 +23,12 @@ export default defineConfig({
     },
   ],
   // Les tests tournent sur le site prérendu, tel qu'il sera servi en production.
-  webServer: {
-    command: `pnpm build && pnpm preview --port ${port} --strictPort`,
-    url: `http://localhost:${port}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: deployedUrl
+    ? undefined
+    : {
+        command: `pnpm build && pnpm preview --port ${port} --strictPort`,
+        url: `http://localhost:${port}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 })

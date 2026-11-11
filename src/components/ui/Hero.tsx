@@ -33,7 +33,7 @@ export default function Hero({
           <div className="flex flex-col gap-3 pt-2 sm:flex-row">
             <Link to={primaryCta.to} className={buttonVariants()}>
               {primaryCta.label}
-            </Link>
+            </Link>{' '}
             <Link to={secondaryCta.to} className={buttonVariants({ variant: 'secondary' })}>
               {secondaryCta.label}
             </Link>

@@ -3,20 +3,14 @@ import { describe, expect, test } from 'vitest'
 import { buildOrganizationJsonLd, serializeJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 describe('buildOrganizationJsonLd', () => {
-  test("décrit l'entreprise avec les seules données du site", () => {
-    const site = {
-      name: 'Nemo Studio',
-      url: 'https://exemple.fr',
-      description: 'Sites web pour commerces de proximité.',
-      area: 'Île-de-France',
-    }
+  test("décrit l'entreprise avec les seules données affichées par la page", () => {
+    const site = { name: 'Nemo Studio', url: 'https://exemple.fr', area: 'Île-de-France' }
 
     expect(buildOrganizationJsonLd(site)).toEqual({
       '@context': 'https://schema.org',
       '@type': 'ProfessionalService',
       name: 'Nemo Studio',
       url: 'https://exemple.fr/',
-      description: 'Sites web pour commerces de proximité.',
       areaServed: 'Île-de-France',
     })
   })

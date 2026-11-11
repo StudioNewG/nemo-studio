@@ -36,7 +36,7 @@ export default function InboxMock({ isCompact }: { isCompact: boolean }) {
               <span className="text-secondary">
                 {isCompact ? request.shortDetail : request.detail}
               </span>
-            </span>
+            </span>{' '}
             <Badge tone={request.tone}>{request.status}</Badge>
           </div>
         ))}
