@@ -39,6 +39,7 @@ export default function HomePage() {
         title={pages.home.title}
         description={pages.home.description}
         path={pages.home.path}
+        shareImage={pages.home.shareImage}
         isIndexable={isIndexable(pages.home)}
         jsonLd={buildOrganizationJsonLd(site)}
       />

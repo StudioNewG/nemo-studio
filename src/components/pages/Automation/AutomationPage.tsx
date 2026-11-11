@@ -34,6 +34,7 @@ export default function AutomationPage() {
         title={pages.automation.title}
         description={pages.automation.description}
         path={pages.automation.path}
+        shareImage={pages.automation.shareImage}
         isIndexable={isIndexable(pages.automation)}
       />
       <Hero

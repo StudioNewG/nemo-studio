@@ -17,6 +17,7 @@ export default function LegalNoticePage() {
         title={pages.legalNotice.title}
         description={pages.legalNotice.description}
         path={pages.legalNotice.path}
+        shareImage={pages.legalNotice.shareImage}
         isIndexable={isIndexable(pages.legalNotice)}
       />
       <div className="mx-auto flex max-w-[720px] flex-col items-start gap-8 lg:gap-12">

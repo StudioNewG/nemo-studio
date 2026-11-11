@@ -3,7 +3,8 @@
 export const pages = {
   home: {
     path: '/',
-    title: 'Nemo Studio · Sites web pour commerces de proximité',
+    title: 'Création de site web pour commerces en Île-de-France · Nemo Studio',
+    shareImage: '/og/accueil.png',
     description:
       'Restaurant, garage, boutique ou salon, nous créons le site qui vous ressemble et qui vous amène des clients. Premier échange gratuit, devis sans surprise.',
     pendingConfirmations: [
@@ -16,12 +17,12 @@ export const pages = {
       'Portrait de Nicolas',
       'Captures des trois démos',
       'Adresses des trois sites de démonstration',
-      'Image de partage 1200 × 630',
     ],
   },
   legalNotice: {
     path: '/mentions-legales',
     title: 'Mentions légales · Nemo Studio',
+    shareImage: '/og/mentions-legales.png',
     description:
       'Éditeur, hébergement, propriété intellectuelle, données personnelles et cookies du site Nemo Studio.',
     pendingConfirmations: [
@@ -34,7 +35,8 @@ export const pages = {
   },
   automation: {
     path: '/automatisation',
-    title: 'Automatisation et agents IA · Nemo Studio',
+    title: 'Automatisation des tâches répétitives et agents IA · Nemo Studio',
+    shareImage: '/og/automatisation.png',
     description:
       'Demandes clients, documents, relances, rapports. Nous automatisons une tâche précise de votre activité, avec un devis clair, et vous gardez la main.',
     pendingConfirmations: [
@@ -44,7 +46,6 @@ export const pages = {
       'Numéro de téléphone',
       'Adresse email',
       'Horaires de contact',
-      'Image de partage 1200 × 630',
     ],
   },
 }

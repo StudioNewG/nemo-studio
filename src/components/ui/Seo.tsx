@@ -6,12 +6,14 @@ export default function Seo({
   title,
   description,
   path,
+  shareImage,
   isIndexable,
   jsonLd,
 }: {
   title: string
   description?: string
   path?: string
+  shareImage?: string
   isIndexable: boolean
   jsonLd?: object
 }) {
@@ -29,7 +31,14 @@ export default function Seo({
       <meta property="og:title" content={title} />
       {description && <meta property="og:description" content={description} />}
       {path && <meta property="og:url" content={canonicalUrl(site.url, path)} />}
-      <meta name="twitter:card" content="summary" />
+      {shareImage && (
+        <>
+          <meta property="og:image" content={canonicalUrl(site.url, shareImage)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+        </>
+      )}
+      <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
       {jsonLd && (
         <script
           type="application/ld+json"
