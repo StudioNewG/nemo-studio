@@ -41,4 +41,17 @@ test.describe('Erreurs du formulaire', () => {
       page.getByRole('heading', { name: 'Merci Lucien, votre demande est bien partie' }),
     ).toBeVisible()
   })
+
+  test('renvoie vers le téléphone quand la limite d’envois est atteinte', async ({ page }) => {
+    const limitedApi = answerContactApi(page, 429)
+    await limitedApi.ready
+    await page.goto('/#contact')
+
+    await fillContactForm(page, { name: 'Lucien Martin', phone: '06 12 34 56 78' })
+    await page.getByRole('button', { name: 'Envoyer ma demande' }).click()
+
+    await expect(page.locator('#contact form').getByRole('alert')).toContainText(
+      'Vous nous avez déjà envoyé plusieurs demandes.',
+    )
+  })
 })

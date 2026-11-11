@@ -11,7 +11,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { contact } from '@/data/contact'
 import { contactForm } from '@/data/contactForm'
-import { sendContactRequest } from '@/lib/api/contact'
+import { ContactRequestError, sendContactRequest } from '@/lib/api/contact'
 import { firstNameOf } from '@/logic/contact/confirmation/confirmation'
 import { formatPhone } from '@/logic/contact/phone/phone'
 import {
@@ -104,7 +104,11 @@ export default function ContactForm({
         <Alert tone="error">
           <CircleAlertIcon aria-hidden="true" />
           <AlertTitle>{contactForm.serverError.title}</AlertTitle>
-          <AlertDescription>{contactForm.serverError.text(contact.phone.label)}</AlertDescription>
+          <AlertDescription>
+            {sending.error instanceof ContactRequestError && sending.error.code === 'RATE_LIMITED'
+              ? contactForm.serverError.rateLimitedText(contact.phone.label)
+              : contactForm.serverError.text(contact.phone.label)}
+          </AlertDescription>
         </Alert>
       )}
       <fieldset disabled={sending.isPending} className="contents">

@@ -8,6 +8,8 @@ import { navigation } from '@/data/navigation'
 
 export default function Header() {
   const { pathname } = useLocation()
+  const quoteTo =
+    pathname === '/automatisation' ? navigation.automationQuoteTo : navigation.quoteCta.to
 
   return (
     <header className="bg-page">
@@ -30,11 +32,11 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <Link to={navigation.quoteCta.to} className={cn(buttonVariants(), 'hidden lg:inline-flex')}>
+        <Link to={quoteTo} className={cn(buttonVariants(), 'hidden lg:inline-flex')}>
           {navigation.quoteCta.label}
         </Link>
         <div className="lg:hidden">
-          <MobileMenu />
+          <MobileMenu quoteTo={quoteTo} />
         </div>
       </div>
     </header>

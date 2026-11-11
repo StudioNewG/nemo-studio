@@ -20,7 +20,7 @@ Site vitrine de Nemo Studio, en un seul repo front : une Home en page unique, un
   - `vercel.json` règle `cleanUrls: true` et `trailingSlash: false`, sans réécriture vers `index.html`.
 - **Référencement.** Rule `seo.md`. Le composant `Seo`, `sitemap.xml`, `robots.txt` et `llms.txt` arrivent avec la Home, la première page qui a du contenu.
 - **Domaine de production.** Pas encore choisi. Il s'écrira une seule fois dans `src/data/`, avec une valeur provisoire d'ici là.
-- **Serveur.** Une fonction Vercel en Node, `api/contact.ts`. Validation Zod partagée entre le client et le serveur, envoi de l'email par Resend, limite d'envois par Upstash Redis. Resend et Upstash sont installés depuis le Marketplace Vercel, qui fournit leurs variables d'environnement.
+- **Serveur.** Une fonction Vercel en Node, `api/contact.ts`. Validation Zod partagée entre le client et le serveur, envoi de l'email par Resend, limite d'envois par Upstash Redis : 5 par heure et par adresse IP, et 50 par jour pour tout le site, contre un robot qui change d'adresse (décision de Nicolas, 2026-11-11). Resend et Upstash sont installés depuis le Marketplace Vercel, qui fournit leurs variables d'environnement.
 - **Tests.** Vitest pour la logique, Playwright pour un test par parcours de la maquette et pour `e2e/seo.spec.ts`.
 - **Organisation.** Un seul repo, structure de `architecture-frontend.md`, avec `src/prerender.tsx` en second point d'entrée comme le prévoit `seo.md`.
 

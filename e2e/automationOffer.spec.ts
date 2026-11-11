@@ -45,4 +45,21 @@ test.describe('Offre automatisation', () => {
       page.getByRole('banner').getByRole('link', { name: 'Automatisation' }),
     ).toHaveAttribute('aria-current', 'page')
   })
+
+  test('« Demander un devis » mène au formulaire de la page Automatisation', async ({
+    page,
+    viewport,
+  }) => {
+    await page.goto('/automatisation')
+
+    if ((viewport?.width ?? 0) < 1024) {
+      await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
+      await page.getByRole('dialog').getByRole('link', { name: 'Demander un devis' }).click()
+    } else {
+      await page.getByRole('banner').getByRole('link', { name: 'Demander un devis' }).click()
+    }
+
+    await expect(page).toHaveURL(/\/automatisation#contact$/)
+    await expect(page.getByLabel('Nom de votre entreprise')).toBeVisible()
+  })
 })

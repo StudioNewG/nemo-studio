@@ -19,6 +19,9 @@ export type ContactFieldErrorCode = 'required' | 'phoneIncomplete' | 'emailInval
 
 export type ContactSuccessResponse = { ok: true }
 
-export type ContactErrorCode = 'VALIDATION_ERROR' | 'RATE_LIMITED' | 'SEND_FAILED'
+// RATE_LIMITED : 5 envois par heure depuis la même adresse IP.
+// DAILY_LIMIT_REACHED : 50 envois par jour pour tout le site, contre un robot qui change d'adresse.
+export type ContactErrorCode =
+  'VALIDATION_ERROR' | 'RATE_LIMITED' | 'DAILY_LIMIT_REACHED' | 'SEND_FAILED'
 
 export type ContactErrorResponse = { error: ContactErrorCode }

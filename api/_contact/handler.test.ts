@@ -20,9 +20,10 @@ function contactRequest(body: unknown, ip = '203.0.113.7') {
   })
 }
 
-function handlerWith({ isAllowed = true, isSent = true } = {}) {
+function handlerWith({ isAllowed = true, isUnderDailyLimit = true, isSent = true } = {}) {
   const deps = {
     isAllowed: vi.fn(async () => isAllowed),
+    isUnderDailyLimit: vi.fn(async () => isUnderDailyLimit),
     sendEmail: vi.fn(async () => isSent),
     now: () => new Date('2026-11-11T14:04:00Z'),
   }
@@ -87,6 +88,24 @@ describe('POST /api/contact', () => {
     expect(response.status).toBe(429)
     expect(await response.json()).toEqual({ error: 'RATE_LIMITED' })
     expect(deps.sendEmail).not.toHaveBeenCalled()
+  })
+
+  test('refuse en 503 au-delà du plafond quotidien du site, sans rien envoyer', async () => {
+    const { deps, handle } = handlerWith({ isUnderDailyLimit: false })
+
+    const response = await handle(contactRequest(validBody))
+
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({ error: 'DAILY_LIMIT_REACHED' })
+    expect(deps.sendEmail).not.toHaveBeenCalled()
+  })
+
+  test('ne décompte pas du plafond quotidien un envoi déjà refusé par la limite par IP', async () => {
+    const { deps, handle } = handlerWith({ isAllowed: false })
+
+    await handle(contactRequest(validBody))
+
+    expect(deps.isUnderDailyLimit).not.toHaveBeenCalled()
   })
 
   test('répond 502 quand l’email n’a pas pu partir', async () => {
