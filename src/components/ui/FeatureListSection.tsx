@@ -24,7 +24,7 @@ export default function FeatureListSection({
       className="bg-page px-5 py-16 lg:section-screen lg:py-24"
     >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:flex-row lg:items-start lg:gap-12">
-        <Reveal className="flex flex-col gap-3 lg:w-[380px] lg:gap-5">
+        <Reveal className="flex flex-col gap-3 lg:sticky lg:top-28 lg:w-[380px] lg:gap-5">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 id={`${id}-title`} className="font-heading text-h2-sm font-medium lg:text-h2">
             {title}

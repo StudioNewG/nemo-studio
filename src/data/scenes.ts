@@ -123,10 +123,17 @@ export const scenes = {
     withoutCaption: 'Sans Nemo, ça vous prend du temps.',
     withLabel: 'Avec Nemo',
     toggleLabel: 'Afficher la situation avec Nemo',
-    validation: 'Rien ne part sans votre validation.',
+    validation: 'Messages approuvés par vous, le reste attend votre validation.',
     services: [
       {
-        name: 'Agent IA',
+        name: 'Appels manqués',
+        without:
+          'Le téléphone sonne pendant que vous avez les mains prises. Le client raccroche et appelle le suivant.',
+        with: 'Il reçoit aussitôt un SMS avec vos disponibilités, et son nom s’ajoute à votre liste de rappels.',
+        result: 'Plus aucun appel perdu pour de bon.',
+      },
+      {
+        name: 'Assistant du site',
         without:
           'Un message arrive à 23 h. Personne ne répond, la cliente écrit « tant pis » et ferme.',
         with: 'L’agent répond en quelques secondes avec vos horaires et propose de réserver.',
@@ -152,8 +159,9 @@ export const scenes = {
       },
       {
         name: 'Devis et relances',
-        without: 'Un devis envoyé, puis rien. Le client oublie.',
-        with: 'Une relance part au bon moment, le devis revient signé.',
+        without:
+          'Un devis envoyé, puis rien. Une facture qui traîne, et la trésorerie qui se tend.',
+        with: 'Les relances partent au bon moment, avec vos mots. Le devis revient signé, la facture est réglée.',
         result: 'Les devis ne dorment plus.',
       },
       {
@@ -169,7 +177,7 @@ export const scenes = {
         result: 'Votre semaine, en une page.',
       },
       {
-        name: 'Workflows sur mesure',
+        name: 'Outils connectés',
         without: 'La même information recopiée de la caisse au tableur, puis dans l’email.',
         with: 'Vos outils sont reliés, l’information circule seule.',
         result: 'Saisi une fois, partout à jour.',

@@ -6,7 +6,7 @@ export const pages = {
     title: 'Sites web et services IA pour commerces en Île-de-France · Nemo Studio',
     shareImage: '/og/accueil.png',
     description:
-      'Nous créons votre site, référencement inclus, et les outils IA qui vous font gagner du temps. Premier échange gratuit, devis sans surprise.',
+      'Nous créons votre site, référencement inclus, et les outils IA qui vous font gagner du temps. Premier échange sans engagement, devis sans surprise.',
     pendingConfirmations: [
       'Domaine de production',
       'Textes des quatre valeurs',
@@ -22,7 +22,7 @@ export const pages = {
     title: 'Création de site web avec référencement inclus · Nemo Studio',
     shareImage: '/og/sites-web.png',
     description:
-      'Un site clair, rapide et pensé pour le mobile, avec le référencement Google travaillé dès la création. Pour restaurants, garages, boutiques et salons.',
+      'Vos clients vous cherchent déjà. Un site sur mesure et rapide, référencement Google inclus et visible sur les IA, pour commerçants et artisans.',
     pendingConfirmations: [
       'Domaine de production',
       'Réponses de la FAQ',
@@ -53,11 +53,11 @@ export const pages = {
     title: 'Agents IA et automatisation pour commerces et TPE · Nemo Studio',
     shareImage: '/og/services-ia.png',
     description:
-      'Agents IA, tri des demandes, documents, relances, workflows sur mesure. Nous automatisons vos tâches répétitives, et vous gardez la main.',
+      'Appels manqués, rendez-vous, devis, relances, factures. Nous automatisons les tâches répétitives de votre commerce, et vous gardez la main.',
     pendingConfirmations: [
       'Domaine de production',
-      'Choix des neuf services',
-      'Textes des étapes, des garanties et de la FAQ',
+      'Réponses de la FAQ',
+      'Faisabilité du SMS après un appel manqué',
       'Numéro de téléphone',
       'Adresse email',
       'Horaires de contact',

@@ -1,12 +1,36 @@
-// Choix des neuf services, textes des étapes, des garanties et de la FAQ « À confirmer par Nico ».
+// Textes de la FAQ « À confirmer par Nico ». Chiffres vérifiés à la source le 2026-11-12.
 export const aiServices = {
   hero: {
     eyebrow: 'Services IA',
-    title: 'Récupérez les heures perdues chaque semaine.',
+    title: 'Reprenez du temps sur vos journées, sans perdre la main.',
     subtitle:
-      'Agents IA, automatisations, workflows sur mesure. Nous confions aux outils les tâches qui se répètent, avec un devis clair avant de commencer, et vous gardez la main sur ce qui part chez vos clients.',
-    diagnosticCta: { label: 'Demander un diagnostic', to: '/services-ia#contact' },
+      'Nous automatisons les tâches répétitives de votre commerce, celles qui vous prennent vos soirées. Vous gardez le contrôle sur tout ce qui compte, nous nous occupons du reste.',
+    diagnosticCta: { label: 'Parlons de vos journées', to: '/services-ia#contact' },
     servicesCta: { label: 'Voir nos services IA', to: '/services-ia#services' },
+    reassurances: ['Testé sur vos vrais cas', 'Comptes à votre nom', 'Un bouton pause'],
+  },
+  proof: {
+    eyebrow: 'Vous n’êtes pas seul',
+    title: 'L’administratif mange les journées des petites entreprises',
+    subtitle:
+      'Et très peu ont déjà confié ces tâches à des outils. C’est là que vous pouvez prendre de l’avance.',
+    items: [
+      {
+        figure: '13 h',
+        text: 'par semaine, c’est le temps que les dirigeants de TPE du bâtiment passent sur l’administratif.',
+        source: 'OpinionWay pour Qonto, 2026',
+      },
+      {
+        figure: '58 %',
+        text: 'des TPE jugent l’impact des retards de paiement sur leur trésorerie très important ou critique.',
+        source: 'Coface, 2026',
+      },
+      {
+        figure: '11 %',
+        text: 'seulement des TPE et PME françaises automatisent déjà des tâches avec l’IA.',
+        source: 'Baromètre France Num, 2026',
+      },
+    ],
   },
   visual: {
     inboxTitle: 'Demandes reçues',
@@ -38,27 +62,27 @@ export const aiServices = {
   },
   services: {
     eyebrow: 'Ce que nous mettons en place',
-    title: 'Les services IA les plus demandés',
+    title: 'Neuf services, trois façons de vous soulager',
     subtitle:
       'Nous partons d’une tâche précise qui vous coûte du temps, puis nous l’automatisons, une à la fois.',
     groups: [
       {
-        title: 'Répondre à vos clients',
+        title: 'Ne plus perdre de clients',
         items: [
           {
-            icon: 'bot',
-            title: 'Agent IA sur votre site',
-            text: 'Il répond aux questions fréquentes jour et nuit avec vos informations, et vous passe la main si besoin.',
+            icon: 'phoneMissed',
+            title: 'Appels manqués rattrapés',
+            text: 'Vous êtes sur un chantier ou en plein service. Le client reçoit aussitôt un SMS avec vos disponibilités, et vous retrouvez la liste des personnes à rappeler.',
           },
           {
-            icon: 'mail',
-            title: 'Emails et messages triés',
-            text: 'Les demandes sont lues et classées par urgence, avec un brouillon de réponse prêt à relire.',
+            icon: 'bot',
+            title: 'Réponses aux questions sur votre site',
+            text: 'Horaires, tarifs, zone d’intervention. Un assistant répond jour et nuit à partir des seules informations que vous avez validées, et vous transmet la demande dès qu’elle sort du cadre.',
           },
           {
             icon: 'calendar',
-            title: 'Prise de rendez-vous',
-            text: 'Vos clients réservent un créneau, l’agenda se met à jour et le rappel part tout seul.',
+            title: 'Rendez-vous et rappels',
+            text: 'Le client réserve en ligne, votre agenda se met à jour et le rappel part avec le message que vous avez choisi.',
           },
         ],
       },
@@ -66,92 +90,121 @@ export const aiServices = {
         title: 'Gagner du temps sur l’administratif',
         items: [
           {
-            icon: 'fileText',
-            title: 'Factures et documents',
-            text: 'Bons de commande, factures, pièces. Les données sont extraites et saisies après votre validation.',
+            icon: 'mail',
+            title: 'Emails et messages triés',
+            text: 'Vos demandes sont classées par urgence, avec un brouillon de réponse prêt à relire. Vous validez, ça part.',
           },
           {
             icon: 'clock',
             title: 'Devis et relances',
-            text: 'Devis préparés à partir de vos modèles, relances envoyées au bon moment, après validation.',
+            text: 'Vos devis sont préparés à partir de vos modèles. Les relances de devis et de factures partent au bon moment, avec vos mots.',
           },
           {
-            icon: 'tag',
-            title: 'Fiches et contenus',
-            text: 'Fiches produits, descriptions et posts préparés à partir de vos infos, dans votre ton.',
+            icon: 'fileText',
+            title: 'Factures et documents',
+            text: 'Les informations de vos bons de commande et factures sont lues et préparées. Vous vérifiez, elles sont enregistrées, sans rien retaper.',
           },
         ],
       },
       {
-        title: 'Relier vos outils',
+        title: 'Piloter sans rien ressaisir',
         items: [
           {
-            icon: 'workflow',
-            title: 'Workflows sur mesure',
-            text: 'Vos outils se parlent enfin. Nous construisons le flux avec n8n, Make ou Zapier selon votre cas.',
+            icon: 'refresh',
+            title: 'Vos outils connectés',
+            text: 'Caisse, agenda, fichier clients et tableur échangent leurs informations tout seuls. Une saisie, une seule fois.',
           },
           {
-            icon: 'refresh',
-            title: 'Connexion à vos logiciels',
-            text: 'Caisse, CRM, agenda, tableur. Les informations passent de l’un à l’autre sans ressaisie.',
+            icon: 'star',
+            title: 'Avis et contenus',
+            text: 'Une demande d’avis part après chaque prestation. Réponses aux avis, fiches produits et publications sont rédigées dans votre ton, prêtes à relire.',
           },
           {
             icon: 'barChart',
-            title: 'Rapport du lundi',
-            text: 'Ventes, demandes clients et publicité réunies dans une synthèse claire, chaque semaine.',
+            title: 'Le rapport du lundi',
+            text: 'Ventes, demandes clients et publicité réunies dans une synthèse claire chaque semaine, lisible en deux minutes.',
           },
         ],
       },
     ],
   },
+  startHere: {
+    eyebrow: 'Par où commencer',
+    title: 'Un seul service pour démarrer',
+    subtitle:
+      'La plupart de nos clients commencent par l’un de ces trois services, celui qui leur rapporte le plus vite.',
+    items: [
+      {
+        icon: 'phoneMissed',
+        title: 'Les appels manqués rattrapés',
+        text: 'Chaque appel sans réponse devient un client rappelé, au lieu d’un client parti chez le voisin.',
+      },
+      {
+        icon: 'calendar',
+        title: 'Les rendez-vous avec rappels',
+        text: 'Moins de créneaux perdus, moins d’allers-retours au téléphone.',
+      },
+      {
+        icon: 'clock',
+        title: 'Les relances de devis et de factures',
+        text: 'Vos devis ne dorment plus et vos factures sont réglées plus tôt.',
+      },
+    ],
+    cta: { label: 'Parlons de celui qui vous aiderait le plus', to: '/services-ia#contact' },
+  },
   method: {
     eyebrow: 'Notre méthode',
-    title: 'Du diagnostic à la mise en service',
-    subtitle: 'Vous savez à chaque étape ce qui est fait, et ce que ça coûte.',
+    title: 'Du premier échange à la mise en service',
+    subtitle: 'Vous savez à chaque étape ce qui est fait, et pourquoi.',
     steps: [
       {
         title: 'On en parle',
-        text: 'Vingt minutes pour comprendre la tâche qui vous pèse et le temps qu’elle vous prend.',
+        text: 'Vingt minutes. Vous nous décrivez vos journées, sans engagement.',
       },
       {
         title: 'Le diagnostic',
-        text: 'Nous regardons dix cas réels avec vous et vous recevez une page de recommandations.',
+        text: 'Nous étudions dix cas réels. Vous savez combien d’heures par semaine vous pouvez récupérer avant de décider.',
       },
       {
         title: 'On automatise',
-        text: 'Devis et délai annoncés à l’avance. Le résultat est testé sur vos vrais cas avant la mise en service.',
+        text: 'Devis et délai annoncés à l’avance, résultat testé sur une vingtaine de vos vrais cas.',
       },
       {
         title: 'On assure le suivi',
-        text: 'Nous surveillons, corrigeons et ajustons. Vous pouvez tout mettre en pause à tout moment.',
+        text: 'Surveillance, corrections et ajustements. Vous n’avez pas à y penser.',
       },
     ],
   },
   trust: {
-    eyebrow: 'Vos garanties',
+    eyebrow: 'Nos garanties',
     title: 'Vous gardez la main',
     subtitle:
       'L’automatisation prépare le travail. Les décisions restent les vôtres, et vos outils restent à votre nom.',
     items: [
       {
         icon: 'lock',
-        title: 'Vos comptes, vos données',
-        text: 'Les outils sont ouverts à votre nom. Vous gardez les accès et vous pouvez tout arrêter.',
+        title: 'Vous restez propriétaire',
+        text: 'Tous les comptes sont ouverts à votre nom, et le coût de chaque abonnement est indiqué dans le devis.',
       },
       {
         icon: 'userCheck',
-        title: 'Rien ne part sans validation',
-        text: 'L’automatisation prépare, une personne de votre équipe valide ce qui part chez vos clients.',
+        title: 'Rien d’improvisé chez vos clients',
+        text: 'Les messages automatiques utilisent des textes que vous avez approuvés. Tout ce qui est rédigé au cas par cas attend votre validation.',
       },
       {
         icon: 'circleCheck',
         title: 'Testé sur vos vrais cas',
-        text: 'Avant la mise en service, vous vérifiez les résultats sur une vingtaine de cas réels.',
+        text: 'Chaque automatisation est vérifiée sur une vingtaine de situations réelles avant sa mise en service.',
       },
       {
-        icon: 'fileText',
-        title: 'Une notice d’une page',
-        text: 'Ce que fait l’automatisation, comment la mettre en pause et qui prévenir en cas de souci.',
+        icon: 'pause',
+        title: 'Un bouton pause',
+        text: 'Une notice d’une page vous explique comment arrêter ou relancer chaque automatisation vous-même.',
+      },
+      {
+        icon: 'eye',
+        title: 'Transparence',
+        text: 'Vos clients savent quand ils échangent avec un assistant automatique.',
       },
     ],
   },
@@ -163,7 +216,7 @@ export const aiServices = {
       {
         question: 'L’IA va-t-elle répondre n’importe quoi à mes clients ?',
         answer:
-          'Non. Elle s’appuie uniquement sur vos informations, et rien de sensible ne part sans votre validation. Nous la testons sur vos vrais cas avant la mise en service.',
+          'Non. Elle s’appuie uniquement sur les informations que vous avez validées, les messages automatiques utilisent vos textes approuvés, et le reste attend votre validation. Nous la testons sur vos vrais cas avant la mise en service.',
       },
       {
         question: 'Et mes données, et le RGPD ?',
@@ -173,7 +226,12 @@ export const aiServices = {
       {
         question: 'Combien ça coûte ?',
         answer:
-          'Le diagnostic vous donne un devis clair, et les abonnements des outils sont annoncés avant de commencer. Pas de mauvaise surprise.',
+          'Chaque projet reçoit un devis clair avant de commencer, abonnements des outils compris. Pas de mauvaise surprise.',
+      },
+      {
+        question: 'Mes clients sauront-ils qu’ils parlent à un assistant ?',
+        answer:
+          'Oui, toujours. L’assistant se présente comme tel, et il vous passe la main dès qu’une demande sort de ce que vous avez validé.',
       },
       {
         question: 'Faut-il être à l’aise avec l’informatique ?',

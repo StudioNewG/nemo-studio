@@ -14,7 +14,7 @@ test.describe('Navigation secondaire', () => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Un site qui vous ressemble, et que vos clients trouvent.',
+        name: 'Vos clients vous cherchent déjà. Faites qu’ils vous trouvent.',
       }),
     ).toBeInViewport()
   })

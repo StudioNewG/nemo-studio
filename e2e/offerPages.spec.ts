@@ -24,7 +24,7 @@ test.describe('Pages d’offre', () => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Un site qui vous ressemble, et que vos clients trouvent.',
+        name: 'Vos clients vous cherchent déjà. Faites qu’ils vous trouvent.',
       }),
     ).toBeVisible()
 
@@ -49,10 +49,13 @@ test.describe('Pages d’offre', () => {
     await page.getByRole('link', { name: 'Découvrir nos services IA' }).click()
     await expect(page).toHaveURL(/\/services-ia$/)
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Récupérez les heures perdues chaque semaine.' }),
+      page.getByRole('heading', {
+        level: 1,
+        name: 'Reprenez du temps sur vos journées, sans perdre la main.',
+      }),
     ).toBeVisible()
 
-    await page.getByRole('link', { name: 'Demander un diagnostic' }).click()
+    await page.getByRole('link', { name: 'Parlons de vos journées' }).click()
     await expect(page).toHaveURL(/\/services-ia#contact$/)
     await fillContactForm(page, {
       name: 'Lucien Martin',

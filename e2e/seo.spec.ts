@@ -3,8 +3,8 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 // Une page ajoutée au prérendu s'ajoute ici (seo.md).
 const pages = [
   { path: '/', heading: 'On prend le temps de comprendre votre commerce.' },
-  { path: '/sites-web', heading: 'Un site qui vous ressemble, et que vos clients trouvent.' },
-  { path: '/services-ia', heading: 'Récupérez les heures perdues chaque semaine.' },
+  { path: '/sites-web', heading: 'Vos clients vous cherchent déjà. Faites qu’ils vous trouvent.' },
+  { path: '/services-ia', heading: 'Reprenez du temps sur vos journées, sans perdre la main.' },
   { path: '/mentions-legales', heading: 'Mentions légales' },
 ]
 

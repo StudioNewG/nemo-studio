@@ -1,13 +1,16 @@
 import {
+  ChartColumnIcon,
+  ClockIcon,
   GlobeIcon,
+  HandshakeIcon,
+  KeyRoundIcon,
   MapPinIcon,
   MessageCircleIcon,
-  MessageSquareIcon,
   MonitorIcon,
   PhoneIcon,
-  RefreshCwIcon,
   SearchIcon,
-  UtensilsIcon,
+  SparklesIcon,
+  StarIcon,
 } from 'lucide-react'
 
 import DemosSection from '@/components/pages/Websites/DemosSection'
@@ -17,8 +20,9 @@ import ContactSection from '@/components/ui/ContactSection'
 import FaqSection from '@/components/ui/FaqSection'
 import FeatureListSection from '@/components/ui/FeatureListSection'
 import Hero from '@/components/ui/Hero'
-import SceneSection from '@/components/ui/SceneSection'
 import HeroVisual from '@/components/ui/HeroVisual'
+import ProofSection from '@/components/ui/ProofSection'
+import SceneSection from '@/components/ui/SceneSection'
 import Seo from '@/components/ui/Seo'
 import ServiceGridSection from '@/components/ui/ServiceGridSection'
 import StepsSection from '@/components/ui/StepsSection'
@@ -32,12 +36,15 @@ const icons = {
   monitor: MonitorIcon,
   search: SearchIcon,
   phone: PhoneIcon,
-  utensils: UtensilsIcon,
-  messageSquare: MessageSquareIcon,
-  refresh: RefreshCwIcon,
+  clock: ClockIcon,
+  sparkles: SparklesIcon,
+  key: KeyRoundIcon,
+  handshake: HandshakeIcon,
   mapPin: MapPinIcon,
   globe: GlobeIcon,
+  star: StarIcon,
   messageCircle: MessageCircleIcon,
+  chart: ChartColumnIcon,
 }
 
 const withIcons = (items: readonly { icon: keyof typeof icons; title: string; text: string }[]) =>
@@ -63,6 +70,13 @@ export default function WebsitesPage() {
         reassuranceItems={websites.hero.reassurances}
         visual={<HeroVisual />}
       />
+      <ProofSection
+        id="chiffres"
+        eyebrow={websites.proof.eyebrow}
+        title={websites.proof.title}
+        subtitle={websites.proof.subtitle}
+        items={websites.proof.items}
+      />
       <SceneSection
         id="sans-site"
         eyebrow={scenes.noWebsite.eyebrow}
@@ -77,6 +91,14 @@ export default function WebsitesPage() {
         title={websites.included.title}
         subtitle={websites.included.subtitle}
         services={withIcons(websites.included.items)}
+      />
+      <ProofSection
+        id="pourquoi-referencement"
+        eyebrow={websites.seoProof.eyebrow}
+        title={websites.seoProof.title}
+        subtitle={websites.seoProof.subtitle}
+        items={websites.seoProof.items}
+        note={websites.seoProof.note}
       />
       <FeatureListSection
         id="referencement"

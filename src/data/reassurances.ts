@@ -1,5 +1,5 @@
 export const reassurances = [
-  'Premier échange gratuit',
+  'Premier échange sans engagement',
   'Devis sans surprise',
   'Un seul interlocuteur',
 ]

@@ -4,23 +4,27 @@ import {
   ChartColumnIcon,
   CircleCheckIcon,
   ClockIcon,
+  EyeIcon,
   FileTextIcon,
   LockIcon,
   MailIcon,
+  PauseIcon,
+  PhoneMissedIcon,
   RefreshCwIcon,
-  TagIcon,
+  StarIcon,
   UserCheckIcon,
-  WorkflowIcon,
 } from 'lucide-react'
 
 import AutomationHeroVisual from '@/components/pages/AiServices/AutomationHeroVisual'
 import BeforeAfterScene from '@/components/pages/AiServices/BeforeAfterScene'
 import ServiceGroupsSection from '@/components/pages/AiServices/ServiceGroupsSection'
+import StartHereSection from '@/components/pages/AiServices/StartHereSection'
 import TimeBackScene from '@/components/pages/AiServices/TimeBackScene'
 import ContactSection from '@/components/ui/ContactSection'
 import FaqSection from '@/components/ui/FaqSection'
 import FeatureListSection from '@/components/ui/FeatureListSection'
 import Hero from '@/components/ui/Hero'
+import ProofSection from '@/components/ui/ProofSection'
 import SceneSection from '@/components/ui/SceneSection'
 import Seo from '@/components/ui/Seo'
 import StepsSection from '@/components/ui/StepsSection'
@@ -36,8 +40,10 @@ const icons = {
   calendar: CalendarIcon,
   fileText: FileTextIcon,
   clock: ClockIcon,
-  tag: TagIcon,
-  workflow: WorkflowIcon,
+  phoneMissed: PhoneMissedIcon,
+  star: StarIcon,
+  pause: PauseIcon,
+  eye: EyeIcon,
   refresh: RefreshCwIcon,
   barChart: ChartColumnIcon,
   lock: LockIcon,
@@ -65,7 +71,15 @@ export default function AiServicesPage() {
         subtitle={aiServices.hero.subtitle}
         primaryCta={aiServices.hero.diagnosticCta}
         secondaryCta={aiServices.hero.servicesCta}
+        reassuranceItems={aiServices.hero.reassurances}
         visual={<AutomationHeroVisual />}
+      />
+      <ProofSection
+        id="chiffres"
+        eyebrow={aiServices.proof.eyebrow}
+        title={aiServices.proof.title}
+        subtitle={aiServices.proof.subtitle}
+        items={aiServices.proof.items}
       />
       <SceneSection
         id="temps"
@@ -84,6 +98,14 @@ export default function AiServicesPage() {
           title: group.title,
           items: withIcons(group.items),
         }))}
+      />
+      <StartHereSection
+        id="commencer"
+        eyebrow={aiServices.startHere.eyebrow}
+        title={aiServices.startHere.title}
+        subtitle={aiServices.startHere.subtitle}
+        items={withIcons(aiServices.startHere.items)}
+        cta={aiServices.startHere.cta}
       />
       <SceneSection
         id="avant-apres"
