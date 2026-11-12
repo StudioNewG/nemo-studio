@@ -4,7 +4,7 @@ import { formatPhone } from '../phone/phone.js'
 
 const offerLabels: Record<ContactOffer, string> = {
   sites: 'Sites web',
-  automatisation: 'Automatisation',
+  automatisation: 'Services IA',
 }
 
 const sentAtFormat = new Intl.DateTimeFormat('fr-FR', {

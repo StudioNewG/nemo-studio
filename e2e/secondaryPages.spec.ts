@@ -11,7 +11,10 @@ test.describe('Pages annexes', () => {
     await page.getByRole('link', { name: 'Retour à l’accueil' }).click()
     await expect(page).toHaveURL(/\/$/)
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Un site à votre image, pensé avec vous.' }),
+      page.getByRole('heading', {
+        level: 1,
+        name: 'On prend le temps de comprendre votre commerce.',
+      }),
     ).toBeVisible()
   })
 

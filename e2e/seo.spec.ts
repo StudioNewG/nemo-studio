@@ -2,9 +2,10 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 
 // Une page ajoutée au prérendu s'ajoute ici (seo.md).
 const pages = [
-  { path: '/', heading: 'Un site à votre image, pensé avec vous.' },
+  { path: '/', heading: 'On prend le temps de comprendre votre commerce.' },
+  { path: '/sites-web', heading: 'Un site qui vous ressemble, et que vos clients trouvent.' },
+  { path: '/services-ia', heading: 'Récupérez les heures perdues chaque semaine.' },
   { path: '/mentions-legales', heading: 'Mentions légales' },
-  { path: '/automatisation', heading: 'Récupérez les heures perdues chaque semaine.' },
 ]
 
 async function rawPage(request: APIRequestContext, path: string) {

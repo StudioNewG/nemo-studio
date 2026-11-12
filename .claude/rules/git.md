@@ -2,8 +2,8 @@
 
 ## Branches
 
-- Une branche par ticket, créée depuis la branche de base à jour (`dev` si elle existe, sinon `main`), nommée `<ID>-<slug>` où `<ID>` est l'identifiant du ticket sur le board et `<slug>` un kebab-case court tiré du titre.
-- Jamais de commit direct sur `main` ni sur `dev`. Seule exception, le commit d'initialisation du projet fait par `setup-project`, avant que `dev` existe.
+- Décision de l'utilisateur du 2026-11-12 : sur ce repo, tout se fait directement sur `main`, sans branche ni PR. `main` part en production à chaque push (Vercel).
+- `dev` n'est plus utilisée.
 
 ## Commits
 

@@ -1,0 +1,99 @@
+import {
+  GlobeIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  MessageSquareIcon,
+  MonitorIcon,
+  PhoneIcon,
+  RefreshCwIcon,
+  SearchIcon,
+  UtensilsIcon,
+} from 'lucide-react'
+
+import DemosSection from '@/components/pages/Websites/DemosSection'
+import ContactSection from '@/components/ui/ContactSection'
+import FaqSection from '@/components/ui/FaqSection'
+import FeatureListSection from '@/components/ui/FeatureListSection'
+import Hero from '@/components/ui/Hero'
+import HeroVisual from '@/components/ui/HeroVisual'
+import Seo from '@/components/ui/Seo'
+import ServiceGridSection from '@/components/ui/ServiceGridSection'
+import StepsSection from '@/components/ui/StepsSection'
+import { pages } from '@/data/pages'
+import { websites } from '@/data/websites'
+import { isIndexable } from '@/logic/seo/indexability/indexability'
+import { buildFaqPageJsonLd } from '@/logic/seo/jsonLd/jsonLd'
+
+const icons = {
+  monitor: MonitorIcon,
+  search: SearchIcon,
+  phone: PhoneIcon,
+  utensils: UtensilsIcon,
+  messageSquare: MessageSquareIcon,
+  refresh: RefreshCwIcon,
+  mapPin: MapPinIcon,
+  globe: GlobeIcon,
+  messageCircle: MessageCircleIcon,
+}
+
+const withIcons = (items: readonly { icon: keyof typeof icons; title: string; text: string }[]) =>
+  items.map((item) => ({ ...item, icon: icons[item.icon] }))
+
+export default function WebsitesPage() {
+  return (
+    <main>
+      <Seo
+        title={pages.websites.title}
+        description={pages.websites.description}
+        path={pages.websites.path}
+        shareImage={pages.websites.shareImage}
+        isIndexable={isIndexable(pages.websites)}
+        jsonLd={buildFaqPageJsonLd(websites.faq.items)}
+      />
+      <Hero
+        eyebrow={websites.hero.eyebrow}
+        title={websites.hero.title}
+        subtitle={websites.hero.subtitle}
+        primaryCta={websites.hero.contactCta}
+        secondaryCta={websites.hero.demosCta}
+        reassuranceItems={websites.hero.reassurances}
+        visual={<HeroVisual />}
+      />
+      <ServiceGridSection
+        id="inclus"
+        eyebrow={websites.included.eyebrow}
+        title={websites.included.title}
+        subtitle={websites.included.subtitle}
+        services={withIcons(websites.included.items)}
+      />
+      <FeatureListSection
+        id="referencement"
+        eyebrow={websites.seo.eyebrow}
+        title={websites.seo.title}
+        subtitle={websites.seo.subtitle}
+        items={withIcons(websites.seo.items)}
+      />
+      <StepsSection
+        id="methode"
+        eyebrow={websites.method.eyebrow}
+        title={websites.method.title}
+        subtitle={websites.method.subtitle}
+        steps={websites.method.steps}
+      />
+      <DemosSection />
+      <FaqSection
+        eyebrow={websites.faq.eyebrow}
+        title={websites.faq.title}
+        subtitle={websites.faq.subtitle}
+        items={websites.faq.items}
+      />
+      <ContactSection
+        eyebrow={websites.contact.eyebrow}
+        title={websites.contact.title}
+        subtitle={websites.contact.subtitle}
+        offer="sites"
+        businessLabel={websites.contact.businessLabel}
+      />
+    </main>
+  )
+}

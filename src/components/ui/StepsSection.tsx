@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils'
+
 import SectionHeading from '@/components/ui/SectionHeading'
 import StepCard from '@/components/ui/StepCard'
 
@@ -22,7 +24,12 @@ export default function StepsSection({
     >
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:gap-12">
         <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} subtitle={subtitle} />
-        <ol className="grid gap-4 md:grid-cols-2 lg:gap-8">
+        <ol
+          className={cn(
+            'grid gap-4 lg:gap-8',
+            steps.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2',
+          )}
+        >
           {steps.map((step, index) => (
             <li key={step.title} className="grid">
               <StepCard number={index + 1} title={step.title} text={step.text} />

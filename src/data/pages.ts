@@ -3,10 +3,10 @@
 export const pages = {
   home: {
     path: '/',
-    title: 'Création de site web pour commerces en Île-de-France · Nemo Studio',
+    title: 'Sites web et services IA pour commerces en Île-de-France · Nemo Studio',
     shareImage: '/og/accueil.png',
     description:
-      'Restaurant, garage, boutique ou salon, nous créons le site qui vous ressemble et qui vous amène des clients. Premier échange gratuit, devis sans surprise.',
+      'Nous créons votre site, référencement inclus, et les outils IA qui vous font gagner du temps. Premier échange gratuit, devis sans surprise.',
     pendingConfirmations: [
       'Domaine de production',
       'Textes des quatre valeurs',
@@ -15,8 +15,23 @@ export const pages = {
       'Horaires de contact',
       'Délai de réponse de 24 h',
       'Portrait de Nicolas',
+    ],
+  },
+  websites: {
+    path: '/sites-web',
+    title: 'Création de site web avec référencement inclus · Nemo Studio',
+    shareImage: '/og/sites-web.png',
+    description:
+      'Un site clair, rapide et pensé pour le mobile, avec le référencement Google travaillé dès la création. Pour restaurants, garages, boutiques et salons.',
+    pendingConfirmations: [
+      'Domaine de production',
+      'Réponses de la FAQ',
+      'Image de partage propre à la page',
       'Captures des trois démos',
       'Adresses des trois sites de démonstration',
+      'Numéro de téléphone',
+      'Adresse email',
+      'Horaires de contact',
     ],
   },
   legalNotice: {
@@ -33,16 +48,16 @@ export const pages = {
       'Relecture du texte modèle',
     ],
   },
-  automation: {
-    path: '/automatisation',
-    title: 'Automatisation des tâches répétitives et agents IA · Nemo Studio',
-    shareImage: '/og/automatisation.png',
+  aiServices: {
+    path: '/services-ia',
+    title: 'Agents IA et automatisation pour commerces et TPE · Nemo Studio',
+    shareImage: '/og/services-ia.png',
     description:
-      'Demandes clients, documents, relances, rapports. Nous automatisons une tâche précise de votre activité, avec un devis clair, et vous gardez la main.',
+      'Agents IA, tri des demandes, documents, relances, workflows sur mesure. Nous automatisons vos tâches répétitives, et vous gardez la main.',
     pendingConfirmations: [
       'Domaine de production',
-      'Choix des six automatisations',
-      'Textes des étapes et des garanties',
+      'Choix des neuf services',
+      'Textes des étapes, des garanties et de la FAQ',
       'Numéro de téléphone',
       'Adresse email',
       'Horaires de contact',

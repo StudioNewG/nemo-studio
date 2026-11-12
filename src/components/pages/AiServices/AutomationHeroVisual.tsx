@@ -1,7 +1,7 @@
 import { CircleCheckIcon, MailIcon } from 'lucide-react'
 
-import InboxMock from '@/components/pages/Automation/InboxMock'
-import { automation } from '@/data/automation'
+import InboxMock from '@/components/pages/AiServices/InboxMock'
+import { aiServices } from '@/data/aiServices'
 
 const chipClassName =
   'absolute flex items-center gap-2 rounded-full border bg-surface px-4 py-2 text-sm font-medium whitespace-nowrap shadow-card'
@@ -10,13 +10,13 @@ function ApprovedChip({ className }: { className: string }) {
   return (
     <div className={`${chipClassName} ${className}`}>
       <CircleCheckIcon className="size-4 text-success" />
-      {automation.visual.chips.approved}
+      {aiServices.visual.chips.approved}
     </div>
   )
 }
 
 export default function AutomationHeroVisual() {
-  const { draft, chips } = automation.visual
+  const { draft, chips } = aiServices.visual
 
   return (
     <div aria-hidden="true" className="shrink-0">

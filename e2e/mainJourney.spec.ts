@@ -8,7 +8,7 @@ test.describe('Parcours principal', () => {
     await api.ready
     await page.goto('/')
 
-    await page.getByRole('link', { name: 'Parler de mon projet' }).click()
+    await page.getByRole('main').getByRole('link', { name: 'Parlons de votre projet' }).click()
     await expect(page).toHaveURL(/\/#contact$/)
     await fillContactForm(page, { name: 'Lucien Martin', phone: '06 12 34 56 78' })
     await page.getByRole('button', { name: 'Envoyer ma demande' }).click()

@@ -2,10 +2,10 @@ import { cn } from '@/lib/utils'
 import { MailIcon } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
-import { automation } from '@/data/automation'
+import { aiServices } from '@/data/aiServices'
 
 export default function InboxMock({ isCompact }: { isCompact: boolean }) {
-  const { visual } = automation
+  const { visual } = aiServices
 
   return (
     <div className="flex w-full flex-col overflow-hidden rounded-lg border bg-surface shadow-card">

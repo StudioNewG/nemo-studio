@@ -15,6 +15,7 @@ export default function Hero({
   primaryCta,
   secondaryCta,
   visual,
+  reassuranceItems = reassurances,
 }: {
   eyebrow: string
   title: string
@@ -22,6 +23,7 @@ export default function Hero({
   primaryCta: Cta
   secondaryCta: Cta
   visual: ReactNode
+  reassuranceItems?: readonly string[]
 }) {
   return (
     <section className="px-5 pt-8 pb-16 lg:flex lg:min-h-[calc(100svh-5rem)] lg:flex-col lg:justify-center xl:pt-16 xl:pb-24">
@@ -39,7 +41,7 @@ export default function Hero({
             </Link>
           </div>
           <ul className="flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:gap-x-5">
-            {reassurances.map((reassurance) => (
+            {reassuranceItems.map((reassurance) => (
               <li key={reassurance} className="flex items-center gap-2 text-sm font-medium">
                 <CheckIcon aria-hidden="true" className="size-5 text-accent" />
                 {reassurance}

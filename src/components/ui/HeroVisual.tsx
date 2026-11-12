@@ -1,6 +1,6 @@
 import { CircleCheckIcon, SearchIcon } from 'lucide-react'
 
-import { home } from '@/data/home'
+import { websites } from '@/data/websites'
 
 const browserShapes = [
   'top-[-1px] left-[-1px] h-9 w-[430px] bg-muted',
@@ -59,11 +59,11 @@ export default function HeroVisual() {
         </div>
         <div className={`${chipClassName} top-[44px] left-[230px]`}>
           <SearchIcon className="size-4 text-accent" />
-          {home.hero.chips.google}
+          {websites.visualChips.google}
         </div>
         <div className={`${chipClassName} top-[416px] left-[28px]`}>
           <CircleCheckIcon className="size-4 text-success" />
-          {home.hero.chips.together}
+          {websites.visualChips.together}
         </div>
       </div>
     </div>

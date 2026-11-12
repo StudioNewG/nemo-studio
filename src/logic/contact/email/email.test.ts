@@ -21,11 +21,11 @@ describe('buildContactEmail', () => {
     )
   })
 
-  test('nomme l’offre automatisation dans l’objet', () => {
+  test('nomme l’offre Services IA dans l’objet', () => {
     const automationRequest = { ...sitesRequest, offer: 'automatisation' as const }
 
     expect(buildContactEmail(automationRequest, sentAt).subject).toBe(
-      'Nouvelle demande · Automatisation · Lucien Martin',
+      'Nouvelle demande · Services IA · Lucien Martin',
     )
   })
 

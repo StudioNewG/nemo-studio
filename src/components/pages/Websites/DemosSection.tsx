@@ -1,9 +1,9 @@
-import DemoCard from '@/components/pages/Home/DemoCard'
+import DemoCard from '@/components/pages/Websites/DemoCard'
 import SectionHeading from '@/components/ui/SectionHeading'
-import { home } from '@/data/home'
+import { websites } from '@/data/websites'
 
 export default function DemosSection() {
-  const { demos } = home
+  const { demos } = websites
 
   return (
     <section

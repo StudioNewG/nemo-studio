@@ -1,11 +1,11 @@
 import { ArrowRightIcon } from 'lucide-react'
 
-import DemoPreview from '@/components/pages/Home/DemoPreview'
+import DemoPreview from '@/components/pages/Websites/DemoPreview'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardTitle } from '@/components/ui/card'
-import { home } from '@/data/home'
+import { websites } from '@/data/websites'
 
-type Demo = (typeof home.demos.items)[number]
+type Demo = (typeof websites.demos.items)[number]
 
 export default function DemoCard({ demo }: { demo: Demo }) {
   const card = (
@@ -17,7 +17,7 @@ export default function DemoCard({ demo }: { demo: Demo }) {
         <p className="text-sm text-secondary">{demo.text}</p>
         {demo.url && (
           <span className="flex items-center gap-1 text-sm font-medium text-accent">
-            {home.demos.linkLabel}
+            {websites.demos.linkLabel}
             <ArrowRightIcon aria-hidden="true" className="size-4" />
           </span>
         )}

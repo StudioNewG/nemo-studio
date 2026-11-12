@@ -21,7 +21,7 @@ export default function Footer() {
             <nav aria-label={footer.navigationHeading} className="flex flex-col gap-3">
               <h2 className={columnHeadingClassName}>{footer.navigationHeading}</h2>
               <ul className="flex flex-col gap-3">
-                {navigation.links.map((link) => (
+                {[...navigation.links, footer.contactLink].map((link) => (
                   <li key={link.to}>
                     <Link to={link.to} className="hover:underline">
                       {link.label}

@@ -1,36 +1,16 @@
-import {
-  MessageSquareIcon,
-  MonitorIcon,
-  PhoneIcon,
-  RefreshCwIcon,
-  SearchIcon,
-  UtensilsIcon,
-} from 'lucide-react'
-
 import AboutSection from '@/components/pages/Home/AboutSection'
-import AutomationBanner from '@/components/pages/Home/AutomationBanner'
-import DemosSection from '@/components/pages/Home/DemosSection'
-import HeroVisual from '@/components/pages/Home/HeroVisual'
+import OffersSection from '@/components/pages/Home/OffersSection'
 import ValuesSection from '@/components/pages/Home/ValuesSection'
 import ContactSection from '@/components/ui/ContactSection'
 import Hero from '@/components/ui/Hero'
+import HeroVisual from '@/components/ui/HeroVisual'
 import Seo from '@/components/ui/Seo'
-import ServiceGridSection from '@/components/ui/ServiceGridSection'
 import StepsSection from '@/components/ui/StepsSection'
 import { home } from '@/data/home'
 import { pages } from '@/data/pages'
 import { site } from '@/data/site'
 import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
-
-const serviceIcons = {
-  monitor: MonitorIcon,
-  search: SearchIcon,
-  phone: PhoneIcon,
-  utensils: UtensilsIcon,
-  messageSquare: MessageSquareIcon,
-  refresh: RefreshCwIcon,
-}
 
 export default function HomePage() {
   return (
@@ -48,19 +28,10 @@ export default function HomePage() {
         title={home.hero.title}
         subtitle={home.hero.subtitle}
         primaryCta={home.hero.contactCta}
-        secondaryCta={home.hero.demosCta}
+        secondaryCta={home.hero.servicesCta}
         visual={<HeroVisual />}
       />
-      <ServiceGridSection
-        id="services"
-        eyebrow={home.services.eyebrow}
-        title={home.services.title}
-        subtitle={home.services.subtitle}
-        services={home.services.items.map((service) => ({
-          ...service,
-          icon: serviceIcons[service.icon],
-        }))}
-      />
+      <OffersSection />
       <StepsSection
         id="methode"
         eyebrow={home.method.eyebrow}
@@ -68,8 +39,6 @@ export default function HomePage() {
         subtitle={home.method.subtitle}
         steps={home.method.steps}
       />
-      <DemosSection />
-      <AutomationBanner />
       <ValuesSection />
       <AboutSection />
       <ContactSection

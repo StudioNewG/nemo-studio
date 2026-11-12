@@ -8,8 +8,9 @@ import { navigation } from '@/data/navigation'
 
 export default function Header() {
   const { pathname } = useLocation()
-  const quoteTo =
-    pathname === '/automatisation' ? navigation.automationQuoteTo : navigation.quoteCta.to
+  const quoteTo = navigation.pagesWithContact.includes(pathname)
+    ? `${pathname}#contact`
+    : navigation.quoteCta.to
 
   return (
     <header className="bg-page">

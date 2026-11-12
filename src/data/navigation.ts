@@ -1,15 +1,11 @@
 export const navigation = {
   links: [
-    { label: 'Services', to: '/#services' },
-    { label: 'Méthode', to: '/#methode' },
-    { label: 'Exemples', to: '/#exemples' },
-    { label: 'Valeurs', to: '/#valeurs' },
-    { label: 'À propos', to: '/#a-propos' },
-    { label: 'Automatisation', to: '/automatisation' },
+    { label: 'Sites web', to: '/sites-web' },
+    { label: 'Services IA', to: '/services-ia' },
   ],
-  quoteCta: { label: 'Demander un devis', to: '/#contact' },
-  // Sur la page Automatisation, le devis se demande dans son propre formulaire (offre automatisation).
-  automationQuoteTo: '/automatisation#contact',
+  // Chaque page de cette liste a sa section Contact, le bouton du header y mène sans changer de page.
+  pagesWithContact: ['/', '/sites-web', '/services-ia'],
+  quoteCta: { label: 'Parlons de votre projet', to: '/#contact' },
   homeLabel: 'Nemo Studio, accueil',
   mainLabel: 'Navigation principale',
   menuTitle: 'Menu',
