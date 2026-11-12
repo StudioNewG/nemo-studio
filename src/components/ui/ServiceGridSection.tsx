@@ -1,6 +1,8 @@
 import type { LucideIcon } from 'lucide-react'
 
+import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
+import Tilt from '@/components/ui/Tilt'
 import ServiceCard from '@/components/ui/ServiceCard'
 
 export default function ServiceGridSection({
@@ -25,9 +27,13 @@ export default function ServiceGridSection({
       <div className="mx-auto flex max-w-[904px] flex-col gap-8 lg:gap-12">
         <SectionHeading id={`${id}-title`} eyebrow={eyebrow} title={title} subtitle={subtitle} />
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-          {services.map((service) => (
+          {services.map((service, index) => (
             <li key={service.title} className="grid">
-              <ServiceCard icon={service.icon} title={service.title} text={service.text} />
+              <Reveal delay={(index % 3) * 0.1} className="grid">
+                <Tilt className="grid rounded-xl">
+                  <ServiceCard icon={service.icon} title={service.title} text={service.text} />
+                </Tilt>
+              </Reveal>
             </li>
           ))}
         </ul>

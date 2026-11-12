@@ -14,15 +14,19 @@ import {
 } from 'lucide-react'
 
 import AutomationHeroVisual from '@/components/pages/AiServices/AutomationHeroVisual'
+import BeforeAfterScene from '@/components/pages/AiServices/BeforeAfterScene'
 import ServiceGroupsSection from '@/components/pages/AiServices/ServiceGroupsSection'
+import TimeBackScene from '@/components/pages/AiServices/TimeBackScene'
 import ContactSection from '@/components/ui/ContactSection'
 import FaqSection from '@/components/ui/FaqSection'
 import FeatureListSection from '@/components/ui/FeatureListSection'
 import Hero from '@/components/ui/Hero'
+import SceneSection from '@/components/ui/SceneSection'
 import Seo from '@/components/ui/Seo'
 import StepsSection from '@/components/ui/StepsSection'
 import { aiServices } from '@/data/aiServices'
 import { pages } from '@/data/pages'
+import { scenes } from '@/data/scenes'
 import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildFaqPageJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
@@ -63,6 +67,14 @@ export default function AiServicesPage() {
         secondaryCta={aiServices.hero.servicesCta}
         visual={<AutomationHeroVisual />}
       />
+      <SceneSection
+        id="temps"
+        eyebrow={scenes.timeBack.eyebrow}
+        title={scenes.timeBack.title}
+        subtitle={scenes.timeBack.subtitle}
+      >
+        <TimeBackScene />
+      </SceneSection>
       <ServiceGroupsSection
         id="services"
         eyebrow={aiServices.services.eyebrow}
@@ -73,6 +85,15 @@ export default function AiServicesPage() {
           items: withIcons(group.items),
         }))}
       />
+      <SceneSection
+        id="avant-apres"
+        eyebrow={scenes.beforeAfter.eyebrow}
+        title={scenes.beforeAfter.title}
+        subtitle={scenes.beforeAfter.subtitle}
+        isMuted
+      >
+        <BeforeAfterScene />
+      </SceneSection>
       <StepsSection
         id="methode"
         eyebrow={aiServices.method.eyebrow}

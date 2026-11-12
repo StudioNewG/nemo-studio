@@ -11,15 +11,19 @@ import {
 } from 'lucide-react'
 
 import DemosSection from '@/components/pages/Websites/DemosSection'
+import NoWebsiteScene from '@/components/pages/Websites/NoWebsiteScene'
+import SearchClimbScene from '@/components/pages/Websites/SearchClimbScene'
 import ContactSection from '@/components/ui/ContactSection'
 import FaqSection from '@/components/ui/FaqSection'
 import FeatureListSection from '@/components/ui/FeatureListSection'
 import Hero from '@/components/ui/Hero'
+import SceneSection from '@/components/ui/SceneSection'
 import HeroVisual from '@/components/ui/HeroVisual'
 import Seo from '@/components/ui/Seo'
 import ServiceGridSection from '@/components/ui/ServiceGridSection'
 import StepsSection from '@/components/ui/StepsSection'
 import { pages } from '@/data/pages'
+import { scenes } from '@/data/scenes'
 import { websites } from '@/data/websites'
 import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildFaqPageJsonLd } from '@/logic/seo/jsonLd/jsonLd'
@@ -59,6 +63,14 @@ export default function WebsitesPage() {
         reassuranceItems={websites.hero.reassurances}
         visual={<HeroVisual />}
       />
+      <SceneSection
+        id="sans-site"
+        eyebrow={scenes.noWebsite.eyebrow}
+        title={scenes.noWebsite.title}
+        subtitle={scenes.noWebsite.subtitle}
+      >
+        <NoWebsiteScene />
+      </SceneSection>
       <ServiceGridSection
         id="inclus"
         eyebrow={websites.included.eyebrow}
@@ -73,6 +85,15 @@ export default function WebsitesPage() {
         subtitle={websites.seo.subtitle}
         items={withIcons(websites.seo.items)}
       />
+      <SceneSection
+        id="remontee"
+        eyebrow={scenes.searchClimb.eyebrow}
+        title={scenes.searchClimb.title}
+        subtitle={scenes.searchClimb.subtitle}
+        isMuted
+      >
+        <SearchClimbScene />
+      </SceneSection>
       <StepsSection
         id="methode"
         eyebrow={websites.method.eyebrow}

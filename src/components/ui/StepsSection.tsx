@@ -1,6 +1,8 @@
 import { cn } from '@/lib/utils'
 
+import Reveal from '@/components/ui/Reveal'
 import SectionHeading from '@/components/ui/SectionHeading'
+import Tilt from '@/components/ui/Tilt'
 import StepCard from '@/components/ui/StepCard'
 
 export default function StepsSection({
@@ -32,7 +34,11 @@ export default function StepsSection({
         >
           {steps.map((step, index) => (
             <li key={step.title} className="grid">
-              <StepCard number={index + 1} title={step.title} text={step.text} />
+              <Reveal delay={index * 0.12} className="grid">
+                <Tilt className="grid rounded-xl">
+                  <StepCard number={index + 1} title={step.title} text={step.text} />
+                </Tilt>
+              </Reveal>
             </li>
           ))}
         </ol>

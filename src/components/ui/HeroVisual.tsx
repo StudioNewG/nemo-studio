@@ -1,6 +1,9 @@
 import { CircleCheckIcon, SearchIcon } from 'lucide-react'
+import { motion } from 'motion/react'
 
+import Tilt from '@/components/ui/Tilt'
 import { websites } from '@/data/websites'
+import { revealTransition } from '@/lib/motion'
 
 const browserShapes = [
   'top-[-1px] left-[-1px] h-9 w-[430px] bg-muted',
@@ -38,34 +41,67 @@ const phoneShapes = [
 const chipClassName =
   'absolute hidden items-center gap-2 rounded-full border bg-surface px-4 py-2 text-sm font-medium whitespace-nowrap shadow-card xl:flex'
 
+const float = (distance: number, duration: number) => ({
+  animate: { y: [0, -distance, 0] },
+  transition: { duration, repeat: Infinity, ease: 'easeInOut' as const },
+})
+
 export default function HeroVisual() {
   return (
-    <div
+    <motion.div
       aria-hidden="true"
       className="relative h-[300px] w-[350px] shrink-0 xl:h-[480px] xl:w-[560px]"
+      initial={{ opacity: 0, rotateY: -24, rotateX: 10 }}
+      animate={{ opacity: 1, rotateY: 0, rotateX: 0 }}
+      transition={{ ...revealTransition, duration: 1.1, delay: 0.15 }}
+      style={{ transformPerspective: 1400 }}
     >
-      <div className="absolute top-0 left-0 h-[480px] w-[560px] origin-top-left scale-[0.625] xl:scale-100">
-        <div className="absolute top-[10px] left-[90px] h-[420px] w-[470px] rounded-xl border border-dashed border-accent" />
-        <div className="absolute top-[30px] left-[70px] h-[420px] w-[470px] rounded-xl bg-accent-soft" />
-        <div className="absolute top-[84px] left-0 h-[310px] w-[430px] overflow-hidden rounded-lg border bg-surface shadow-card">
-          {browserShapes.map((shape) => (
-            <div key={shape} className={`absolute ${shape}`} />
-          ))}
+      <Tilt maxTilt={10} className="h-full w-full">
+        <div className="absolute top-0 left-0 h-[480px] w-[560px] origin-top-left scale-[0.625] [transform-style:preserve-3d] xl:scale-100">
+          <div
+            className="absolute top-[10px] left-[90px] h-[420px] w-[470px] rounded-xl border border-dashed border-accent"
+            style={{ transform: 'translateZ(-60px)' }}
+          />
+          <div
+            className="absolute top-[30px] left-[70px] h-[420px] w-[470px] rounded-xl bg-accent-soft"
+            style={{ transform: 'translateZ(-30px)' }}
+          />
+          <motion.div
+            className="absolute top-[84px] left-0 h-[310px] w-[430px] overflow-hidden rounded-lg border bg-surface shadow-card"
+            style={{ z: 20 }}
+            {...float(6, 6)}
+          >
+            {browserShapes.map((shape) => (
+              <div key={shape} className={`absolute ${shape}`} />
+            ))}
+          </motion.div>
+          <motion.div
+            className="absolute top-[150px] left-[396px] h-[300px] w-[150px] overflow-hidden rounded-[26px] bg-inverse shadow-card"
+            style={{ z: 60 }}
+            {...float(10, 5)}
+          >
+            {phoneShapes.map((shape) => (
+              <div key={shape} className={`absolute ${shape}`} />
+            ))}
+          </motion.div>
+          <motion.div
+            className={`${chipClassName} top-[44px] left-[230px]`}
+            style={{ z: 90 }}
+            {...float(8, 4)}
+          >
+            <SearchIcon className="size-4 text-accent" />
+            {websites.visualChips.google}
+          </motion.div>
+          <motion.div
+            className={`${chipClassName} top-[416px] left-[28px]`}
+            style={{ z: 80 }}
+            {...float(7, 4.6)}
+          >
+            <CircleCheckIcon className="size-4 text-success" />
+            {websites.visualChips.together}
+          </motion.div>
         </div>
-        <div className="absolute top-[150px] left-[396px] h-[300px] w-[150px] overflow-hidden rounded-[26px] bg-inverse shadow-card">
-          {phoneShapes.map((shape) => (
-            <div key={shape} className={`absolute ${shape}`} />
-          ))}
-        </div>
-        <div className={`${chipClassName} top-[44px] left-[230px]`}>
-          <SearchIcon className="size-4 text-accent" />
-          {websites.visualChips.google}
-        </div>
-        <div className={`${chipClassName} top-[416px] left-[28px]`}>
-          <CircleCheckIcon className="size-4 text-success" />
-          {websites.visualChips.together}
-        </div>
-      </div>
-    </div>
+      </Tilt>
+    </motion.div>
   )
 }
