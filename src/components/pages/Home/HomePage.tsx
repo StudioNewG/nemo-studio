@@ -15,8 +15,7 @@ export default function HomePage() {
 
   return (
     <div ref={sectionRef} className="relative h-[400svh] bg-page">
-      {/* Si la vidéo en pleine largeur dépasse l'écran, on la cale sur le bas de l'écran plutôt que de couper le texte. */}
-      <div className="sticky top-[min(0px,calc(100svh-3.5rem-1px-57.143vw))] flex min-h-svh flex-col overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden">
         <Seo
           title={pages.home.title}
           description={pages.home.description}
@@ -25,7 +24,7 @@ export default function HomePage() {
           isIndexable={isIndexable(pages.home)}
           jsonLd={buildOrganizationJsonLd(site)}
         />
-        <header className="border-b">
+        <header className="absolute inset-x-0 top-0 z-20">
           <div className="mx-auto flex h-14 max-w-[1240px] items-center justify-between px-5">
             <Link
               to="/"
@@ -49,12 +48,7 @@ export default function HomePage() {
             </nav>
           </div>
         </header>
-        <main className="relative flex flex-1 flex-col justify-end">
-          <p className="absolute top-6 left-5 z-10 text-sm leading-5 font-semibold">
-            {home.tagline[0]}
-            <br />
-            {home.tagline[1]}
-          </p>
+        <main className="absolute inset-0 flex flex-col justify-end">
           <h1 className="sr-only">
             {name}
             {dot}
@@ -67,7 +61,7 @@ export default function HomePage() {
             playsInline
             preload="auto"
             aria-hidden="true"
-            className="aspect-[1344/768] w-full"
+            className="aspect-[1344/768] w-full shrink-0"
           />
         </main>
       </div>

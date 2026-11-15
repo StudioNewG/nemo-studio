@@ -1,5 +1,4 @@
 export const home = {
-  tagline: ['Vos projets web et mobile,', 'équipés pour réussir.'],
   wordmark: { name: 'Nemo', dot: '.', suffix: 'Studio' },
   video: {
     poster: '/videos/cheval-corde.jpg',
