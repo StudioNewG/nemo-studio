@@ -7,8 +7,10 @@ import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
 import { nextStop, stopProgress } from '@/logic/animation/sceneSteps/sceneSteps'
 import { sequenceFrame } from '@/logic/animation/sequenceFrame/sequenceFrame'
 
-// La scène se découpe en 3 parties, donc 4 arrêts, du début à la fin. Le 5e arrêt est le rideau baissé.
-const sceneStopCount = 4
+// La scène n'a que deux arrêts, le début et la fin : un seul geste la joue en entier. Le 3e arrêt est le rideau baissé.
+const sceneStopCount = 2
+// Durée de la scène jouée d'un bout à l'autre, comme une intro.
+const sceneSeconds = 3.5
 const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
 const curtainSeconds = 0.9
@@ -36,8 +38,7 @@ function wheelPixels(event: WheelEvent) {
   return event.deltaY
 }
 
-// Chaque geste joue un tiers de la scène, un geste fort la joue en entier. Arrivée à la fin, la scène
-// laisse descendre un rideau ; un geste vers le haut le remonte. Aux deux bouts, la page suit le geste
+// Le premier geste vers le bas joue toute la scène. Arrivée à la fin, la scène laisse descendre un rideau ; un geste vers le haut le remonte. Aux deux bouts, la page suit le geste
 // en résistant puis revient en place, comme une page qui défile un peu trop loin.
 export default function useSteppedImageSequence() {
   const sceneRef = useRef<HTMLElement>(null)
@@ -157,7 +158,7 @@ export default function useSteppedImageSequence() {
         from: shownProgress,
         to,
         startedAt: performance.now(),
-        seconds: isReducedMotion ? 0 : 0.6 + 1.2 * Math.abs(to - shownProgress),
+        seconds: isReducedMotion ? 0 : Math.max(0.6, sceneSeconds * Math.abs(to - shownProgress)),
         ease: isMoving ? easeOutCubic : easeInOutCubic,
       }
       isMoving = true
