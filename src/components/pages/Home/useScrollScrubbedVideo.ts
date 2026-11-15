@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 
+import { home } from '@/data/home'
 import { damp } from '@/logic/animation/damp/damp'
 import { scrollProgress } from '@/logic/animation/scrollProgress/scrollProgress'
 
 // Plus la valeur est basse, plus la vidéo glisse longtemps après un coup de molette.
 const stiffness = 4.5
 const settledGap = 0.004
+// Au-delà de 1500 pixels réels de large (écran Retina compris), la version 2688 px reste nette.
+const largeVideoFromPixels = 1500
 
 // Le défilement fixe l'instant visé de la vidéo, en avant comme en arrière : elle ne joue jamais seule.
 // Elle rejoint cet instant en glissant, ce qui donne l'élan des défilements rapides.
@@ -17,6 +20,10 @@ export default function useScrollScrubbedVideo() {
     const section = sectionRef.current
     const video = videoRef.current
     if (!section || !video) return
+    video.src =
+      window.innerWidth * window.devicePixelRatio > largeVideoFromPixels
+        ? home.video.large
+        : home.video.small
     let frame = 0
     let shownTime = 0
     let lastTimestamp = 0

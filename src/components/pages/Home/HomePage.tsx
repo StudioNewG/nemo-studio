@@ -62,7 +62,6 @@ export default function HomePage() {
           </h1>
           <video
             ref={videoRef}
-            src={home.video.src}
             poster={home.video.poster}
             muted
             playsInline
