@@ -1,0 +1,233 @@
+import { useEffect, useRef } from 'react'
+
+import { home } from '@/data/home'
+import { damp } from '@/logic/animation/damp/damp'
+import { easeInOutCubic, easeOutCubic } from '@/logic/animation/easing/easing'
+import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
+import { nextStop, stopProgress } from '@/logic/animation/sceneSteps/sceneSteps'
+import { sequenceFrame } from '@/logic/animation/sequenceFrame/sequenceFrame'
+
+// La scène se découpe en 3 parties, donc 4 arrêts, du début à la fin.
+const stopCount = 4
+// Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
+const largeFramesFromPixels = 1500
+// Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
+const wheelGestureGap = 180
+// Le sens et la force d'un geste se lisent sur ses 90 premières ms.
+const wheelDecisionDelay = 90
+const strongWheel = 260
+const strongSwipeSpeed = 1.1
+const minimumSwipe = 24
+const pullReleaseDelay = 120
+const pullSpringStiffness = 10
+
+function frameUrl(folder: string, index: number) {
+  return `${folder}/${String(index).padStart(3, '0')}.webp`
+}
+
+function wheelPixels(event: WheelEvent) {
+  if (event.deltaMode === 1) return event.deltaY * 16
+  if (event.deltaMode === 2) return event.deltaY * window.innerHeight
+  return event.deltaY
+}
+
+// Chaque geste joue un tiers de la scène, un geste fort la joue en entier. Aux deux bouts, la scène
+// suit le geste en résistant puis revient en place, comme une page qui défile un peu trop loin.
+export default function useSteppedImageSequence() {
+  const sceneRef = useRef<HTMLElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const scene = sceneRef.current
+    const canvas = canvasRef.current
+    const context = canvas?.getContext('2d')
+    if (!scene || !canvas || !context) return
+    const { frameCount, large, small } = home.sequence
+    const folder =
+      window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
+    const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const frames = Array.from({ length: frameCount }, () => new Image())
+    const isLoaded = new Array<boolean>(frameCount).fill(false)
+    let stop = 0
+    let shownProgress = 0
+    let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
+    let isMoving = false
+    let pull = 0
+    let isPulling = false
+    let lastWheelAt = -Infinity
+    let wheelSum = 0
+    let hasWheelDecided = true
+    let decisionTimer = 0
+    let touch = { startY: 0, lastY: 0, startedAt: 0, hasPulled: false }
+    let lastTimestamp = 0
+    let frame = 0
+    let isDisposed = false
+
+    const nearestLoaded = (index: number) => {
+      for (let distance = 0; distance < frameCount; distance += 1) {
+        if (isLoaded[index - distance]) return index - distance
+        if (isLoaded[index + distance]) return index + distance
+      }
+      return -1
+    }
+    const draw = () => {
+      const { width, height } = canvas.getBoundingClientRect()
+      const pixelWidth = Math.round(width * window.devicePixelRatio)
+      const pixelHeight = Math.round(height * window.devicePixelRatio)
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth
+        canvas.height = pixelHeight
+      }
+      const { current, next, blend } = sequenceFrame(shownProgress, frameCount)
+      const base = nearestLoaded(current)
+      if (base < 0) return
+      context.globalAlpha = 1
+      context.drawImage(frames[base]!, 0, 0, pixelWidth, pixelHeight)
+      if (blend > 0 && base === current && isLoaded[next]) {
+        context.globalAlpha = blend
+        context.drawImage(frames[next]!, 0, 0, pixelWidth, pixelHeight)
+      }
+    }
+    const step = (timestamp: number) => {
+      frame = 0
+      const deltaSeconds = lastTimestamp
+        ? Math.min((timestamp - lastTimestamp) / 1000, 0.1)
+        : 1 / 60
+      lastTimestamp = timestamp
+      if (isMoving) {
+        const elapsed = tween.seconds ? (timestamp - tween.startedAt) / 1000 / tween.seconds : 1
+        shownProgress =
+          elapsed >= 1 ? tween.to : tween.from + (tween.to - tween.from) * tween.ease(elapsed)
+        isMoving = elapsed < 1
+      }
+      if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
+        isPulling = false
+      }
+      if (!isPulling && pull !== 0) {
+        pull = damp(pull, 0, pullSpringStiffness, deltaSeconds)
+        if (Math.abs(pull) < 0.5) pull = 0
+      }
+      scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
+      draw()
+      if (isMoving || isPulling || pull !== 0) frame = requestAnimationFrame(step)
+      else lastTimestamp = 0
+    }
+    const start = () => {
+      if (!frame && !isDisposed) frame = requestAnimationFrame(step)
+    }
+    const move = (direction: number, isStrong: boolean) => {
+      const target = nextStop(stop, direction, isStrong, stopCount)
+      if (target === stop) return
+      stop = target
+      const to = stopProgress(stop, stopCount, frameCount)
+      tween = {
+        from: shownProgress,
+        to,
+        startedAt: performance.now(),
+        seconds: isReducedMotion ? 0 : 0.6 + 1.2 * Math.abs(to - shownProgress),
+        ease: isMoving ? easeOutCubic : easeInOutCubic,
+      }
+      isMoving = true
+      start()
+    }
+    const isPastEnd = (forward: number) =>
+      !isMoving && ((forward > 0 && stop === stopCount - 1) || (forward < 0 && stop === 0))
+
+    const decideWheel = () => {
+      window.clearTimeout(decisionTimer)
+      if (hasWheelDecided) return
+      hasWheelDecided = true
+      if (Math.abs(wheelSum) >= 4) move(wheelSum, Math.abs(wheelSum) > strongWheel)
+    }
+    const onWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      const delta = wheelPixels(event)
+      const now = performance.now()
+      if (now - lastWheelAt > wheelGestureGap) {
+        wheelSum = 0
+        hasWheelDecided = false
+        window.clearTimeout(decisionTimer)
+        decisionTimer = window.setTimeout(decideWheel, wheelDecisionDelay)
+      }
+      lastWheelAt = now
+      wheelSum += delta
+      if (isPastEnd(delta)) {
+        pull += delta
+        isPulling = true
+        start()
+      }
+      if (Math.abs(wheelSum) > strongWheel) decideWheel()
+    }
+    const onTouchStart = (event: TouchEvent) => {
+      const y = event.touches[0]!.clientY
+      touch = { startY: y, lastY: y, startedAt: performance.now(), hasPulled: false }
+    }
+    const onTouchMove = (event: TouchEvent) => {
+      event.preventDefault()
+      touch.lastY = event.touches[0]!.clientY
+      const travel = touch.startY - touch.lastY
+      if (touch.hasPulled || isPastEnd(travel)) {
+        touch.hasPulled = true
+        pull = travel
+        isPulling = true
+        start()
+      }
+    }
+    const onTouchEnd = () => {
+      const travel = touch.startY - touch.lastY
+      const speed = Math.abs(travel) / Math.max(performance.now() - touch.startedAt, 1)
+      if (touch.hasPulled) {
+        touch.hasPulled = false
+        isPulling = false
+        start()
+        return
+      }
+      if (Math.abs(travel) < minimumSwipe) return
+      move(travel, speed > strongSwipeSpeed || Math.abs(travel) > window.innerHeight * 0.45)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      const isBack =
+        event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)
+      const isForward = event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' '
+      if (event.key === 'Home' || event.key === 'End') move(event.key === 'End' ? 1 : -1, true)
+      else if (isBack || isForward) move(isBack ? -1 : 1, false)
+      else return
+      event.preventDefault()
+    }
+
+    // La première image d'abord, puis les autres dans l'ordre de l'animation.
+    frames.forEach((image, index) => {
+      image.decoding = 'async'
+      image.onload = () => {
+        isLoaded[index] = true
+        start()
+      }
+      image.src = frameUrl(folder, index)
+    })
+
+    window.addEventListener('wheel', onWheel, { passive: false })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchmove', onTouchMove, { passive: false })
+    window.addEventListener('touchend', onTouchEnd)
+    window.addEventListener('touchcancel', onTouchEnd)
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener('resize', start)
+    return () => {
+      isDisposed = true
+      cancelAnimationFrame(frame)
+      window.clearTimeout(decisionTimer)
+      frames.forEach((image) => {
+        image.onload = null
+      })
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchmove', onTouchMove)
+      window.removeEventListener('touchend', onTouchEnd)
+      window.removeEventListener('touchcancel', onTouchEnd)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('resize', start)
+    }
+  }, [])
+
+  return { sceneRef, canvasRef }
+}
