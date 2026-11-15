@@ -48,18 +48,8 @@ export default function HomePage() {
             </nav>
           </div>
         </header>
-        <main className="relative flex-1">
-          <video
-            ref={videoRef}
-            src={home.video.src}
-            poster={home.video.poster}
-            muted
-            playsInline
-            preload="auto"
-            aria-hidden="true"
-            className="absolute inset-0 size-full object-contain object-bottom"
-          />
-          <p className="relative px-5 pt-6 text-sm leading-5 font-semibold">
+        <main className="flex flex-1 flex-col justify-between">
+          <p className="px-5 pt-6 text-sm leading-5 font-semibold">
             {home.tagline[0]}
             <br />
             {home.tagline[1]}
@@ -69,6 +59,16 @@ export default function HomePage() {
             {dot}
             {suffix}
           </h1>
+          <video
+            ref={videoRef}
+            src={home.video.src}
+            poster={home.video.poster}
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="h-[75vh] w-screen object-contain object-bottom"
+          />
         </main>
       </div>
     </div>
