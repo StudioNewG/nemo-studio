@@ -61,7 +61,7 @@ export default function HomePage() {
             playsInline
             preload="auto"
             aria-hidden="true"
-            className="mx-auto [mask-image:linear-gradient(to_bottom,transparent,black_8%)] aspect-[1344/768] w-[min(100%,calc((100svh-6rem)*1.75))] shrink-0"
+            className="[mask-image:linear-gradient(to_bottom,transparent,black_8%)] aspect-[1344/768] w-[min(100%,calc((100svh-6rem)*1.75))] shrink-0"
           />
         </main>
       </div>
