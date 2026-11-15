@@ -1,8 +1,14 @@
 import { useEffect, useRef } from 'react'
 
+import { damp } from '@/logic/animation/damp/damp'
 import { scrollProgress } from '@/logic/animation/scrollProgress/scrollProgress'
 
-// Le défilement fixe l'instant de la vidéo, en avant comme en arrière : elle ne joue jamais seule.
+// Plus la valeur est basse, plus la vidéo glisse longtemps après un coup de molette.
+const stiffness = 4.5
+const settledGap = 0.004
+
+// Le défilement fixe l'instant visé de la vidéo, en avant comme en arrière : elle ne joue jamais seule.
+// Elle rejoint cet instant en glissant, ce qui donne l'élan des défilements rapides.
 export default function useScrollScrubbedVideo() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -12,16 +18,34 @@ export default function useScrollScrubbedVideo() {
     const video = videoRef.current
     if (!section || !video) return
     let frame = 0
+    let shownTime = 0
+    let lastTimestamp = 0
 
-    const seek = () => {
+    const targetTime = () => {
+      const { top, height } = section.getBoundingClientRect()
+      return scrollProgress(top, height, window.innerHeight) * video.duration
+    }
+    const step = (timestamp: number) => {
       frame = 0
       if (!Number.isFinite(video.duration)) return
-      const { top, height } = section.getBoundingClientRect()
-      const target = scrollProgress(top, height, window.innerHeight) * video.duration
-      if (Math.abs(video.currentTime - target) > 0.01) video.currentTime = target
+      const target = targetTime()
+      const deltaSeconds = lastTimestamp
+        ? Math.min((timestamp - lastTimestamp) / 1000, 0.1)
+        : 1 / 60
+      lastTimestamp = timestamp
+      shownTime = damp(shownTime, target, stiffness, deltaSeconds)
+      if (Math.abs(target - shownTime) < settledGap) shownTime = target
+      video.currentTime = shownTime
+      if (shownTime === target) lastTimestamp = 0
+      else frame = requestAnimationFrame(step)
     }
-    const requestSeek = () => {
-      if (!frame) frame = requestAnimationFrame(seek)
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(step)
+    }
+    const jumpToScroll = () => {
+      if (!Number.isFinite(video.duration)) return
+      shownTime = targetTime()
+      video.currentTime = shownTime
     }
     // Safari iOS n'affiche les images d'une vidéo jamais lancée qu'après un premier play.
     const unlock = () => {
@@ -29,22 +53,22 @@ export default function useScrollScrubbedVideo() {
         .play()
         .then(() => {
           video.pause()
-          requestSeek()
+          start()
         })
         .catch(() => {})
     }
 
-    window.addEventListener('scroll', requestSeek, { passive: true })
-    window.addEventListener('resize', requestSeek)
+    window.addEventListener('scroll', start, { passive: true })
+    window.addEventListener('resize', start)
     window.addEventListener('touchstart', unlock, { once: true, passive: true })
-    video.addEventListener('loadedmetadata', requestSeek)
-    requestSeek()
+    video.addEventListener('loadedmetadata', jumpToScroll)
+    jumpToScroll()
     return () => {
       cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', requestSeek)
-      window.removeEventListener('resize', requestSeek)
+      window.removeEventListener('scroll', start)
+      window.removeEventListener('resize', start)
       window.removeEventListener('touchstart', unlock)
-      video.removeEventListener('loadedmetadata', requestSeek)
+      video.removeEventListener('loadedmetadata', jumpToScroll)
     }
   }, [])
 
