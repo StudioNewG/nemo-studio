@@ -1,4 +1,4 @@
-import useScrollScrubbedVideo from '@/components/pages/Home/useScrollScrubbedVideo'
+import useScrollImageSequence from '@/components/pages/Home/useScrollImageSequence'
 import Seo from '@/components/ui/Seo'
 import { home } from '@/data/home'
 import { pages } from '@/data/pages'
@@ -8,7 +8,7 @@ import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function HomePage() {
   const { name, dot, suffix } = home.wordmark
-  const { sectionRef, videoRef } = useScrollScrubbedVideo()
+  const { sectionRef, canvasRef } = useScrollImageSequence()
 
   return (
     <div ref={sectionRef} className="relative h-[400svh] bg-page">
@@ -27,15 +27,13 @@ export default function HomePage() {
             {dot}
             {suffix}
           </h1>
-          <video
-            ref={videoRef}
-            poster={home.video.poster}
-            muted
-            playsInline
-            preload="auto"
+          <div
             aria-hidden="true"
-            className="[mask-image:linear-gradient(to_bottom,transparent,black_8%)] aspect-[1344/768] w-full shrink-0"
-          />
+            className="relative [mask-image:linear-gradient(to_bottom,transparent,black_8%)] aspect-[2560/1463] w-full shrink-0"
+          >
+            <img src={home.sequence.poster} alt="" className="absolute inset-0 size-full" />
+            <canvas ref={canvasRef} className="absolute inset-0 size-full" />
+          </div>
         </main>
       </div>
     </div>
