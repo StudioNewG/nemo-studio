@@ -6,7 +6,7 @@ test.describe('Erreurs du formulaire', () => {
   test('signale les champs fautifs, puis l’échec du serveur sans perdre la saisie', async ({
     page,
   }) => {
-    await page.goto('/#contact')
+    await page.goto('/sites-web#contact')
     const form = page.locator('#contact form')
 
     await form.getByRole('button', { name: 'Envoyer ma demande' }).click()
@@ -45,7 +45,7 @@ test.describe('Erreurs du formulaire', () => {
   test('renvoie vers le téléphone quand la limite d’envois est atteinte', async ({ page }) => {
     const limitedApi = answerContactApi(page, 429)
     await limitedApi.ready
-    await page.goto('/#contact')
+    await page.goto('/sites-web#contact')
 
     await fillContactForm(page, { name: 'Lucien Martin', phone: '06 12 34 56 78' })
     await page.getByRole('button', { name: 'Envoyer ma demande' }).click()

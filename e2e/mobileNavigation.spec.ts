@@ -4,7 +4,7 @@ test.describe('Navigation secondaire', () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) >= 1024, 'Menu propre au mobile')
 
   test('le menu mobile mène à la page d’offre choisie et se referme', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/sites-web')
 
     await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
     await page.getByRole('dialog').getByRole('link', { name: 'Sites web' }).click()
@@ -20,7 +20,7 @@ test.describe('Navigation secondaire', () => {
   })
 
   test('la croix referme le menu sans changer de page', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/sites-web')
 
     await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
     await page.getByRole('button', { name: 'Fermer le menu' }).click()

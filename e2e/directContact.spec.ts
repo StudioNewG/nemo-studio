@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('Contact direct', () => {
   test('la section Contact propose d’appeler et d’écrire sur WhatsApp', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/sites-web')
 
     const contactSection = page.locator('#contact')
     const callLink = contactSection.getByRole('link', { name: 'Appeler' })
@@ -15,7 +15,7 @@ test.describe('Contact direct', () => {
 
   test('le menu mobile propose d’appeler', async ({ page, viewport }) => {
     test.skip((viewport?.width ?? 0) >= 1024, 'Menu propre au mobile')
-    await page.goto('/')
+    await page.goto('/sites-web')
 
     await page.getByRole('button', { name: 'Ouvrir le menu' }).click()
 
