@@ -7,8 +7,13 @@ import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
 import { nextStop, stopProgress } from '@/logic/animation/sceneSteps/sceneSteps'
 import { sequenceFrame } from '@/logic/animation/sequenceFrame/sequenceFrame'
 
-// La scène se découpe en 3 parties, donc 4 arrêts, du début à la fin.
-const stopCount = 4
+// La scène se découpe en 3 parties, donc 4 arrêts, du début à la fin. Le 5e arrêt est le rideau baissé.
+const sceneStopCount = 4
+const curtainStop = sceneStopCount
+const stopCount = sceneStopCount + 1
+const curtainSeconds = 0.9
+// Au repos, le rideau remonte de 100 px de plus pour que son ombre sorte de l'écran.
+const curtainShadowRoom = 100
 // Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
 const largeFramesFromPixels = 1500
 // Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
@@ -31,17 +36,20 @@ function wheelPixels(event: WheelEvent) {
   return event.deltaY
 }
 
-// Chaque geste joue un tiers de la scène, un geste fort la joue en entier. Aux deux bouts, la scène
-// suit le geste en résistant puis revient en place, comme une page qui défile un peu trop loin.
+// Chaque geste joue un tiers de la scène, un geste fort la joue en entier. Arrivée à la fin, la scène
+// laisse descendre un rideau ; un geste vers le haut le remonte. Aux deux bouts, la page suit le geste
+// en résistant puis revient en place, comme une page qui défile un peu trop loin.
 export default function useSteppedImageSequence() {
   const sceneRef = useRef<HTMLElement>(null)
+  const curtainRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const scene = sceneRef.current
+    const curtain = curtainRef.current
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
-    if (!scene || !canvas || !context) return
+    if (!scene || !curtain || !canvas || !context) return
     const { frameCount, large, small } = home.sequence
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
@@ -52,6 +60,8 @@ export default function useSteppedImageSequence() {
     let shownProgress = 0
     let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
     let isMoving = false
+    let curtainShown = 0
+    let curtainTween = { from: 0, to: 0, startedAt: 0 }
     let pull = 0
     let isPulling = false
     let lastWheelAt = -Infinity
@@ -99,7 +109,21 @@ export default function useSteppedImageSequence() {
         shownProgress =
           elapsed >= 1 ? tween.to : tween.from + (tween.to - tween.from) * tween.ease(elapsed)
         isMoving = elapsed < 1
+        const hasReachedEndGoingForward = !isMoving && tween.to === 1 && tween.from < 1
+        if (hasReachedEndGoingForward) stop = curtainStop
       }
+      const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
+      if (curtainTarget !== curtainTween.to) {
+        curtainTween = { from: curtainShown, to: curtainTarget, startedAt: timestamp }
+      }
+      const curtainElapsed = isReducedMotion
+        ? 1
+        : (timestamp - curtainTween.startedAt) / 1000 / curtainSeconds
+      curtainShown =
+        curtainElapsed >= 1
+          ? curtainTween.to
+          : curtainTween.from +
+            (curtainTween.to - curtainTween.from) * easeInOutCubic(curtainElapsed)
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
         isPulling = false
       }
@@ -107,9 +131,14 @@ export default function useSteppedImageSequence() {
         pull = damp(pull, 0, pullSpringStiffness, deltaSeconds)
         if (Math.abs(pull) < 0.5) pull = 0
       }
-      scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
+      const offset = -rubberBand(pull, window.innerHeight * 0.12)
+      const isCurtainPulled = stop === curtainStop
+      scene.style.translate = `0 ${isCurtainPulled ? 0 : offset}px`
+      curtain.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px + ${isCurtainPulled ? offset : 0}px)`
       draw()
-      if (isMoving || isPulling || pull !== 0) frame = requestAnimationFrame(step)
+      const isCurtainMoving = curtainShown !== curtainTween.to
+      if (isMoving || isCurtainMoving || isPulling || pull !== 0)
+        frame = requestAnimationFrame(step)
       else lastTimestamp = 0
     }
     const start = () => {
@@ -119,7 +148,11 @@ export default function useSteppedImageSequence() {
       const target = nextStop(stop, direction, isStrong, stopCount)
       if (target === stop) return
       stop = target
-      const to = stopProgress(stop, stopCount, frameCount)
+      const to = stopProgress(Math.min(stop, sceneStopCount - 1), sceneStopCount, frameCount)
+      if (to === shownProgress && !isMoving) {
+        start()
+        return
+      }
       tween = {
         from: shownProgress,
         to,
@@ -131,7 +164,8 @@ export default function useSteppedImageSequence() {
       start()
     }
     const isPastEnd = (forward: number) =>
-      !isMoving && ((forward > 0 && stop === stopCount - 1) || (forward < 0 && stop === 0))
+      (forward > 0 && stop === curtainStop && curtainShown === 1) ||
+      (forward < 0 && stop === 0 && !isMoving)
 
     const decideWheel = () => {
       window.clearTimeout(decisionTimer)
@@ -229,5 +263,5 @@ export default function useSteppedImageSequence() {
     }
   }, [])
 
-  return { sceneRef, canvasRef }
+  return { sceneRef, curtainRef, canvasRef }
 }

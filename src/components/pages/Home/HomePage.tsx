@@ -8,7 +8,7 @@ import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function HomePage() {
   const { name, dot, suffix } = home.wordmark
-  const { sceneRef, canvasRef } = useSteppedImageSequence()
+  const { sceneRef, curtainRef, canvasRef } = useSteppedImageSequence()
 
   return (
     <div className="relative h-svh overflow-hidden overscroll-none bg-page">
@@ -34,6 +34,11 @@ export default function HomePage() {
           <canvas ref={canvasRef} className="absolute inset-0 size-full" />
         </div>
       </main>
+      <div
+        ref={curtainRef}
+        aria-hidden="true"
+        className="absolute inset-0 -bottom-[20svh] translate-y-[calc(-100%-100px)] bg-page shadow-[0_24px_60px_rgb(0_0_0/0.12)]"
+      />
     </div>
   )
 }
