@@ -217,7 +217,9 @@ export default function useSteppedImageSequence() {
     }
     const move = (direction: number, isStrong: boolean) => {
       if (settledCount < frameCount) return
-      const wanted = nextStop(stop, direction, isStrong, stopCount)
+      // Lever le rideau relâche la corde : la scène se rejoue alors à l'envers jusqu'au début.
+      const isLiftingCurtain = stop === curtainStop && direction < 0
+      const wanted = isLiftingCurtain ? 0 : nextStop(stop, direction, isStrong, stopCount)
       // Avant que le cheval tire la corde, on joue la scène : c'est la corde qui fera tomber le rideau.
       const target = wanted === curtainStop && shownProgress < pullProgress ? curtainStop - 1 : wanted
       if (target === stop) return
