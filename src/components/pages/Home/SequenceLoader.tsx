@@ -10,7 +10,7 @@ export default function SequenceLoader({ percent }: SequenceLoaderProps) {
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={percent}
-      className="absolute left-5 top-5 z-10 grid size-14 place-items-center md:left-8"
+      className="pointer-events-none absolute right-5 top-5 z-50 grid size-14 place-items-center md:right-8"
     >
       <div className="loader-ring absolute inset-0 motion-reduce:animate-none" />
       <span className="font-mono text-[11px] font-medium tabular-nums text-accent">

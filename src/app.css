@@ -140,8 +140,9 @@
   font-weight: 650;
 }
 
-/* Pendant que le drap se déroule ou remonte, seul le drap se voit, par-dessus l'intro du cheval. */
-[data-draping] {
+/* Le drap est posé sur l'intro du cheval, qui se voit quand il se déroule, remonte ou se soulève. */
+[data-draping],
+[data-curtain][data-fabric] {
   background-color: transparent;
 }
 

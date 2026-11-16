@@ -28,6 +28,8 @@ const strongSwipeSpeed = 1.1
 const minimumSwipe = 24
 const pullReleaseDelay = 120
 const pullSpringStiffness = 10
+// Au premier lancement, le loader consacre sa première moitié au chargement des images, la seconde à la lecture.
+const loadingPercent = 50
 
 function frameUrl(folder: string, index: number) {
   return `${folder}/${String(index).padStart(3, '0')}.webp`
@@ -39,8 +41,8 @@ function wheelPixels(event: WheelEvent) {
   return event.deltaY
 }
 
-// La scène attend que toutes ses images soient chargées et décodées. Le premier geste vers le bas la joue
-// en entier, et quand le cheval tire la corde, un rideau descend qui porte la page, et la page défile alors normalement. Un geste vers le haut tout en haut de la page
+// La scène attend que toutes ses images soient chargées et décodées, puis se joue d'elle-même. Un geste
+// vers le bas la rejoue en entier, et quand le cheval tire la corde, un rideau descend qui porte la page, et la page défile alors normalement. Un geste vers le haut tout en haut de la page
 // remonte le rideau. Au début de la scène, un geste vers le haut fait résister puis revenir la scène.
 export default function useSteppedImageSequence() {
   const sceneRef = useRef<HTMLDivElement>(null)
@@ -48,7 +50,8 @@ export default function useSteppedImageSequence() {
   const shellRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fabricRef = useRef<HTMLCanvasElement>(null)
-  const [loadedPercent, setLoadedPercent] = useState(0)
+  // Le pourcentage du loader, ou null quand la scène ne se charge ni ne se joue.
+  const [loaderPercent, setLoaderPercent] = useState<number | null>(0)
 
   useEffect(() => {
     const scene = sceneRef.current
@@ -65,12 +68,14 @@ export default function useSteppedImageSequence() {
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
+    // Le drap couvre seul le premier écran : sous lui, on garde la scène du cheval visible quand on le soulève.
+    if (fabric) curtain.dataset.fabric = ''
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
     let settledCount = 0
     let stop = 0
     let shownProgress = 0
-    let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
+    let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic, loaderFrom: 0 }
     let isMoving = false
     // 0 rideau remonté, 0,5 en mouvement, 1 posé et laissant place à la page.
     let curtainShown = 0
@@ -88,6 +93,19 @@ export default function useSteppedImageSequence() {
     let frame = 0
     let isDisposed = false
 
+    const showLoader = () => {
+      if (settledCount < frameCount) {
+        setLoaderPercent(Math.floor((settledCount * loadingPercent) / frameCount))
+        return
+      }
+      const isPlaying = isMoving && tween.to === 1 && tween.from < 1
+      if (!isPlaying) {
+        setLoaderPercent(null)
+        return
+      }
+      const playedShare = (shownProgress - tween.from) / (1 - tween.from)
+      setLoaderPercent(Math.floor(tween.loaderFrom + playedShare * (100 - tween.loaderFrom)))
+    }
     const nearestLoaded = (index: number) => {
       for (let distance = 0; distance < frameCount; distance += 1) {
         if (isLoaded[index - distance]) return index - distance
@@ -128,6 +146,7 @@ export default function useSteppedImageSequence() {
         const hasCrossedPull = tween.from < pullProgress && shownProgress >= pullProgress
         const hasReachedEndPastPull = !isMoving && tween.from >= pullProgress && tween.from < 1
         if (isGoingForward && (hasCrossedPull || hasReachedEndPastPull)) stop = curtainStop
+        showLoader()
       }
       const curtainTarget = stop === curtainStop ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
@@ -212,6 +231,7 @@ export default function useSteppedImageSequence() {
         startedAt: performance.now(),
         seconds: isReducedMotion ? 0 : Math.max(0.6, sceneSeconds * Math.abs(to - shownProgress)),
         ease: isMoving ? easeOutCubic : easeInOutCubic,
+        loaderFrom: 0,
       }
       isMoving = true
       start()
@@ -331,7 +351,11 @@ export default function useSteppedImageSequence() {
       if (isDisposed) return
       isLoaded[index] = hasLoaded
       settledCount += 1
-      setLoadedPercent(Math.floor((settledCount * 100) / frameCount))
+      showLoader()
+      if (settledCount === frameCount && stop === 0 && !isMoving) {
+        move(1, false)
+        tween.loaderFrom = loadingPercent
+      }
       start()
     }
     frames.forEach((image, index) => {
@@ -395,5 +419,5 @@ export default function useSteppedImageSequence() {
     }
   }, [])
 
-  return { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loadedPercent }
+  return { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loaderPercent }
 }

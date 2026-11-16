@@ -13,7 +13,7 @@ import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function HomePage() {
-  const { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loadedPercent } =
+  const { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loaderPercent } =
     useSteppedImageSequence()
   const { hash } = useLocation()
 
@@ -48,7 +48,6 @@ export default function HomePage() {
           <canvas ref={canvasRef} className="absolute inset-0 size-full" />
         </div>
       </div>
-      {loadedPercent < 100 && <SequenceLoader percent={loadedPercent} />}
       <div ref={shellRef} className="invisible absolute inset-0">
         <div
           ref={curtainRef}
@@ -69,6 +68,7 @@ export default function HomePage() {
           </main>
         </div>
       </div>
+      {loaderPercent !== null && <SequenceLoader percent={loaderPercent} />}
     </div>
   )
 }
