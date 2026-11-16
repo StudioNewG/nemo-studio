@@ -49,11 +49,6 @@ export default function HomePage() {
           <canvas ref={canvasRef} className="absolute inset-0 size-full" />
         </div>
       </div>
-      <canvas
-        ref={fabricRef}
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute inset-0 size-full"
-      />
       <div ref={shellRef} className="invisible absolute inset-0">
         <div
           ref={curtainRef}
@@ -71,6 +66,11 @@ export default function HomePage() {
           <HomeFooter />
         </div>
       </div>
+      <canvas
+        ref={fabricRef}
+        aria-hidden="true"
+        className="pointer-events-none invisible absolute inset-0 size-full"
+      />
     </div>
   )
 }

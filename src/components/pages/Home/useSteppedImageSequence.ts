@@ -1,14 +1,17 @@
 import { useEffect, useRef } from 'react'
 
 import { home } from '@/data/home'
-import { damp } from '@/logic/animation/damp/damp'
 import { createFabricCurtain } from '@/components/pages/Home/fabricCurtain'
 import {
+  airMotion,
   curtainUnroll,
   dropSeconds,
   foldDepth,
+  restFold,
+  rollRadius,
   settleSeconds,
 } from '@/logic/animation/curtainFabric/curtainFabric'
+import { damp } from '@/logic/animation/damp/damp'
 import { easeInOutCubic, easeOutCubic } from '@/logic/animation/easing/easing'
 import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
 import { nextStop, stopProgress } from '@/logic/animation/sceneSteps/sceneSteps'
@@ -22,6 +25,8 @@ const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
 const riseSeconds = 0.9
 const fadeSeconds = 0.5
+const relaxSeconds = 0.4
+const rollThickness = 4
 // Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
 const largeFramesFromPixels = 1500
 // Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
@@ -74,9 +79,11 @@ export default function useSteppedImageSequence() {
     let shownProgress = 0
     let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
     let isMoving = false
-    // 0 rideau remonté, 1 rideau posé et immobile, 0,5 entre les deux.
+    // 0 rideau remonté, 0,5 en mouvement, 0,75 posé avec ses plis, 1 détendu et laissant place à la page.
     let curtainShown = 0
     let unroll = 0
+    let fullLength = window.innerHeight
+    let relaxStartedAt: number | null = null
     let curtainTween = { from: 0, to: 0, startedAt: 0 }
     let pull = 0
     let isPulling = false
@@ -132,11 +139,13 @@ export default function useSteppedImageSequence() {
       const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
         curtainTween = { from: unroll, to: curtainTarget, startedAt: timestamp }
+        relaxStartedAt = null
         shell.style.translate = '0 0'
-        if (curtainTarget === 1) fabric?.capture(shell)
+        if (fabric) fullLength = fabric.capture(shell)
       }
       const curtainElapsed = (timestamp - curtainTween.startedAt) / 1000
       let fold = 0
+      let air = 0
       if (!fabric) {
         const share = Math.min(curtainElapsed / fadeSeconds, 1)
         unroll = curtainTween.from + (curtainTween.to - curtainTween.from) * share
@@ -146,18 +155,35 @@ export default function useSteppedImageSequence() {
       } else if (curtainTween.to === 1) {
         unroll = curtainTween.from + (1 - curtainTween.from) * curtainUnroll(curtainElapsed)
         fold = foldDepth(curtainElapsed)
-        curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 1 : 0.5
+        air = airMotion(curtainElapsed)
+        if (relaxStartedAt !== null) {
+          const share = Math.min((timestamp - relaxStartedAt) / 1000 / relaxSeconds, 1)
+          fold = restFold * (1 - easeOutCubic(share))
+          curtainShown = share === 1 ? 1 : 0.5
+        } else {
+          curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 0.75 : 0.5
+        }
       } else {
         const share = Math.min(curtainElapsed / riseSeconds, 1)
         unroll = curtainTween.from * (1 - easeInOutCubic(share))
         fold = 0.6 * Math.sin(Math.PI * share)
+        air = Math.sin(Math.PI * share)
         curtainShown = share === 1 ? 0 : 0.5
       }
       if (fabric) {
-        const isFabricShown = curtainShown === 0.5
-        shell.style.visibility = curtainShown === 1 ? 'visible' : 'hidden'
+        const isFabricShown = curtainShown === 0.5 || curtainShown === 0.75
+        shell.style.visibility = curtainShown >= 0.75 ? 'visible' : 'hidden'
         fabricCanvas.style.visibility = isFabricShown ? 'visible' : 'hidden'
-        if (isFabricShown) fabric.render(unroll, fold, timestamp / 1000)
+        if (isFabricShown) {
+          const length = unroll * fullLength
+          fabric.render({
+            length,
+            radius: rollRadius(length, fullLength, rollThickness),
+            fold,
+            air,
+            seconds: timestamp / 1000,
+          })
+        }
       }
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
         isPulling = false
@@ -167,7 +193,7 @@ export default function useSteppedImageSequence() {
         if (Math.abs(pull) < 0.5) pull = 0
       }
       scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
-      const isCurtainOpen = curtainShown === 1 && stop === curtainStop
+      const isCurtainOpen = curtainShown >= 0.75 && stop === curtainStop
       if (isCurtainOpen !== wasOpen) {
         wasOpen = isCurtainOpen
         curtain.inert = !isCurtainOpen
@@ -186,7 +212,17 @@ export default function useSteppedImageSequence() {
     const start = () => {
       if (!frame && !isDisposed) frame = requestAnimationFrame(step)
     }
+    // Rideau posé avec ses plis : le premier geste vers le bas les détend et laisse la place à la page nette.
+    const relax = () => {
+      if (curtainShown !== 0.75 || relaxStartedAt !== null) return
+      relaxStartedAt = performance.now()
+      start()
+    }
     const move = (direction: number, isStrong: boolean) => {
+      if (direction > 0 && curtainShown === 0.75) {
+        relax()
+        return
+      }
       const target = nextStop(stop, direction, isStrong, stopCount)
       if (target === stop) return
       stop = target
@@ -316,6 +352,7 @@ export default function useSteppedImageSequence() {
       image.src = frameUrl(folder, index)
     })
 
+    curtain.addEventListener('scroll', relax)
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: false })
@@ -330,6 +367,7 @@ export default function useSteppedImageSequence() {
       frames.forEach((image) => {
         image.onload = null
       })
+      curtain.removeEventListener('scroll', relax)
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove)

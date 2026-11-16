@@ -1,5 +1,6 @@
 export const dropSeconds = 1.4
 export const settleSeconds = 1
+export const restFold = 0.28
 
 // Ressort un peu amorti : il dépasse d'environ 3 % puis revient, le rebond d'un tissu qui se pose.
 const damping = 0.75
@@ -26,7 +27,17 @@ export function curtainUnroll(seconds: number) {
 export function foldDepth(seconds: number) {
   if (seconds < dropSeconds) {
     const share = Math.max(seconds, 0) / dropSeconds
-    return 0.6 + 0.6 * share * share * (3 - 2 * share)
+    return 0.7 + 0.4 * share * share * (3 - 2 * share)
   }
-  return 1.2 * Math.exp(-(seconds - dropSeconds) * 4.5)
+  return restFold + (1.1 - restFold) * Math.exp(-(seconds - dropSeconds) * 4.5)
+}
+
+export function airMotion(seconds: number) {
+  if (seconds < dropSeconds) return 1
+  return Math.exp(-(seconds - dropSeconds) * 3)
+}
+
+// Le tissu enroulé occupe la surface d'un disque : longueur restante fois épaisseur.
+export function rollRadius(unrolledLength: number, fullLength: number, thickness: number) {
+  return Math.sqrt((Math.max(fullLength - unrolledLength, 0) * thickness) / Math.PI)
 }
