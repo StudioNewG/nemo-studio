@@ -44,14 +44,17 @@ function wheelPixels(event: WheelEvent) {
 export default function useSteppedImageSequence() {
   const sceneRef = useRef<HTMLDivElement>(null)
   const curtainRef = useRef<HTMLDivElement>(null)
+  const shellRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const scene = sceneRef.current
     const curtain = curtainRef.current
+    const shell = shellRef.current
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
-    if (!scene || !curtain || !canvas || !context) return
+    if (!scene || !curtain || !shell || !canvas || !context) return
+    let wasOpen = false
     const { frameCount, large, small } = home.sequence
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
@@ -135,11 +138,16 @@ export default function useSteppedImageSequence() {
         if (Math.abs(pull) < 0.5) pull = 0
       }
       scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
-      curtain.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px)`
+      shell.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px)`
       const isCurtainOpen = curtainShown === 1 && stop === curtainStop
-      if (curtain.inert === isCurtainOpen) {
+      if (isCurtainOpen !== wasOpen) {
+        wasOpen = isCurtainOpen
         curtain.inert = !isCurtainOpen
-        if (isCurtainOpen) curtain.focus({ preventScroll: true })
+        curtain.dataset.open = String(isCurtainOpen)
+        if (isCurtainOpen) {
+          curtain.focus({ preventScroll: true })
+          curtain.dispatchEvent(new Event('curtainopen'))
+        }
       }
       draw()
       const isCurtainMoving = curtainShown !== curtainTween.to
@@ -264,8 +272,8 @@ export default function useSteppedImageSequence() {
       shownProgress = 1
       curtainShown = 1
       curtainTween = { from: 1, to: 1, startedAt: 0 }
-      curtain.inert = false
     }
+    if (window.location.hash) start()
 
     // La première image d'abord, puis les autres dans l'ordre de l'animation.
     frames.forEach((image, index) => {
@@ -301,5 +309,5 @@ export default function useSteppedImageSequence() {
     }
   }, [])
 
-  return { sceneRef, curtainRef, canvasRef }
+  return { sceneRef, curtainRef, shellRef, canvasRef }
 }

@@ -3,49 +3,59 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/geist-mono';
 
-/* Tokens de la page « 01 · Design system » de la maquette. Thème clair uniquement. */
+/* Palette de l'intro du cheval (2026-11-16) : blanc, noir de la corde, bleu électrique du cheval et ses nuances de lumière. */
 @theme {
   --font-heading: 'Space Grotesk Variable', sans-serif;
   --font-sans: 'Inter Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', monospace;
+  --font-serif: Georgia, 'Times New Roman', serif;
 
-  --background-color-page: #ffffff;
-  --background-color-surface: #ffffff;
-  --background-color-muted: #f6f7f9;
-  --background-color-accent: #2d4bff;
-  --background-color-accent-hover: #1e36d6;
-  --background-color-accent-soft: #eef1ff;
+  --color-horse-white: #ffffff;
+  --color-horse-black: #0b0b0d;
+  --color-horse-blue: #1735f9;
+  --color-horse-core: #0626fb;
+  --color-horse-aura: #8fa8ff;
+  --color-horse-mist: #eef2ff;
+  --color-horse-grey: #6b6d75;
+  --color-horse-grey-light: #f1f2f4;
+
+  --background-color-page: var(--color-horse-white);
+  --background-color-surface: var(--color-horse-white);
+  --background-color-muted: var(--color-horse-grey-light);
+  --background-color-accent: var(--color-horse-blue);
+  --background-color-accent-hover: var(--color-horse-core);
+  --background-color-accent-soft: var(--color-horse-mist);
   --background-color-disabled: #ececef;
-  --background-color-inverse: #0a0a0b;
+  --background-color-inverse: var(--color-horse-black);
   --background-color-success-soft: #e7f8ee;
   --background-color-error-soft: #fdecec;
 
-  --text-color-primary: #0a0a0b;
-  --text-color-secondary: #55565e;
+  --text-color-primary: var(--color-horse-black);
+  --text-color-secondary: var(--color-horse-grey);
   --text-color-placeholder: #70727b;
   --text-color-disabled: #a1a3ab;
-  --text-color-accent: #2d4bff;
-  --text-color-accent-strong: #1e36d6;
-  --text-color-on-accent: #ffffff;
-  --text-color-on-inverse: #ffffff;
+  --text-color-accent: var(--color-horse-blue);
+  --text-color-accent-strong: var(--color-horse-core);
+  --text-color-on-accent: var(--color-horse-white);
+  --text-color-on-inverse: var(--color-horse-white);
   --text-color-on-inverse-muted: #a1a3ab;
   --text-color-success: #0e7a3e;
   --text-color-error: #c81e1e;
 
   --border-color-default: #e6e7eb;
   --border-color-strong: #8a8c95;
-  --border-color-accent: #2d4bff;
+  --border-color-accent: var(--color-horse-blue);
   --border-color-error: #c81e1e;
   --border-color-success: #0e7a3e;
 
-  --outline-color-accent: #2d4bff;
+  --outline-color-accent: var(--color-horse-blue);
   --outline-color-error: #c81e1e;
 
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  --shadow-card: 0 20px 48px 0 #2e4aff29;
+  --shadow-card: 0 20px 48px 0 #1735f929;
 
   --text-display: 4rem;
   --text-display--line-height: 4.25rem;
@@ -82,4 +92,41 @@
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
+}
+
+/* Accueil : mouvements continus. Coupés quand le visiteur demande moins d'animations. */
+@theme {
+  --animate-scroll-cue: scroll-cue 2.2s cubic-bezier(0.22, 0.8, 0.2, 1) infinite;
+  --animate-turn: turn 9s linear infinite;
+  --animate-turn-back: turn 12s linear infinite reverse;
+
+  @keyframes scroll-cue {
+    0% {
+      transform: scaleY(0);
+    }
+    60% {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleY(1);
+      opacity: 0;
+    }
+  }
+  @keyframes turn {
+    from {
+      transform: rotateX(-12deg) rotateY(0);
+    }
+    to {
+      transform: rotateX(-12deg) rotateY(360deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-cue,
+  .animate-turn,
+  .animate-turn-back {
+    animation: none;
+  }
 }
