@@ -1,53 +1,54 @@
-import { curtainShape, type CurtainCloth } from '@/logic/animation/curtainCloth/curtainCloth'
+import {
+  createDrapeCloth,
+  flatPosition,
+  releaseRows,
+  step,
+  stepDrape,
+  type DrapeCloth,
+  type DrapeForces,
+} from '@/logic/animation/drapeCloth/drapeCloth'
 
-// Les plis viennent d'une vraie simulation de tissu faite dans Blender (scripts/curtain/simulate.py).
-// Le navigateur éclaire ce tissu et y imprime le haut de la page, dessiné en direct : le texte reste modifiable.
-const vertexSource = `#version 300 es
-precision highp float;
-in vec3 aPosition;
-in vec3 aNormal;
-in vec2 aPage;
-in float aShadow;
+// Rendu repris du Drape Background de Kokonut UI (MIT) : lumière enveloppante venue d'en haut à gauche
+// et léger reflet satiné. Le haut de la page y est imprimé, dessiné en direct pour rester modifiable.
+const vertexSource = `
+attribute vec3 aPos;
+attribute vec3 aNormal;
+attribute vec2 aPage;
 uniform vec2 uSize;
-uniform float uCamera;
-out vec3 vNormal;
-out vec2 vPage;
-out float vShadow;
-
+uniform float uFocal;
+varying vec3 vNormal;
+varying vec2 vPage;
 void main() {
-  vec3 p = aPosition * vec3(uSize, uSize.y);
-  float scale = uCamera / (uCamera - p.z);
-  vec2 screen = uSize * 0.5 + (p.xy - uSize * 0.5) * scale;
-  gl_Position = vec4(screen.x / uSize.x * 2.0 - 1.0, 1.0 - screen.y / uSize.y * 2.0, -p.z / 4000.0, 1.0);
+  float s = uFocal / (uFocal + aPos.z);
+  vec2 p = uSize * 0.5 + (aPos.xy - uSize * 0.5) * s;
+  gl_Position = vec4(p.x / uSize.x * 2.0 - 1.0, 1.0 - p.y / uSize.y * 2.0, clamp(aPos.z / 4000.0, -1.0, 1.0), 1.0);
   vNormal = aNormal;
   vPage = aPage;
-  vShadow = aShadow;
 }`
 
-const fragmentSource = `#version 300 es
-precision highp float;
-in vec3 vNormal;
-in vec2 vPage;
-in float vShadow;
+const fragmentSource = `
+precision mediump float;
 uniform sampler2D uPage;
-out vec4 color;
-
-// Creux froids, tirés vers le bleu du cheval ; le tissu face à la lumière reste blanc pur.
-const vec3 hollow = vec3(0.86, 0.875, 0.93);
-
+varying vec3 vNormal;
+varying vec2 vPage;
+// Face éclairée blanche, creux froids tirés vers le bleu du cheval.
+const vec3 lit = vec3(1.0);
+const vec3 shade = vec3(0.80, 0.82, 0.89);
 void main() {
-  if (vShadow >= 0.0) {
-    color = vec4(vec3(0.043, 0.043, 0.051) * vShadow, vShadow);
-    return;
-  }
-  vec3 normal = normalize(vNormal.z < 0.0 ? -vNormal : vNormal);
-  vec3 light = normalize(vec3(-0.35, -0.45, 1.0));
-  float lit = clamp(dot(normal, light) / light.z, 0.0, 1.0);
-  vec3 cloth = mix(hollow, vec3(1.0), pow(lit, 1.3));
-  bool isPrinted = vPage.x >= 0.0 && vPage.x <= 1.0 && vPage.y <= 1.0;
-  vec3 ink = isPrinted ? texture(uPage, vPage).rgb : vec3(1.0);
-  color = vec4(ink * cloth, 1.0);
+  vec3 n = normalize(vNormal);
+  if (n.z > 0.0) n = -n;
+  vec3 light = normalize(vec3(-0.45, -0.55, -0.7));
+  float diffuse = max(dot(n, light), 0.0);
+  float wrap = diffuse * 0.8 + 0.2;
+  float sheen = pow(max(dot(reflect(-light, n), vec3(0.0, 0.0, -1.0)), 0.0), 18.0);
+  // Ramené pour qu'un tissu face à l'écran soit blanc pur, comme la page : la passation ne se voit pas.
+  float t = clamp(wrap * wrap / 0.58 + sheen * 0.15, 0.0, 1.0);
+  bool isPrinted = vPage.x >= 0.0 && vPage.x <= 1.0 && vPage.y >= 0.0 && vPage.y <= 1.0;
+  vec3 ink = isPrinted ? texture2D(uPage, vPage).rgb : vec3(1.0);
+  gl_FragColor = vec4(ink * mix(shade, lit, t), 1.0);
 }`
+
+const pleat = 34
 
 // Dessine le haut de la page tel qu'il apparaîtra rideau posé : chaque mot visible, à sa place, dans sa police.
 function paintPage(target: HTMLCanvasElement, shell: HTMLElement, width: number, height: number) {
@@ -81,11 +82,8 @@ function paintPage(target: HTMLCanvasElement, shell: HTMLElement, width: number,
   }
 }
 
-// Deux rangées sous l'ourlet portent l'ombre douce du rideau sur l'intro.
-const shadowRows = 2
-
-export function createFabricCurtain(canvas: HTMLCanvasElement, cloth: CurtainCloth) {
-  const gl = canvas.getContext('webgl2', { premultipliedAlpha: true, alpha: true, antialias: true })
+export function createFabricCurtain(canvas: HTMLCanvasElement) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true })
   if (!gl) return null
   const compile = (type: number, source: string) => {
     const shader = gl.createShader(type)!
@@ -99,51 +97,19 @@ export function createFabricCurtain(canvas: HTMLCanvasElement, cloth: CurtainClo
   gl.linkProgram(program)
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null
   gl.useProgram(program)
-
-  const { columns, rows } = cloth
-  const clothVertices = columns * rows
-  const vertexCount = clothVertices + shadowRows * columns
-  // Par sommet : position (3), normale (3), coordonnée dans la page (2), ombre (1).
-  const stride = 9
-  const vertices = new Float32Array(vertexCount * stride)
-  const shape = new Float32Array(clothVertices * 3)
-  for (let vertex = 0; vertex < vertexCount; vertex += 1) {
-    const source = vertex < clothVertices ? vertex : clothVertices - columns + (vertex % columns)
-    vertices[vertex * stride + 6] = cloth.flat[source * 3]!
-    vertices[vertex * stride + 7] = cloth.flat[source * 3 + 1]!
-    vertices[vertex * stride + 8] = -1
-  }
-  const indices: number[] = []
-  const quad = (corner: number) => {
-    indices.push(
-      corner,
-      corner + 1,
-      corner + columns,
-      corner + 1,
-      corner + columns + 1,
-      corner + columns,
-    )
-  }
-  for (let row = 0; row < rows - 1; row += 1) {
-    for (let column = 0; column < columns - 1; column += 1) quad(row * columns + column)
-  }
-  for (let column = 0; column < columns - 1; column += 1) quad(clothVertices + column)
-
   const vertexBuffer = gl.createBuffer()
+  const indexBuffer = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer)
-  gl.bufferData(gl.ARRAY_BUFFER, vertices.byteLength, gl.DYNAMIC_DRAW)
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer)
+  const stride = 8
   const attribute = (name: string, size: number, offset: number) => {
     const location = gl.getAttribLocation(program, name)
     gl.enableVertexAttribArray(location)
     gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride * 4, offset * 4)
   }
-  attribute('aPosition', 3, 0)
+  attribute('aPos', 3, 0)
   attribute('aNormal', 3, 3)
   attribute('aPage', 2, 6)
-  attribute('aShadow', 1, 8)
-  const indexBuffer = gl.createBuffer()
-  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer)
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(indices), gl.STATIC_DRAW)
   const texture = gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D, texture)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
@@ -151,21 +117,26 @@ export function createFabricCurtain(canvas: HTMLCanvasElement, cloth: CurtainClo
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
   gl.enable(gl.DEPTH_TEST)
-  gl.enable(gl.BLEND)
-  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  gl.depthFunc(gl.LEQUAL)
+  gl.clearColor(0, 0, 0, 0)
   const uniform = (name: string) => gl.getUniformLocation(program, name)
   const page = document.createElement('canvas')
+  const forces: DrapeForces = { time: 0, wind: 1, hand: { x: 0, y: 0, vx: 0, vy: 0, on: false } }
+  let cloth: DrapeCloth | null = null
+  let vertices = new Float32Array(0)
+  let indexCount = 0
   let width = 1
   let height = 1
-
-  const position = (vertex: number, axis: number) =>
-    shape[vertex * 3 + axis]! * (axis === 0 ? width : height)
+  let last = 0
+  let carry = 0
 
   return {
-    capture(shell: HTMLElement) {
+    // Peint le haut de la page et enroule un tissu neuf sur la tringle.
+    prepare(shell: HTMLElement) {
       width = window.innerWidth
       height = window.innerHeight
-      const pixelRatio = Math.min(window.devicePixelRatio, width < 768 ? 1.5 : 2)
+      const isPhone = width < 768
+      const pixelRatio = Math.min(window.devicePixelRatio, isPhone ? 1.5 : 2)
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       page.width = canvas.width
@@ -173,57 +144,103 @@ export function createFabricCurtain(canvas: HTMLCanvasElement, cloth: CurtainClo
       paintPage(page, shell, width, height)
       gl.bindTexture(gl.TEXTURE_2D, texture)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page)
-      gl.uniform2f(uniform('uSize'), width, height)
-      gl.uniform1f(uniform('uCamera'), height * 2.2)
-    },
-    render(seconds: number, relaxed: number) {
-      curtainShape(cloth, seconds, relaxed, shape)
-      for (let row = 0; row < rows; row += 1) {
-        for (let column = 0; column < columns; column += 1) {
-          const vertex = row * columns + column
-          const left = row * columns + Math.max(column - 1, 0)
-          const right = row * columns + Math.min(column + 1, columns - 1)
-          const up = Math.max(row - 1, 0) * columns + column
-          const down = Math.min(row + 1, rows - 1) * columns + column
-          const ax = position(right, 0) - position(left, 0)
-          const ay = position(right, 1) - position(left, 1)
-          const az = position(right, 2) - position(left, 2)
-          const bx = position(down, 0) - position(up, 0)
-          const by = position(down, 1) - position(up, 1)
-          const bz = position(down, 2) - position(up, 2)
-          const nx = ay * bz - az * by
-          const ny = az * bx - ax * bz
-          const nz = ax * by - ay * bx
-          const length = Math.hypot(nx, ny, nz) || 1
-          const offset = vertex * stride
-          vertices[offset] = shape[vertex * 3]!
-          vertices[offset + 1] = shape[vertex * 3 + 1]!
-          vertices[offset + 2] = shape[vertex * 3 + 2]!
-          vertices[offset + 3] = nx / length
-          vertices[offset + 4] = ny / length
-          vertices[offset + 5] = nz / length
-        }
-      }
-      const hemRow = (rows - 1) * columns
-      const hemHeight = shape[(hemRow + Math.floor(columns / 2)) * 3 + 1]!
-      const strength = 0.2 * Math.min(Math.max(hemHeight / 0.1, 0), 1)
-      const blur = (70 - 52 * Math.min(Math.max(hemHeight, 0), 1)) / height
-      for (let shadowRow = 0; shadowRow < shadowRows; shadowRow += 1) {
-        for (let column = 0; column < columns; column += 1) {
-          const hem = (hemRow + column) * 3
-          const offset = (clothVertices + shadowRow * columns + column) * stride
-          vertices[offset] = shape[hem]!
-          vertices[offset + 1] = shape[hem + 1]! + shadowRow * blur
-          vertices[offset + 2] = -0.002
-          vertices[offset + 8] = shadowRow === 0 ? strength : 0
-        }
-      }
       gl.viewport(0, 0, canvas.width, canvas.height)
-      gl.clearColor(0, 0, 0, 0)
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-      gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer)
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices)
-      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_INT, 0)
+      gl.uniform2f(uniform('uSize'), width, height)
+      gl.uniform1f(uniform('uFocal'), 1400)
+      cloth = createDrapeCloth(width, height, {
+        columns: isPhone ? 26 : 58,
+        pleat: isPhone ? 22 : pleat,
+      })
+      const { cols, rows } = cloth
+      vertices = new Float32Array(cols * rows * stride)
+      for (let n = 0; n < cols * rows; n++) {
+        const [x, y] = flatPosition(cloth, n)
+        vertices[n * stride + 6] = x / width
+        vertices[n * stride + 7] = y / height
+      }
+      const indices = new Uint16Array((cols - 1) * (rows - 1) * 6)
+      let offset = 0
+      for (let j = 0; j < rows - 1; j++) {
+        for (let i = 0; i < cols - 1; i++) {
+          const a = j * cols + i
+          indices.set([a, a + 1, a + cols, a + 1, a + cols + 1, a + cols], offset)
+          offset += 6
+        }
+      }
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW)
+      indexCount = indices.length
+      last = 0
+      carry = 0
     },
+    pointer(x: number, y: number, isOn: boolean) {
+      const { hand } = forces
+      if (isOn && hand.on) {
+        hand.vx = hand.vx * 0.5 + (x - hand.x) * 0.5
+        hand.vy = hand.vy * 0.5 + (y - hand.y) * 0.5
+      }
+      hand.x = x
+      hand.y = y
+      hand.on = isOn
+    },
+    // `released` déroule le tissu, `relaxed` le tend à plat sur la page, `lifted` le remonte hors de l'écran.
+    frame(now: number, state: { released: number; relaxed: number; lifted: number; wind: number }) {
+      if (!cloth) return
+      releaseRows(cloth, state.released)
+      forces.wind = state.wind
+      carry += last ? Math.min((now - last) / 1000, 0.1) : step
+      last = now
+      let steps = 0
+      while (carry >= step && steps < 3) {
+        forces.time += step
+        stepDrape(cloth, forces)
+        carry -= step
+        steps++
+      }
+      carry = Math.min(carry, step)
+      forces.hand.vx *= 0.8
+      forces.hand.vy *= 0.8
+      writeVertices(cloth, vertices, state, height)
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW)
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+      gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0)
+    },
+  }
+}
+
+// Position et normale de chaque point, rapprochées du tissu à plat selon `relaxed`.
+function writeVertices(
+  cloth: DrapeCloth,
+  out: Float32Array,
+  { relaxed, lifted }: { relaxed: number; lifted: number },
+  height: number,
+) {
+  const { cols, rows, pos } = cloth
+  const lift = lifted * height * 1.2
+  for (let j = 0; j < rows; j++) {
+    for (let i = 0; i < cols; i++) {
+      const n = j * cols + i
+      const l = (j * cols + Math.max(i - 1, 0)) * 3
+      const r = (j * cols + Math.min(i + 1, cols - 1)) * 3
+      const u = (Math.max(j - 1, 0) * cols + i) * 3
+      const d = (Math.min(j + 1, rows - 1) * cols + i) * 3
+      const ax = pos[r]! - pos[l]!
+      const ay = pos[r + 1]! - pos[l + 1]!
+      const az = pos[r + 2]! - pos[l + 2]!
+      const bx = pos[d]! - pos[u]!
+      const by = pos[d + 1]! - pos[u + 1]!
+      const bz = pos[d + 2]! - pos[u + 2]!
+      const nx = by * az - bz * ay
+      const ny = bz * ax - bx * az
+      const nz = bx * ay - by * ax
+      const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1
+      const [flatX, flatY] = flatPosition(cloth, n)
+      const o = n * 8
+      out[o] = pos[n * 3]! + (flatX - pos[n * 3]!) * relaxed
+      out[o + 1] = pos[n * 3 + 1]! + (flatY - pos[n * 3 + 1]!) * relaxed - lift
+      out[o + 2] = pos[n * 3 + 2]! * (1 - relaxed)
+      out[o + 3] = (nx / length) * (1 - relaxed)
+      out[o + 4] = (ny / length) * (1 - relaxed)
+      out[o + 5] = (nz / length) * (1 - relaxed) - relaxed
+    }
   }
 }

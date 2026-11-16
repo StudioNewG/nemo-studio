@@ -2,8 +2,7 @@ import { useEffect, useRef } from 'react'
 
 import { createFabricCurtain } from '@/components/pages/Home/fabricCurtain'
 import { home } from '@/data/home'
-import { loadCurtainCloth } from '@/lib/curtainCloth'
-import { decodeCurtainCloth, simulatedSeconds } from '@/logic/animation/curtainCloth/curtainCloth'
+import { dropSeconds, releasedShare, settleSeconds } from '@/logic/animation/drapeCloth/drapeCloth'
 import { damp } from '@/logic/animation/damp/damp'
 import { easeInOutCubic, easeOutCubic } from '@/logic/animation/easing/easing'
 import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
@@ -64,22 +63,9 @@ export default function useSteppedImageSequence() {
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    let fabric: ReturnType<typeof createFabricCurtain> = null
-    let clothSeconds = 0
-    let clothDuration = 0
-    // Le rideau simulé se charge pendant l'intro ; s'il n'est pas là à temps, le rideau apparaît en fondu.
-    if (!isReducedMotion) {
-      const isPortrait = window.innerWidth < window.innerHeight
-      loadCurtainCloth(`/curtain/${isPortrait ? 'phone' : 'desktop'}.bin`)
-        .then((bytes) => {
-          if (isDisposed) return
-          const cloth = decodeCurtainCloth(bytes)
-          fabric = createFabricCurtain(fabricCanvas, cloth)
-          clothDuration = simulatedSeconds(cloth)
-          if (curtainShown === 1) clothSeconds = clothDuration
-        })
-        .catch(() => {})
-    }
+    const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
+    let relaxed = 0
+    let liftedFrom = 0
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
     let stop = 0
@@ -144,39 +130,50 @@ export default function useSteppedImageSequence() {
       }
       const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
-        curtainTween = { from: clothSeconds, to: curtainTarget, startedAt: timestamp }
+        curtainTween = { from: 0, to: curtainTarget, startedAt: timestamp }
         relaxStartedAt = null
+        liftedFrom = relaxed
         shell.style.translate = '0 0'
-        fabric?.capture(shell)
+        if (curtainTarget === 1) fabric?.prepare(shell)
       }
       const curtainElapsed = (timestamp - curtainTween.startedAt) / 1000
-      let relaxed = 0
       if (!fabric) {
         const share = Math.min(curtainElapsed / fadeSeconds, 1)
         fade = curtainTween.to === 1 ? Math.max(fade, share) : Math.min(fade, 1 - share)
         curtainShown = share === 1 ? curtainTween.to : 0.5
         shell.style.opacity = String(fade)
         shell.style.visibility = fade > 0 ? 'visible' : 'hidden'
-      } else if (curtainTween.to === 1) {
-        clothSeconds = Math.min(curtainTween.from + curtainElapsed, clothDuration)
-        if (relaxStartedAt !== null) {
-          const share = Math.min((timestamp - relaxStartedAt) / 1000 / relaxSeconds, 1)
-          relaxed = easeOutCubic(share)
-          curtainShown = share === 1 ? 1 : 0.5
-        } else {
-          curtainShown = clothSeconds >= clothDuration ? 0.75 : 0.5
-        }
       } else {
-        const share = Math.min(curtainElapsed / riseSeconds, 1)
-        clothSeconds = curtainTween.from * (1 - easeInOutCubic(share))
-        curtainShown = share === 1 ? 0 : 0.5
-      }
-      if (fabric) {
-        shell.style.opacity = '1'
+        let lifted = 0
+        let wind = 1
+        if (curtainTween.to === 1) {
+          relaxed = 0
+          if (relaxStartedAt !== null) {
+            const share = Math.min((timestamp - relaxStartedAt) / 1000 / relaxSeconds, 1)
+            relaxed = easeOutCubic(share)
+            curtainShown = share === 1 ? 1 : 0.5
+          } else {
+            curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 0.75 : 0.5
+          }
+          // La brise retombe une fois le rideau posé, pour que le texte reste lisible.
+          wind = curtainElapsed < dropSeconds ? 1 : 0.3
+        } else {
+          const share = Math.min(curtainElapsed / riseSeconds, 1)
+          lifted = easeInOutCubic(share)
+          relaxed = liftedFrom * (1 - share)
+          curtainShown = share === 1 ? 0 : 0.5
+        }
         const isFabricShown = curtainShown === 0.5 || curtainShown === 0.75
-        shell.style.visibility = curtainShown >= 0.75 ? 'visible' : 'hidden'
+        shell.style.visibility = curtainShown === 1 ? 'visible' : 'hidden'
         fabricCanvas.style.visibility = isFabricShown ? 'visible' : 'hidden'
-        if (isFabricShown) fabric.render(clothSeconds, relaxed)
+        if (isFabricShown) {
+          fabric.frame(timestamp, {
+            released: curtainTween.to === 1 ? releasedShare(curtainElapsed) : 1,
+            relaxed,
+            lifted,
+            wind,
+          })
+        }
       }
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
         isPulling = false
@@ -197,7 +194,8 @@ export default function useSteppedImageSequence() {
         }
       }
       draw()
-      const isCurtainMoving = curtainShown === 0.5
+      // Posé, le rideau reste animé par la brise jusqu'au premier geste.
+      const isCurtainMoving = curtainShown === 0.5 || curtainShown === 0.75
       if (isMoving || isCurtainMoving || isPulling || pull !== 0)
         frame = requestAnimationFrame(step)
       else lastTimestamp = 0
@@ -345,7 +343,17 @@ export default function useSteppedImageSequence() {
       image.src = frameUrl(folder, index)
     })
 
+    // La souris pousse le tissu tant qu'il est affiché, comme dans le Drape de Kokonut.
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse') fabric?.pointer(event.clientX, event.clientY, true)
+    }
+    const onPointerLeave = () => fabric?.pointer(0, 0, false)
+    // Un clic sur le rideau posé le tend aussi, comme le premier geste de défilement.
+    const onPointerDown = () => relax()
     curtain.addEventListener('scroll', relax)
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerdown', onPointerDown)
+    document.documentElement.addEventListener('pointerleave', onPointerLeave)
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('touchstart', onTouchStart, { passive: true })
     window.addEventListener('touchmove', onTouchMove, { passive: false })
@@ -361,6 +369,9 @@ export default function useSteppedImageSequence() {
         image.onload = null
       })
       curtain.removeEventListener('scroll', relax)
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerdown', onPointerDown)
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave)
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove)
