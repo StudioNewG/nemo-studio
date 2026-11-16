@@ -9,7 +9,7 @@ export default function StatementSection() {
       id="studio"
       data-drape-content=""
       aria-labelledby="studio-title"
-      className="mx-auto flex h-svh max-w-[1240px] scroll-mt-14 flex-col justify-center px-5 pt-14 md:px-8"
+      className="mx-auto flex h-svh max-w-[1240px] flex-col justify-center px-5 pt-14 md:px-8"
     >
       <h1 id="studio-title" className="type-statement">
         {statement.lines.map((line) => (

@@ -1,12 +1,10 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
-import ClosingSection from '@/components/pages/Home/ClosingSection'
-import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
+import SequenceLoader from '@/components/pages/Home/SequenceLoader'
 import StatementSection from '@/components/pages/Home/StatementSection'
 import useSteppedImageSequence from '@/components/pages/Home/useSteppedImageSequence'
-import WorkSection from '@/components/pages/Home/WorkSection'
 import Seo from '@/components/ui/Seo'
 import { home } from '@/data/home'
 import { pages } from '@/data/pages'
@@ -15,7 +13,8 @@ import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function HomePage() {
-  const { sceneRef, curtainRef, shellRef, canvasRef, fabricRef } = useSteppedImageSequence()
+  const { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loadedPercent } =
+    useSteppedImageSequence()
   const { hash } = useLocation()
 
   // La page défile dans le rideau et non dans la fenêtre : on y mène nous-mêmes vers l'ancre visée.
@@ -49,6 +48,7 @@ export default function HomePage() {
           <canvas ref={canvasRef} className="absolute inset-0 size-full" />
         </div>
       </div>
+      {loadedPercent < 100 && <SequenceLoader percent={loadedPercent} />}
       <div ref={shellRef} className="invisible absolute inset-0">
         <div
           ref={curtainRef}
@@ -66,10 +66,7 @@ export default function HomePage() {
           <HomeHeader />
           <main>
             <StatementSection />
-            <WorkSection />
-            <ClosingSection />
           </main>
-          <HomeFooter />
         </div>
       </div>
     </div>

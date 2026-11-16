@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { createFabricCurtain } from '@/components/pages/Home/fabricCurtain'
 import { home } from '@/data/home'
@@ -12,7 +12,7 @@ import { sequenceFrame } from '@/logic/animation/sequenceFrame/sequenceFrame'
 // La scène n'a que deux arrêts, le début et la fin : un seul geste la joue en entier. Le 3e arrêt est le rideau baissé.
 const sceneStopCount = 2
 // Durée de la scène jouée d'un bout à l'autre, comme une intro.
-const sceneSeconds = 3.5
+const sceneSeconds = 4.5
 const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
 const riseSeconds = 0.9
@@ -39,8 +39,8 @@ function wheelPixels(event: WheelEvent) {
   return event.deltaY
 }
 
-// Le premier geste vers le bas joue toute la scène. Arrivée à la fin, la scène laisse descendre un rideau
-// qui porte la page, et la page défile alors normalement. Un geste vers le haut tout en haut de la page
+// La scène attend que toutes ses images soient chargées et décodées. Le premier geste vers le bas la joue
+// en entier, et quand le cheval tire la corde, un rideau descend qui porte la page, et la page défile alors normalement. Un geste vers le haut tout en haut de la page
 // remonte le rideau. Au début de la scène, un geste vers le haut fait résister puis revenir la scène.
 export default function useSteppedImageSequence() {
   const sceneRef = useRef<HTMLDivElement>(null)
@@ -48,6 +48,7 @@ export default function useSteppedImageSequence() {
   const shellRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fabricRef = useRef<HTMLCanvasElement>(null)
+  const [loadedPercent, setLoadedPercent] = useState(0)
 
   useEffect(() => {
     const scene = sceneRef.current
@@ -58,18 +59,20 @@ export default function useSteppedImageSequence() {
     const context = canvas?.getContext('2d')
     if (!scene || !curtain || !shell || !canvas || !fabricCanvas || !context) return
     let wasOpen = false
-    const { frameCount, large, small } = home.sequence
+    const { frameCount, large, small, pullFrame } = home.sequence
+    const pullProgress = pullFrame / (frameCount - 1)
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
+    let settledCount = 0
     let stop = 0
     let shownProgress = 0
     let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
     let isMoving = false
-    // 0 rideau remonté, 0,5 en mouvement, 0,75 posé avec ses plis, 1 détendu et laissant place à la page.
+    // 0 rideau remonté, 0,5 en mouvement, 1 posé et laissant place à la page.
     let curtainShown = 0
     let fade = 0
     let curtainTween = { from: 0, to: 0, startedAt: 0 }
@@ -121,10 +124,12 @@ export default function useSteppedImageSequence() {
         shownProgress =
           elapsed >= 1 ? tween.to : tween.from + (tween.to - tween.from) * tween.ease(elapsed)
         isMoving = elapsed < 1
-        const hasReachedEndGoingForward = !isMoving && tween.to === 1 && tween.from < 1
-        if (hasReachedEndGoingForward) stop = curtainStop
+        const isGoingForward = tween.to === 1 && stop === curtainStop - 1
+        const hasCrossedPull = tween.from < pullProgress && shownProgress >= pullProgress
+        const hasReachedEndPastPull = !isMoving && tween.from >= pullProgress && tween.from < 1
+        if (isGoingForward && (hasCrossedPull || hasReachedEndPastPull)) stop = curtainStop
       }
-      const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
+      const curtainTarget = stop === curtainStop ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
         curtainTween = { from: 0, to: curtainTarget, startedAt: timestamp }
         shell.style.translate = '0 0'
@@ -189,9 +194,11 @@ export default function useSteppedImageSequence() {
     const start = () => {
       if (!frame && !isDisposed) frame = requestAnimationFrame(step)
     }
-    // Rideau posé avec ses plis : le premier geste vers le bas les détend et laisse la place à la page nette.
     const move = (direction: number, isStrong: boolean) => {
-      const target = nextStop(stop, direction, isStrong, stopCount)
+      if (settledCount < frameCount) return
+      const wanted = nextStop(stop, direction, isStrong, stopCount)
+      // Avant que le cheval tire la corde, on joue la scène : c'est la corde qui fera tomber le rideau.
+      const target = wanted === curtainStop && shownProgress < pullProgress ? curtainStop - 1 : wanted
       if (target === stop) return
       stop = target
       const to = stopProgress(Math.min(stop, sceneStopCount - 1), sceneStopCount, frameCount)
@@ -318,14 +325,21 @@ export default function useSteppedImageSequence() {
     }
     if (window.location.hash) start()
 
-    // La première image d'abord, puis les autres dans l'ordre de l'animation.
+    // Une image compte comme prête une fois décodée, pour que la scène ne saccade pas à la première lecture.
+    // Une image en échec compte aussi, sinon le chargement ne finirait jamais.
+    const settle = (index: number, hasLoaded: boolean) => {
+      if (isDisposed) return
+      isLoaded[index] = hasLoaded
+      settledCount += 1
+      setLoadedPercent(Math.floor((settledCount * 100) / frameCount))
+      start()
+    }
     frames.forEach((image, index) => {
-      image.decoding = 'async'
-      image.onload = () => {
-        isLoaded[index] = true
-        start()
-      }
       image.src = frameUrl(folder, index)
+      image.decode().then(
+        () => settle(index, true),
+        () => settle(index, false),
+      )
     })
 
     // On joue avec le drap à la souris : il s'écarte au passage, et se saisit pour être tiré.
@@ -366,9 +380,6 @@ export default function useSteppedImageSequence() {
       isDisposed = true
       cancelAnimationFrame(frame)
       window.clearTimeout(decisionTimer)
-      frames.forEach((image) => {
-        image.onload = null
-      })
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
@@ -384,5 +395,5 @@ export default function useSteppedImageSequence() {
     }
   }, [])
 
-  return { sceneRef, curtainRef, shellRef, canvasRef, fabricRef }
+  return { sceneRef, curtainRef, shellRef, canvasRef, fabricRef, loadedPercent }
 }
