@@ -11,8 +11,9 @@ import { sequenceFrame } from '@/logic/animation/sequenceFrame/sequenceFrame'
 
 // La scène n'a que deux arrêts, le début et la fin : un seul geste la joue en entier. Le 3e arrêt est le rideau baissé.
 const sceneStopCount = 2
-// Durée de la scène jouée d'un bout à l'autre, comme une intro.
-const sceneSeconds = 4.5
+// La vidéo d'origine dure 8 s à 24 images par seconde : la scène se joue à sa vitesse, sans accélérer au milieu.
+const sceneSeconds = 8
+const playAtVideoSpeed = (share: number) => share
 const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
 const riseSeconds = 0.9
@@ -98,12 +99,13 @@ export default function useSteppedImageSequence() {
         setLoaderPercent(Math.floor((settledCount * loadingPercent) / frameCount))
         return
       }
-      const isPlaying = isMoving && tween.to === 1 && tween.from < 1
+      // Le loader finit pile quand le cheval tire la corde : le rideau tombe alors sans le recouvrir.
+      const isPlaying = isMoving && tween.to === 1 && shownProgress < pullProgress
       if (!isPlaying) {
         setLoaderPercent(null)
         return
       }
-      const playedShare = (shownProgress - tween.from) / (1 - tween.from)
+      const playedShare = (shownProgress - tween.from) / (pullProgress - tween.from)
       setLoaderPercent(Math.floor(tween.loaderFrom + playedShare * (100 - tween.loaderFrom)))
     }
     const nearestLoaded = (index: number) => {
@@ -230,7 +232,7 @@ export default function useSteppedImageSequence() {
         to,
         startedAt: performance.now(),
         seconds: isReducedMotion ? 0 : Math.max(0.6, sceneSeconds * Math.abs(to - shownProgress)),
-        ease: isMoving ? easeOutCubic : easeInOutCubic,
+        ease: isMoving ? easeOutCubic : playAtVideoSpeed,
         loaderFrom: 0,
       }
       isMoving = true
@@ -351,11 +353,11 @@ export default function useSteppedImageSequence() {
       if (isDisposed) return
       isLoaded[index] = hasLoaded
       settledCount += 1
-      showLoader()
       if (settledCount === frameCount && stop === 0 && !isMoving) {
         move(1, false)
         tween.loaderFrom = loadingPercent
       }
+      showLoader()
       start()
     }
     frames.forEach((image, index) => {
