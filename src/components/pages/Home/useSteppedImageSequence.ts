@@ -1,16 +1,9 @@
 import { useEffect, useRef } from 'react'
 
-import { home } from '@/data/home'
 import { createFabricCurtain } from '@/components/pages/Home/fabricCurtain'
-import {
-  airMotion,
-  curtainUnroll,
-  dropSeconds,
-  foldDepth,
-  restFold,
-  rollRadius,
-  settleSeconds,
-} from '@/logic/animation/curtainFabric/curtainFabric'
+import { home } from '@/data/home'
+import { loadCurtainCloth } from '@/lib/curtainCloth'
+import { decodeCurtainCloth, simulatedSeconds } from '@/logic/animation/curtainCloth/curtainCloth'
 import { damp } from '@/logic/animation/damp/damp'
 import { easeInOutCubic, easeOutCubic } from '@/logic/animation/easing/easing'
 import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
@@ -26,7 +19,6 @@ const stopCount = sceneStopCount + 1
 const riseSeconds = 0.9
 const fadeSeconds = 0.5
 const relaxSeconds = 0.4
-const rollThickness = 4
 // Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
 const largeFramesFromPixels = 1500
 // Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
@@ -72,7 +64,22 @@ export default function useSteppedImageSequence() {
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
+    let fabric: ReturnType<typeof createFabricCurtain> = null
+    let clothSeconds = 0
+    let clothDuration = 0
+    // Le rideau simulé se charge pendant l'intro ; s'il n'est pas là à temps, le rideau apparaît en fondu.
+    if (!isReducedMotion) {
+      const isPortrait = window.innerWidth < window.innerHeight
+      loadCurtainCloth(`/curtain/${isPortrait ? 'phone' : 'desktop'}.bin`)
+        .then((bytes) => {
+          if (isDisposed) return
+          const cloth = decodeCurtainCloth(bytes)
+          fabric = createFabricCurtain(fabricCanvas, cloth)
+          clothDuration = simulatedSeconds(cloth)
+          if (curtainShown === 1) clothSeconds = clothDuration
+        })
+        .catch(() => {})
+    }
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
     let stop = 0
@@ -81,8 +88,7 @@ export default function useSteppedImageSequence() {
     let isMoving = false
     // 0 rideau remonté, 0,5 en mouvement, 0,75 posé avec ses plis, 1 détendu et laissant place à la page.
     let curtainShown = 0
-    let unroll = 0
-    let fullLength = window.innerHeight
+    let fade = 0
     let relaxStartedAt: number | null = null
     let curtainTween = { from: 0, to: 0, startedAt: 0 }
     let pull = 0
@@ -138,52 +144,39 @@ export default function useSteppedImageSequence() {
       }
       const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
-        curtainTween = { from: unroll, to: curtainTarget, startedAt: timestamp }
+        curtainTween = { from: clothSeconds, to: curtainTarget, startedAt: timestamp }
         relaxStartedAt = null
         shell.style.translate = '0 0'
-        if (fabric) fullLength = fabric.capture(shell)
+        fabric?.capture(shell)
       }
       const curtainElapsed = (timestamp - curtainTween.startedAt) / 1000
-      let fold = 0
-      let air = 0
+      let relaxed = 0
       if (!fabric) {
         const share = Math.min(curtainElapsed / fadeSeconds, 1)
-        unroll = curtainTween.from + (curtainTween.to - curtainTween.from) * share
+        fade = curtainTween.to === 1 ? Math.max(fade, share) : Math.min(fade, 1 - share)
         curtainShown = share === 1 ? curtainTween.to : 0.5
-        shell.style.opacity = String(unroll)
-        shell.style.visibility = unroll > 0 ? 'visible' : 'hidden'
+        shell.style.opacity = String(fade)
+        shell.style.visibility = fade > 0 ? 'visible' : 'hidden'
       } else if (curtainTween.to === 1) {
-        unroll = curtainTween.from + (1 - curtainTween.from) * curtainUnroll(curtainElapsed)
-        fold = foldDepth(curtainElapsed)
-        air = airMotion(curtainElapsed)
+        clothSeconds = Math.min(curtainTween.from + curtainElapsed, clothDuration)
         if (relaxStartedAt !== null) {
           const share = Math.min((timestamp - relaxStartedAt) / 1000 / relaxSeconds, 1)
-          fold = restFold * (1 - easeOutCubic(share))
+          relaxed = easeOutCubic(share)
           curtainShown = share === 1 ? 1 : 0.5
         } else {
-          curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 0.75 : 0.5
+          curtainShown = clothSeconds >= clothDuration ? 0.75 : 0.5
         }
       } else {
         const share = Math.min(curtainElapsed / riseSeconds, 1)
-        unroll = curtainTween.from * (1 - easeInOutCubic(share))
-        fold = 0.6 * Math.sin(Math.PI * share)
-        air = Math.sin(Math.PI * share)
+        clothSeconds = curtainTween.from * (1 - easeInOutCubic(share))
         curtainShown = share === 1 ? 0 : 0.5
       }
       if (fabric) {
+        shell.style.opacity = '1'
         const isFabricShown = curtainShown === 0.5 || curtainShown === 0.75
         shell.style.visibility = curtainShown >= 0.75 ? 'visible' : 'hidden'
         fabricCanvas.style.visibility = isFabricShown ? 'visible' : 'hidden'
-        if (isFabricShown) {
-          const length = unroll * fullLength
-          fabric.render({
-            length,
-            radius: rollRadius(length, fullLength, rollThickness),
-            fold,
-            air,
-            seconds: timestamp / 1000,
-          })
-        }
+        if (isFabricShown) fabric.render(clothSeconds, relaxed)
       }
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
         isPulling = false
@@ -335,7 +328,7 @@ export default function useSteppedImageSequence() {
       stop = curtainStop
       shownProgress = 1
       curtainShown = 1
-      unroll = 1
+      fade = 1
       curtainTween = { from: 1, to: 1, startedAt: 0 }
       shell.style.translate = '0 0'
       shell.style.visibility = 'visible'
