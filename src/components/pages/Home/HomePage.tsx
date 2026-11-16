@@ -15,7 +15,7 @@ import { isIndexable } from '@/logic/seo/indexability/indexability'
 import { buildOrganizationJsonLd } from '@/logic/seo/jsonLd/jsonLd'
 
 export default function HomePage() {
-  const { sceneRef, curtainRef, shellRef, canvasRef } = useSteppedImageSequence()
+  const { sceneRef, curtainRef, shellRef, canvasRef, fabricRef } = useSteppedImageSequence()
   const { hash } = useLocation()
 
   // La page défile dans le rideau et non dans la fenêtre : on y mène nous-mêmes vers l'ancre visée.
@@ -49,10 +49,12 @@ export default function HomePage() {
           <canvas ref={canvasRef} className="absolute inset-0 size-full" />
         </div>
       </div>
-      <div
-        ref={shellRef}
-        className="absolute inset-0 translate-y-[calc(-100%-100px)] shadow-[0_30px_80px_rgb(11_11_13/0.16)]"
-      >
+      <canvas
+        ref={fabricRef}
+        aria-hidden="true"
+        className="pointer-events-none invisible absolute inset-0 size-full"
+      />
+      <div ref={shellRef} className="invisible absolute inset-0">
         <div
           ref={curtainRef}
           data-curtain=""

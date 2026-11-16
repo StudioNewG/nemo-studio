@@ -2,6 +2,13 @@ import { useEffect, useRef } from 'react'
 
 import { home } from '@/data/home'
 import { damp } from '@/logic/animation/damp/damp'
+import { createFabricCurtain } from '@/components/pages/Home/fabricCurtain'
+import {
+  curtainUnroll,
+  dropSeconds,
+  foldDepth,
+  settleSeconds,
+} from '@/logic/animation/curtainFabric/curtainFabric'
 import { easeInOutCubic, easeOutCubic } from '@/logic/animation/easing/easing'
 import { rubberBand } from '@/logic/animation/rubberBand/rubberBand'
 import { nextStop, stopProgress } from '@/logic/animation/sceneSteps/sceneSteps'
@@ -13,9 +20,8 @@ const sceneStopCount = 2
 const sceneSeconds = 3.5
 const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
-const curtainSeconds = 0.9
-// Au repos, le rideau remonte de 100 px de plus pour que son ombre sorte de l'écran.
-const curtainShadowRoom = 100
+const riseSeconds = 0.9
+const fadeSeconds = 0.5
 // Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
 const largeFramesFromPixels = 1500
 // Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
@@ -46,26 +52,31 @@ export default function useSteppedImageSequence() {
   const curtainRef = useRef<HTMLDivElement>(null)
   const shellRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const fabricRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const scene = sceneRef.current
     const curtain = curtainRef.current
     const shell = shellRef.current
     const canvas = canvasRef.current
+    const fabricCanvas = fabricRef.current
     const context = canvas?.getContext('2d')
-    if (!scene || !curtain || !shell || !canvas || !context) return
+    if (!scene || !curtain || !shell || !canvas || !fabricCanvas || !context) return
     let wasOpen = false
     const { frameCount, large, small } = home.sequence
     const folder =
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
     let stop = 0
     let shownProgress = 0
     let tween = { from: 0, to: 0, startedAt: 0, seconds: 0, ease: easeInOutCubic }
     let isMoving = false
+    // 0 rideau remonté, 1 rideau posé et immobile, 0,5 entre les deux.
     let curtainShown = 0
+    let unroll = 0
     let curtainTween = { from: 0, to: 0, startedAt: 0 }
     let pull = 0
     let isPulling = false
@@ -120,16 +131,34 @@ export default function useSteppedImageSequence() {
       }
       const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
-        curtainTween = { from: curtainShown, to: curtainTarget, startedAt: timestamp }
+        curtainTween = { from: unroll, to: curtainTarget, startedAt: timestamp }
+        shell.style.translate = '0 0'
+        if (curtainTarget === 1) fabric?.capture(shell)
       }
-      const curtainElapsed = isReducedMotion
-        ? 1
-        : (timestamp - curtainTween.startedAt) / 1000 / curtainSeconds
-      curtainShown =
-        curtainElapsed >= 1
-          ? curtainTween.to
-          : curtainTween.from +
-            (curtainTween.to - curtainTween.from) * easeInOutCubic(curtainElapsed)
+      const curtainElapsed = (timestamp - curtainTween.startedAt) / 1000
+      let fold = 0
+      if (!fabric) {
+        const share = Math.min(curtainElapsed / fadeSeconds, 1)
+        unroll = curtainTween.from + (curtainTween.to - curtainTween.from) * share
+        curtainShown = share === 1 ? curtainTween.to : 0.5
+        shell.style.opacity = String(unroll)
+        shell.style.visibility = unroll > 0 ? 'visible' : 'hidden'
+      } else if (curtainTween.to === 1) {
+        unroll = curtainTween.from + (1 - curtainTween.from) * curtainUnroll(curtainElapsed)
+        fold = foldDepth(curtainElapsed)
+        curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 1 : 0.5
+      } else {
+        const share = Math.min(curtainElapsed / riseSeconds, 1)
+        unroll = curtainTween.from * (1 - easeInOutCubic(share))
+        fold = 0.6 * Math.sin(Math.PI * share)
+        curtainShown = share === 1 ? 0 : 0.5
+      }
+      if (fabric) {
+        const isFabricShown = curtainShown === 0.5
+        shell.style.visibility = curtainShown === 1 ? 'visible' : 'hidden'
+        fabricCanvas.style.visibility = isFabricShown ? 'visible' : 'hidden'
+        if (isFabricShown) fabric.render(unroll, fold, timestamp / 1000)
+      }
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
         isPulling = false
       }
@@ -138,7 +167,6 @@ export default function useSteppedImageSequence() {
         if (Math.abs(pull) < 0.5) pull = 0
       }
       scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
-      shell.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px)`
       const isCurtainOpen = curtainShown === 1 && stop === curtainStop
       if (isCurtainOpen !== wasOpen) {
         wasOpen = isCurtainOpen
@@ -150,7 +178,7 @@ export default function useSteppedImageSequence() {
         }
       }
       draw()
-      const isCurtainMoving = curtainShown !== curtainTween.to
+      const isCurtainMoving = curtainShown === 0.5
       if (isMoving || isCurtainMoving || isPulling || pull !== 0)
         frame = requestAnimationFrame(step)
       else lastTimestamp = 0
@@ -271,7 +299,10 @@ export default function useSteppedImageSequence() {
       stop = curtainStop
       shownProgress = 1
       curtainShown = 1
+      unroll = 1
       curtainTween = { from: 1, to: 1, startedAt: 0 }
+      shell.style.translate = '0 0'
+      shell.style.visibility = 'visible'
     }
     if (window.location.hash) start()
 
@@ -309,5 +340,5 @@ export default function useSteppedImageSequence() {
     }
   }, [])
 
-  return { sceneRef, curtainRef, shellRef, canvasRef }
+  return { sceneRef, curtainRef, shellRef, canvasRef, fabricRef }
 }
