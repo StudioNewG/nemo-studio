@@ -1,8 +1,8 @@
 export const footer = {
   tagline:
-    'Des sites web et des outils IA pour les commerces de proximité, pensés avec vous de la première discussion à la mise en service.',
+    'Studio de design et de développement. Sites, applications web et mobiles, intelligence artificielle.',
   navigationHeading: 'Navigation',
-  contactLink: { label: 'Contact', to: '/sites-web#contact' },
+  contactLink: { label: 'Contact', to: '/#contact' },
   contactHeading: 'Contact',
   copyright: '© 2026 Nemo Studio. Tous droits réservés.',
   legalLink: { label: 'Mentions légales', to: '/mentions-legales' },

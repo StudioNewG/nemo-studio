@@ -3,7 +3,6 @@ import { Link } from 'react-router'
 import Logo from '@/components/ui/Logo'
 import { contact } from '@/data/contact'
 import { footer } from '@/data/footer'
-import { navigation } from '@/data/navigation'
 import { site } from '@/data/site'
 
 const columnHeadingClassName = 'font-mono text-eyebrow font-medium text-on-inverse-muted uppercase'
@@ -21,13 +20,11 @@ export default function Footer() {
             <nav aria-label={footer.navigationHeading} className="flex flex-col gap-3">
               <h2 className={columnHeadingClassName}>{footer.navigationHeading}</h2>
               <ul className="flex flex-col gap-3">
-                {[...navigation.links, footer.contactLink].map((link) => (
-                  <li key={link.to}>
-                    <Link to={link.to} className="hover:underline">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                <li>
+                  <Link to={footer.contactLink.to} className="hover:underline">
+                    {footer.contactLink.label}
+                  </Link>
+                </li>
               </ul>
             </nav>
             <div className="flex flex-col gap-3">

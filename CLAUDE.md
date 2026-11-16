@@ -27,7 +27,7 @@ Pas de `.claude/workflow.json` ni de `backlog-to-dev` : le travail suit les éta
 ## Spécificités du projet
 
 - **Textes.** Repris de la maquette tels quels, rangés dans `src/data/`. Ce qui est noté « À confirmer par Nico » dans les notes Figma garde la valeur de la maquette comme valeur provisoire.
-- **Pages.** Accueil courte (`/`), Sites web (`/sites-web`), Services IA (`/services-ia`), Mentions légales. Le header n'a que deux liens, Sites web et Services IA. `/automatisation` redirige vers `/services-ia` (`vercel.json`).
+- **Pages.** Depuis le 2026-11-16, seulement l'accueil (`/`, intro du cheval puis réalisations et savoir-faire sous le rideau, sans vendre de service) et les Mentions légales. `/sites-web`, `/services-ia` et `/automatisation` redirigent temporairement vers `/` (`vercel.json`). Le formulaire de contact (`ContactSection` et `api/contact.ts`) reste en place, sans page qui l'affiche.
 - **Aucun prix affiché**, chaque projet reçoit un devis. Le composant `Card/Pricing` du design system n'est pas codé.
 - **Prérendu** (ADR 0001, `seo.md`). `src/App.tsx` exporte les routes, `src/main.tsx` reprend le HTML, `src/prerender.tsx` rend chaque page au build et `scripts/prerender.ts` écrit les fichiers dans `dist/`. Une nouvelle page s'ajoute à `pagePaths` de `src/prerender.tsx` dans le commit de sa route. La page d'un écran est `src/components/pages/<Écran>/<Écran>Page.tsx`.
 - **Domaine de production pas encore choisi.** Il s'écrira une seule fois dans `src/data/`, avec une valeur provisoire d'ici là. Tant qu'aucun domaine n'est vérifié dans Resend, l'email du formulaire part de `onboarding@resend.dev` vers l'adresse du compte Resend.

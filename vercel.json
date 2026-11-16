@@ -2,5 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/automatisation", "destination": "/services-ia", "permanent": true }]
+  "redirects": [
+    {
+      "source": "/sites-web",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/services-ia",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/automatisation",
+      "destination": "/",
+      "permanent": false
+    }
+  ]
 }

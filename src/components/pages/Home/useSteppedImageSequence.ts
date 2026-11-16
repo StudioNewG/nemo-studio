@@ -38,10 +38,11 @@ function wheelPixels(event: WheelEvent) {
   return event.deltaY
 }
 
-// Le premier geste vers le bas joue toute la scène. Arrivée à la fin, la scène laisse descendre un rideau ; un geste vers le haut le remonte. Aux deux bouts, la page suit le geste
-// en résistant puis revient en place, comme une page qui défile un peu trop loin.
+// Le premier geste vers le bas joue toute la scène. Arrivée à la fin, la scène laisse descendre un rideau
+// qui porte la page, et la page défile alors normalement. Un geste vers le haut tout en haut de la page
+// remonte le rideau. Au début de la scène, un geste vers le haut fait résister puis revenir la scène.
 export default function useSteppedImageSequence() {
-  const sceneRef = useRef<HTMLElement>(null)
+  const sceneRef = useRef<HTMLDivElement>(null)
   const curtainRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -69,7 +70,8 @@ export default function useSteppedImageSequence() {
     let wheelSum = 0
     let hasWheelDecided = true
     let decisionTimer = 0
-    let touch = { startY: 0, lastY: 0, startedAt: 0, hasPulled: false }
+    let isPageGesture = false
+    let touch = { startY: 0, lastY: 0, startedAt: 0, hasPulled: false, isPageScroll: false }
     let lastTimestamp = 0
     let frame = 0
     let isDisposed = false
@@ -132,10 +134,13 @@ export default function useSteppedImageSequence() {
         pull = damp(pull, 0, pullSpringStiffness, deltaSeconds)
         if (Math.abs(pull) < 0.5) pull = 0
       }
-      const offset = -rubberBand(pull, window.innerHeight * 0.12)
-      const isCurtainPulled = stop === curtainStop
-      scene.style.translate = `0 ${isCurtainPulled ? 0 : offset}px`
-      curtain.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px + ${isCurtainPulled ? offset : 0}px)`
+      scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
+      curtain.style.translate = `0 calc(${(curtainShown - 1) * 100}% - ${(1 - curtainShown) * curtainShadowRoom}px)`
+      const isCurtainOpen = curtainShown === 1 && stop === curtainStop
+      if (curtain.inert === isCurtainOpen) {
+        curtain.inert = !isCurtainOpen
+        if (isCurtainOpen) curtain.focus({ preventScroll: true })
+      }
       draw()
       const isCurtainMoving = curtainShown !== curtainTween.to
       if (isMoving || isCurtainMoving || isPulling || pull !== 0)
@@ -164,9 +169,12 @@ export default function useSteppedImageSequence() {
       isMoving = true
       start()
     }
-    const isPastEnd = (forward: number) =>
-      (forward > 0 && stop === curtainStop && curtainShown === 1) ||
-      (forward < 0 && stop === 0 && !isMoving)
+    const isPastStart = (forward: number) => forward < 0 && stop === 0 && !isMoving
+    const isCurtainOpen = () => stop === curtainStop && curtainShown === 1
+    // Rideau baissé, la page défile d'elle-même ; seul un geste vers le haut commencé tout en haut
+    // de la page remonte le rideau. Un geste lancé plus bas garde son élan sans remonter le rideau.
+    const isPageScroll = (forward: number, hasStartedInPage: boolean) =>
+      isCurtainOpen() && (forward > 0 || hasStartedInPage || curtain.scrollTop > 0)
 
     const decideWheel = () => {
       window.clearTimeout(decisionTimer)
@@ -175,18 +183,24 @@ export default function useSteppedImageSequence() {
       if (Math.abs(wheelSum) >= 4) move(wheelSum, Math.abs(wheelSum) > strongWheel)
     }
     const onWheel = (event: WheelEvent) => {
-      event.preventDefault()
       const delta = wheelPixels(event)
       const now = performance.now()
       if (now - lastWheelAt > wheelGestureGap) {
         wheelSum = 0
         hasWheelDecided = false
+        isPageGesture = isCurtainOpen() && curtain.scrollTop > 0
         window.clearTimeout(decisionTimer)
         decisionTimer = window.setTimeout(decideWheel, wheelDecisionDelay)
       }
       lastWheelAt = now
+      if (isPageScroll(delta, isPageGesture)) {
+        isPageGesture = true
+        hasWheelDecided = true
+        return
+      }
+      event.preventDefault()
       wheelSum += delta
-      if (isPastEnd(delta)) {
+      if (isPastStart(delta)) {
         pull += delta
         isPulling = true
         start()
@@ -195,13 +209,23 @@ export default function useSteppedImageSequence() {
     }
     const onTouchStart = (event: TouchEvent) => {
       const y = event.touches[0]!.clientY
-      touch = { startY: y, lastY: y, startedAt: performance.now(), hasPulled: false }
+      touch = {
+        startY: y,
+        lastY: y,
+        startedAt: performance.now(),
+        hasPulled: false,
+        isPageScroll: isCurtainOpen() && curtain.scrollTop > 0,
+      }
     }
     const onTouchMove = (event: TouchEvent) => {
-      event.preventDefault()
       touch.lastY = event.touches[0]!.clientY
       const travel = touch.startY - touch.lastY
-      if (touch.hasPulled || isPastEnd(travel)) {
+      if (isPageScroll(travel, touch.isPageScroll)) {
+        touch.isPageScroll = true
+        return
+      }
+      event.preventDefault()
+      if (touch.hasPulled || isPastStart(travel)) {
         touch.hasPulled = true
         pull = travel
         isPulling = true
@@ -209,6 +233,7 @@ export default function useSteppedImageSequence() {
       }
     }
     const onTouchEnd = () => {
+      if (touch.isPageScroll) return
       const travel = touch.startY - touch.lastY
       const speed = Math.abs(travel) / Math.max(performance.now() - touch.startedAt, 1)
       if (touch.hasPulled) {
@@ -221,13 +246,25 @@ export default function useSteppedImageSequence() {
       move(travel, speed > strongSwipeSpeed || Math.abs(travel) > window.innerHeight * 0.45)
     }
     const onKeyDown = (event: KeyboardEvent) => {
+      if (isCurtainOpen() && (curtain.scrollTop > 0 || event.target !== curtain)) return
       const isBack =
         event.key === 'ArrowUp' || event.key === 'PageUp' || (event.key === ' ' && event.shiftKey)
       const isForward = event.key === 'ArrowDown' || event.key === 'PageDown' || event.key === ' '
-      if (event.key === 'Home' || event.key === 'End') move(event.key === 'End' ? 1 : -1, true)
-      else if (isBack || isForward) move(isBack ? -1 : 1, false)
+      if (event.key === 'Home') move(-1, true)
+      else if (event.key === 'End' && !isCurtainOpen()) move(1, true)
+      else if (isBack) move(-1, false)
+      else if (isForward && !isCurtainOpen()) move(1, false)
       else return
       event.preventDefault()
+    }
+
+    // Une adresse avec ancre (/#contact) vise le contenu du rideau : on l'ouvre baissé.
+    if (window.location.hash) {
+      stop = curtainStop
+      shownProgress = 1
+      curtainShown = 1
+      curtainTween = { from: 1, to: 1, startedAt: 0 }
+      curtain.inert = false
     }
 
     // La première image d'abord, puis les autres dans l'ordre de l'animation.
