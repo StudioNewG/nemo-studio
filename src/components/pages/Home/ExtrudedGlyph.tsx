@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 
-const layerCount = 18
+const layerCount = 12
 
 // Un caractère en relief : des copies empilées en profondeur, côtés noirs et face avant bleue qui luit.
 export default function ExtrudedGlyph({
@@ -35,7 +35,7 @@ export default function ExtrudedGlyph({
               textShadow: isFront
                 ? '0 0 28px var(--color-horse-aura), 0 0 8px var(--color-horse-aura)'
                 : undefined,
-              transform: `translate(-50%, -50%) translateZ(${(layer - layerCount / 2) * 1.6}px)`,
+              transform: `translate(-50%, -50%) translateZ(${(layer - layerCount / 2) * 2.4}px)`,
             }}
           >
             {glyph}

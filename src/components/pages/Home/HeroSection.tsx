@@ -69,15 +69,12 @@ export default function HeroSection() {
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full" />
       <div className="relative z-10 px-5 pt-32 lg:px-8">
-        <h1
-          id="hero-title"
-          className="text-[clamp(2.5rem,5.4vw,5.25rem)] leading-[1.03] font-normal tracking-[-0.035em]"
-        >
+        <h1 id="hero-title" className="type-display">
           {home.hero.title.map((line, index) => (
             <span key={line} className="-mb-[0.08em] block overflow-hidden pb-[0.08em]">
               <span
                 className={cn(
-                  'inline-block transition-transform duration-[1150ms] ease-[cubic-bezier(.22,.8,.2,1)] motion-reduce:translate-y-0 motion-reduce:transition-none',
+                  'inline-block transition-transform duration-1000 ease-studio motion-reduce:translate-y-0 motion-reduce:transition-none',
                   isOpen ? 'translate-y-0' : 'translate-y-[110%]',
                 )}
                 style={{ transitionDelay: `${index * 80}ms` }}
@@ -89,20 +86,20 @@ export default function HeroSection() {
         </h1>
         <div
           className={cn(
-            'mt-11 flex flex-col gap-6 transition-opacity delay-300 duration-1000 sm:flex-row sm:items-end sm:gap-12 motion-reduce:opacity-100',
+            'mt-11 flex flex-col gap-6 transition-opacity delay-300 duration-1000 ease-studio sm:flex-row sm:items-end sm:gap-12 motion-reduce:opacity-100',
             isOpen ? 'opacity-100' : 'opacity-0',
           )}
         >
           <Link
             to={home.hero.projectsCta.to}
-            className="self-start border-b border-primary pb-2.5 text-[15px] font-medium hover:border-accent hover:text-accent"
+            className="self-start border-b border-primary pb-2.5 text-[15px] font-medium transition-colors duration-300 ease-studio hover:border-accent hover:text-accent"
           >
             {home.hero.projectsCta.label}
           </Link>{' '}
           <p className="max-w-[300px] text-sm leading-normal text-secondary">{home.hero.text}</p>
         </div>
       </div>
-      <p className="absolute bottom-7 left-5 z-10 flex items-center gap-3 font-mono text-[11px] tracking-[0.06em] text-secondary uppercase lg:left-8">
+      <p className="absolute bottom-7 left-5 z-10 flex items-center gap-3 type-label text-secondary lg:left-8">
         <span
           aria-hidden="true"
           className="h-9 w-px origin-top animate-scroll-cue bg-gradient-to-b from-primary to-transparent"

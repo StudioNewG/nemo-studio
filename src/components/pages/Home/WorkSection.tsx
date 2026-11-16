@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import ProjectScreen from '@/components/pages/Home/ProjectScreen'
 import useCurtainFrame from '@/components/pages/Home/useCurtainFrame'
 import { home } from '@/data/home'
+import { damp } from '@/logic/animation/damp/damp'
 import { sectionProgress } from '@/logic/animation/sectionProgress/sectionProgress'
 import { focusedProject, workPose } from '@/logic/animation/workPose/workPose'
 import { cn } from '@/lib/utils'
@@ -29,11 +30,14 @@ export default function WorkSection() {
   const overlayRef = useRef<HTMLDivElement>(null)
   const titleRef = useRef<HTMLDivElement>(null)
   const [focused, setFocused] = useState(0)
+  const shown = useRef(0)
 
-  useCurtainFrame(sectionRef, () => {
+  useCurtainFrame(sectionRef, (deltaSeconds) => {
     const section = sectionRef.current
-    if (!section) return
-    const progress = sectionProgress(section.getBoundingClientRect(), window.innerHeight)
+    if (!section) return false
+    const target = sectionProgress(section.getBoundingClientRect(), window.innerHeight)
+    shown.current = damp(shown.current, target, 6, deltaSeconds)
+    const progress = shown.current
     const viewportWidth = Math.min(window.innerWidth, 1400)
     let fanAmount = 0
     cardRefs.current.forEach((card, index) => {
@@ -41,7 +45,8 @@ export default function WorkSection() {
       const pose = workPose(index, projects.length, progress, viewportWidth)
       fanAmount = pose.fanAmount
       card.style.transform = `translate3d(${pose.x}px, ${pose.y}px, ${pose.z}px) rotateY(${pose.rotateY}deg) rotateZ(${pose.rotateZ}deg)`
-      card.style.filter = `blur(${pose.blur}px)`
+      // Flou arrondi par pas de 2 px : moins de recalculs d'image, aucun saut visible.
+      card.style.filter = `blur(${Math.round(pose.blur / 2) * 2}px)`
       card.style.opacity = String(pose.opacity)
       card.style.zIndex = String(Math.round(100 - Math.abs(pose.z) / 150))
     })
@@ -59,6 +64,7 @@ export default function WorkSection() {
     }
     if (overlayRef.current) overlayRef.current.style.opacity = String(fanAmount)
     setFocused(focusedProject(projects.length, progress))
+    return Math.abs(target - progress) > 0.0005
   })
 
   const current = projects[focused] ?? projects[0]
@@ -87,13 +93,8 @@ export default function WorkSection() {
           ref={titleRef}
           className="pointer-events-none absolute inset-x-0 top-[12vh] z-30 text-center"
         >
-          <p className="font-mono text-[11px] tracking-[0.06em] text-on-inverse-muted uppercase">
-            + {home.projects.eyebrow}
-          </p>
-          <h2
-            id="work-title"
-            className="mt-2.5 text-[clamp(2.75rem,7vw,7rem)] leading-none font-normal tracking-[-0.04em]"
-          >
+          <p className="type-label text-on-inverse-muted">+ {home.projects.eyebrow}</p>
+          <h2 id="work-title" className="mt-3 type-title">
             {home.projects.title}
           </h2>
         </div>
@@ -117,7 +118,7 @@ export default function WorkSection() {
                   cardRefs.current[index] = element
                 }}
                 aria-hidden="true"
-                className="absolute top-[calc(var(--card-width)*-0.31)] left-[calc(var(--card-width)/-2)] h-[calc(var(--card-width)*0.62)] w-[var(--card-width)] overflow-hidden rounded-xl bg-horse-white text-primary shadow-[0_40px_80px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.08)] will-change-transform"
+                className="absolute top-[calc(var(--card-width)*-0.31)] left-[calc(var(--card-width)/-2)] h-[calc(var(--card-width)*0.62)] w-[var(--card-width)] overflow-hidden rounded-2xl bg-horse-white text-primary shadow-[0_40px_80px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.08)] will-change-transform"
               >
                 <div className="flex h-[26px] items-center gap-1.5 border-b bg-muted px-3">
                   <i className="size-2 rounded-full bg-[#d0d0d5]" />
@@ -141,26 +142,23 @@ export default function WorkSection() {
               <li
                 key={project.name}
                 className={cn(
-                  'h-px transition-all duration-500',
+                  'h-px transition-all duration-500 ease-studio',
                   index === focused ? 'w-9 bg-accent' : 'w-[18px] bg-white/25',
                 )}
               />
             ))}
           </ol>
           <div className="absolute inset-x-0 bottom-[7vh] grid items-end gap-6 px-8 text-center lg:grid-cols-[1fr_auto_1fr] lg:text-left">
-            <p className="hidden font-mono text-[11px] leading-[1.8] tracking-[0.06em] text-on-inverse-muted uppercase lg:block">
+            <p className="type-label hidden text-on-inverse-muted lg:block">
               [ {String(focused + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}{' '}
               ]
               <br />
               {current?.category}
             </p>
-            <p
-              aria-live="polite"
-              className="justify-self-center bg-accent/20 px-10 py-3.5 font-mono text-[13px] tracking-[0.14em] uppercase [clip-path:polygon(14px_0,100%_0,100%_calc(100%-14px),calc(100%-14px)_100%,0_100%,0_14px)] outline outline-1 -outline-offset-1 outline-accent"
-            >
+            <p aria-live="polite" className="pill justify-self-center">
               {current?.name}
             </p>
-            <p className="hidden text-right font-mono text-[11px] leading-[1.8] tracking-[0.06em] text-on-inverse-muted uppercase lg:block">
+            <p className="type-label hidden text-right text-on-inverse-muted lg:block">
               {current?.year}
               <br />
               {current?.tags}

@@ -47,7 +47,7 @@ export default function HomeFooter() {
         </ul>
         <div>
           <p className="text-[15px]">{home.footer.askHeading}</p>
-          <ul className="mt-4 flex flex-wrap gap-3.5 font-mono text-[11px] tracking-[0.06em] uppercase">
+          <ul className="type-label mt-4 flex flex-wrap gap-3.5">
             {home.footer.ask.map((assistant) => (
               <li key={assistant.label}>
                 <a href={assistant.href} className="underline hover:text-accent">

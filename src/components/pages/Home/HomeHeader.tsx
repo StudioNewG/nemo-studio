@@ -15,7 +15,7 @@ export default function HomeHeader() {
 
   useCurtainFrame(headerRef, () => {
     const header = headerRef.current
-    if (!header) return
+    if (!header) return false
     const middle = header.getBoundingClientRect().height / 2
     const scroller = header.closest('[data-curtain]')
     const isDark = [...(scroller?.querySelectorAll('[data-theme="dark"]') ?? [])].some(
@@ -31,7 +31,7 @@ export default function HomeHeader() {
     <header
       ref={headerRef}
       className={cn(
-        'sticky top-0 z-50 -mb-20 grid h-20 grid-cols-[1fr_auto] items-center px-5 transition-colors duration-500 sm:grid-cols-[1fr_auto_1fr] lg:px-8',
+        'sticky top-0 z-50 -mb-20 grid h-20 grid-cols-[1fr_auto] items-center px-5 transition-colors duration-500 ease-studio sm:grid-cols-[1fr_auto_1fr] lg:px-8',
         isOnDark ? 'text-on-inverse' : 'text-primary',
       )}
     >
@@ -49,17 +49,20 @@ export default function HomeHeader() {
         <span>{site.name}</span>
       </Link>
       <nav aria-label={home.header.label} className="hidden sm:block">
-        <ul className="flex items-center gap-7 font-mono text-[11px] tracking-[0.06em] uppercase">
+        <ul className="flex items-center gap-7 type-label">
           {home.header.links.map((link) => (
             <li key={link.to}>
-              <Link to={link.to} className="py-3 hover:text-accent">
+              <Link
+                to={link.to}
+                className="py-3 transition-colors duration-300 ease-studio hover:text-accent"
+              >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <p className="flex items-center gap-2.5 justify-self-end font-mono text-[11px] tracking-[0.06em] uppercase">
+      <p className="flex items-center gap-2.5 justify-self-end type-label">
         <span
           aria-hidden="true"
           className="size-2 rounded-full bg-accent shadow-[0_0_0_3px_rgb(143_168_255/0.3)]"
