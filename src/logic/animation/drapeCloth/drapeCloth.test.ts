@@ -60,6 +60,23 @@ describe('releaseRows', () => {
   })
 })
 
+describe('stepDrape', () => {
+  test('tire le point saisi à la souris et entraîne le tissu autour', () => {
+    const cloth = createDrapeCloth(800, 600, { columns: 30, pleat: 30 })
+    releaseRows(cloth, 1)
+    simulate(cloth, 2)
+    const held = Math.floor(cloth.rows / 2) * cloth.cols + Math.floor(cloth.cols / 2)
+    const neighbour = held + 1
+    const neighbourBefore = cloth.pos[neighbour * 3]!
+
+    for (let step = 0; step < 60; step += 1) stepDrape(cloth, calm, { index: held, x: 650, y: 300 })
+
+    expect(cloth.pos[held * 3]).toBeCloseTo(650)
+    expect(cloth.pos[held * 3 + 1]).toBeCloseTo(300)
+    expect(cloth.pos[neighbour * 3]!).toBeGreaterThan(neighbourBefore + 100)
+  })
+})
+
 describe('flatPosition', () => {
   test('place chaque point du tissu tendu à plat à sa place dans la page', () => {
     const cloth = createDrapeCloth(800, 600, { columns: 30, pleat: 30 })

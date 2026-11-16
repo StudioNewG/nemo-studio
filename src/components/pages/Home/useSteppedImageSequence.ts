@@ -17,7 +17,6 @@ const curtainStop = sceneStopCount
 const stopCount = sceneStopCount + 1
 const riseSeconds = 0.9
 const fadeSeconds = 0.5
-const relaxSeconds = 0.4
 // Au-delà de 1500 pixels réels de large (écran Retina compris), on charge les images de 2560 px.
 const largeFramesFromPixels = 1500
 // Un geste de molette ou de trackpad, élan compris, est une suite d'événements sans pause de plus de 180 ms.
@@ -64,8 +63,6 @@ export default function useSteppedImageSequence() {
       window.innerWidth * window.devicePixelRatio > largeFramesFromPixels ? large : small
     const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const fabric = isReducedMotion ? null : createFabricCurtain(fabricCanvas)
-    let relaxed = 0
-    let liftedFrom = 0
     const frames = Array.from({ length: frameCount }, () => new Image())
     const isLoaded = new Array<boolean>(frameCount).fill(false)
     let stop = 0
@@ -75,7 +72,6 @@ export default function useSteppedImageSequence() {
     // 0 rideau remonté, 0,5 en mouvement, 0,75 posé avec ses plis, 1 détendu et laissant place à la page.
     let curtainShown = 0
     let fade = 0
-    let relaxStartedAt: number | null = null
     let curtainTween = { from: 0, to: 0, startedAt: 0 }
     let pull = 0
     let isPulling = false
@@ -131,10 +127,17 @@ export default function useSteppedImageSequence() {
       const curtainTarget = stop === curtainStop && !isMoving ? 1 : 0
       if (curtainTarget !== curtainTween.to) {
         curtainTween = { from: 0, to: curtainTarget, startedAt: timestamp }
-        relaxStartedAt = null
-        liftedFrom = relaxed
         shell.style.translate = '0 0'
-        if (curtainTarget === 1) fabric?.prepare(shell)
+        if (fabric) {
+          curtain.scrollTop = 0
+          curtain.dataset.draping = ''
+          shell.style.visibility = 'visible'
+          if (curtainTarget === 1) {
+            const content = curtain.querySelector<HTMLElement>('[data-drape-content]')
+            if (content) fabric.prepare(content)
+          }
+          fabric.setActive(true)
+        }
       }
       const curtainElapsed = (timestamp - curtainTween.startedAt) / 1000
       if (!fabric) {
@@ -143,36 +146,20 @@ export default function useSteppedImageSequence() {
         curtainShown = share === 1 ? curtainTween.to : 0.5
         shell.style.opacity = String(fade)
         shell.style.visibility = fade > 0 ? 'visible' : 'hidden'
+      } else if (curtainTween.to === 1) {
+        // La brise retombe une fois le drap posé, sans s'arrêter : il reste vivant.
+        const wind = curtainElapsed < dropSeconds ? 1 : 0.6
+        fabric.setState({ released: releasedShare(curtainElapsed), lifted: 0, wind })
+        const isSettled = curtainElapsed >= dropSeconds + settleSeconds
+        curtainShown = isSettled ? 1 : 0.5
+        if (isSettled && 'draping' in curtain.dataset) delete curtain.dataset.draping
       } else {
-        let lifted = 0
-        let wind = 1
-        if (curtainTween.to === 1) {
-          relaxed = 0
-          if (relaxStartedAt !== null) {
-            const share = Math.min((timestamp - relaxStartedAt) / 1000 / relaxSeconds, 1)
-            relaxed = easeOutCubic(share)
-            curtainShown = share === 1 ? 1 : 0.5
-          } else {
-            curtainShown = curtainElapsed >= dropSeconds + settleSeconds ? 0.75 : 0.5
-          }
-          // La brise retombe une fois le rideau posé, pour que le texte reste lisible.
-          wind = curtainElapsed < dropSeconds ? 1 : 0.3
-        } else {
-          const share = Math.min(curtainElapsed / riseSeconds, 1)
-          lifted = easeInOutCubic(share)
-          relaxed = liftedFrom * (1 - share)
-          curtainShown = share === 1 ? 0 : 0.5
-        }
-        const isFabricShown = curtainShown === 0.5 || curtainShown === 0.75
-        shell.style.visibility = curtainShown === 1 ? 'visible' : 'hidden'
-        fabricCanvas.style.visibility = isFabricShown ? 'visible' : 'hidden'
-        if (isFabricShown) {
-          fabric.frame(timestamp, {
-            released: curtainTween.to === 1 ? releasedShare(curtainElapsed) : 1,
-            relaxed,
-            lifted,
-            wind,
-          })
+        const share = Math.min(curtainElapsed / riseSeconds, 1)
+        fabric.setState({ released: 1, lifted: easeInOutCubic(share), wind: 1 })
+        curtainShown = share === 1 ? 0 : 0.5
+        if (share === 1) {
+          shell.style.visibility = 'hidden'
+          fabric.setActive(false)
         }
       }
       if (isPulling && lastWheelAt + pullReleaseDelay < timestamp && !touch.hasPulled) {
@@ -183,7 +170,7 @@ export default function useSteppedImageSequence() {
         if (Math.abs(pull) < 0.5) pull = 0
       }
       scene.style.translate = `0 ${-rubberBand(pull, window.innerHeight * 0.12)}px`
-      const isCurtainOpen = curtainShown >= 0.75 && stop === curtainStop
+      const isCurtainOpen = curtainShown === 1 && stop === curtainStop
       if (isCurtainOpen !== wasOpen) {
         wasOpen = isCurtainOpen
         curtain.inert = !isCurtainOpen
@@ -194,8 +181,7 @@ export default function useSteppedImageSequence() {
         }
       }
       draw()
-      // Posé, le rideau reste animé par la brise jusqu'au premier geste.
-      const isCurtainMoving = curtainShown === 0.5 || curtainShown === 0.75
+      const isCurtainMoving = curtainShown === 0.5
       if (isMoving || isCurtainMoving || isPulling || pull !== 0)
         frame = requestAnimationFrame(step)
       else lastTimestamp = 0
@@ -204,16 +190,7 @@ export default function useSteppedImageSequence() {
       if (!frame && !isDisposed) frame = requestAnimationFrame(step)
     }
     // Rideau posé avec ses plis : le premier geste vers le bas les détend et laisse la place à la page nette.
-    const relax = () => {
-      if (curtainShown !== 0.75 || relaxStartedAt !== null) return
-      relaxStartedAt = performance.now()
-      start()
-    }
     const move = (direction: number, isStrong: boolean) => {
-      if (direction > 0 && curtainShown === 0.75) {
-        relax()
-        return
-      }
       const target = nextStop(stop, direction, isStrong, stopCount)
       if (target === stop) return
       stop = target
@@ -330,6 +307,14 @@ export default function useSteppedImageSequence() {
       curtainTween = { from: 1, to: 1, startedAt: 0 }
       shell.style.translate = '0 0'
       shell.style.visibility = 'visible'
+      // Arrivé par une ancre, le visiteur trouve le drap déjà tombé en remontant en haut de la page.
+      requestAnimationFrame(() => {
+        const content = curtain.querySelector<HTMLElement>('[data-drape-content]')
+        if (!fabric || !content) return
+        fabric.prepare(content)
+        fabric.setState({ released: 1, lifted: 0, wind: 0.6 })
+        fabric.setActive(true)
+      })
     }
     if (window.location.hash) start()
 
@@ -343,16 +328,32 @@ export default function useSteppedImageSequence() {
       image.src = frameUrl(folder, index)
     })
 
-    // La souris pousse le tissu tant qu'il est affiché, comme dans le Drape de Kokonut.
+    // On joue avec le drap à la souris : il s'écarte au passage, et se saisit pour être tiré.
+    const isOnInterface = (target: EventTarget | null) =>
+      target instanceof Element && Boolean(target.closest('a, button, input, textarea, header'))
+    let isHolding = false
     const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse') fabric?.pointer(event.clientX, event.clientY, true)
+      if (event.pointerType !== 'mouse' || !fabric) return
+      if (isHolding) fabric.drag(event.clientX, event.clientY)
+      else fabric.hover(event.clientX, event.clientY, true)
     }
-    const onPointerLeave = () => fabric?.pointer(0, 0, false)
-    // Un clic sur le rideau posé le tend aussi, comme le premier geste de défilement.
-    const onPointerDown = () => relax()
-    curtain.addEventListener('scroll', relax)
+    const onPointerLeave = () => fabric?.hover(0, 0, false)
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !fabric || isOnInterface(event.target)) return
+      if (!fabric.grab(event.clientX, event.clientY)) return
+      isHolding = true
+      event.preventDefault()
+      document.documentElement.style.cursor = 'grabbing'
+    }
+    const onPointerUp = () => {
+      if (!isHolding) return
+      isHolding = false
+      fabric?.release()
+      document.documentElement.style.cursor = ''
+    }
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerdown', onPointerDown)
+    window.addEventListener('pointerup', onPointerUp)
     document.documentElement.addEventListener('pointerleave', onPointerLeave)
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('touchstart', onTouchStart, { passive: true })
@@ -368,10 +369,11 @@ export default function useSteppedImageSequence() {
       frames.forEach((image) => {
         image.onload = null
       })
-      curtain.removeEventListener('scroll', relax)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('pointerup', onPointerUp)
       document.documentElement.removeEventListener('pointerleave', onPointerLeave)
+      fabric?.dispose()
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchmove', onTouchMove)

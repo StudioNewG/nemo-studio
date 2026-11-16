@@ -49,6 +49,8 @@ export type DrapeCloth = {
   stiffness: Float32Array
 }
 
+export type DrapeGrab = { index: number; x: number; y: number } | null
+
 export type DrapeForces = {
   time: number
   wind: number
@@ -191,7 +193,7 @@ function integrate(cloth: DrapeCloth, forces: DrapeForces) {
   }
 }
 
-function satisfyLinks(cloth: DrapeCloth) {
+function satisfyLinks(cloth: DrapeCloth, grab: DrapeGrab) {
   const { pos, pinned, links, lengths, stiffness, pins, cols } = cloth
   for (let iteration = 0; iteration < iterations; iteration++) {
     for (let l = 0; l < lengths.length; l++) {
@@ -217,13 +219,17 @@ function satisfyLinks(cloth: DrapeCloth) {
       pos[kb + 1] = pos[kb + 1]! - dy * share * wb
       pos[kb + 2] = pos[kb + 2]! - dz * share * wb
     }
+    if (grab) {
+      pos[grab.index * 3] = grab.x
+      pos[grab.index * 3 + 1] = grab.y
+    }
     for (let n = 0; n < pinned.length; n++) {
       if (pinned[n]) pos.set(pins.subarray((n % cols) * 3, (n % cols) * 3 + 3), n * 3)
     }
   }
 }
 
-export function stepDrape(cloth: DrapeCloth, forces: DrapeForces) {
+export function stepDrape(cloth: DrapeCloth, forces: DrapeForces, grab: DrapeGrab = null) {
   integrate(cloth, forces)
-  satisfyLinks(cloth)
+  satisfyLinks(cloth, grab)
 }

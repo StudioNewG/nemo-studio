@@ -57,6 +57,12 @@ export default function HomePage() {
           inert
           className="absolute inset-0 overflow-y-auto overscroll-contain bg-page outline-none"
         >
+          <canvas
+            ref={fabricRef}
+            data-drape=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-40 h-svh w-full"
+          />
           <HomeHeader />
           <main>
             <StatementSection />
@@ -66,11 +72,6 @@ export default function HomePage() {
           <HomeFooter />
         </div>
       </div>
-      <canvas
-        ref={fabricRef}
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute inset-0 size-full"
-      />
     </div>
   )
 }

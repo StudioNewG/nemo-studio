@@ -6,6 +6,7 @@ import {
   stepDrape,
   type DrapeCloth,
   type DrapeForces,
+  type DrapeGrab,
 } from '@/logic/animation/drapeCloth/drapeCloth'
 
 // Rendu repris du Drape Background de Kokonut UI (MIT) : lumière enveloppante venue d'en haut à gauche
@@ -49,18 +50,24 @@ void main() {
 }`
 
 const pleat = 34
+const focal = 1400
 
 // Dessine le haut de la page tel qu'il apparaîtra rideau posé : chaque mot visible, à sa place, dans sa police.
-function paintPage(target: HTMLCanvasElement, shell: HTMLElement, width: number, height: number) {
+function paintPage(
+  target: HTMLCanvasElement,
+  root: HTMLElement,
+  origin: DOMRect,
+  width: number,
+  height: number,
+) {
   const scale = target.width / width
   const context = target.getContext('2d')
   if (!context) return
-  const origin = shell.getBoundingClientRect()
   context.setTransform(scale, 0, 0, scale, 0, 0)
   context.fillStyle = '#ffffff'
   context.fillRect(0, 0, width, height)
   context.textBaseline = 'middle'
-  const walker = document.createTreeWalker(shell, NodeFilter.SHOW_TEXT)
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
   const range = document.createRange()
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const parent = node.parentElement
@@ -81,6 +88,8 @@ function paintPage(target: HTMLCanvasElement, shell: HTMLElement, width: number,
     }
   }
 }
+
+export type FabricState = { released: number; lifted: number; wind: number }
 
 export function createFabricCurtain(canvas: HTMLCanvasElement) {
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: true })
@@ -122,6 +131,8 @@ export function createFabricCurtain(canvas: HTMLCanvasElement) {
   const uniform = (name: string) => gl.getUniformLocation(program, name)
   const page = document.createElement('canvas')
   const forces: DrapeForces = { time: 0, wind: 1, hand: { x: 0, y: 0, vx: 0, vy: 0, on: false } }
+  let state: FabricState = { released: 0, lifted: 0, wind: 1 }
+  let grab: DrapeGrab = null
   let cloth: DrapeCloth | null = null
   let vertices = new Float32Array(0)
   let indexCount = 0
@@ -129,24 +140,70 @@ export function createFabricCurtain(canvas: HTMLCanvasElement) {
   let height = 1
   let last = 0
   let carry = 0
+  let raf = 0
+  let isActive = false
+  let isInView = true
+
+  const local = (clientX: number, clientY: number) => {
+    const rect = canvas.getBoundingClientRect()
+    return { x: clientX - rect.left, y: clientY - rect.top }
+  }
+
+  const frame = (now: number) => {
+    raf = 0
+    if (!cloth || !isActive || !isInView) return
+    releaseRows(cloth, state.released)
+    forces.wind = state.wind
+    carry += last ? Math.min((now - last) / 1000, 0.1) : step
+    last = now
+    let steps = 0
+    while (carry >= step && steps < 3) {
+      forces.time += step
+      stepDrape(cloth, forces, grab)
+      carry -= step
+      steps++
+    }
+    carry = Math.min(carry, step)
+    forces.hand.vx *= 0.8
+    forces.hand.vy *= 0.8
+    writeVertices(cloth, vertices, state.lifted, height)
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW)
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+    gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0)
+    raf = requestAnimationFrame(frame)
+  }
+  const run = () => {
+    if (!raf && isActive && isInView) {
+      last = 0
+      raf = requestAnimationFrame(frame)
+    }
+  }
+  // Hors de l'écran, le drap ne calcule plus rien.
+  const observer = new IntersectionObserver(([entry]) => {
+    isInView = Boolean(entry?.isIntersecting)
+    run()
+  })
+  observer.observe(canvas)
 
   return {
-    // Peint le haut de la page et enroule un tissu neuf sur la tringle.
-    prepare(shell: HTMLElement) {
-      width = window.innerWidth
-      height = window.innerHeight
+    // Peint le texte de `content` à sa place sur le tissu, et enroule un tissu neuf sur la tringle.
+    prepare(content: HTMLElement) {
+      width = canvas.clientWidth
+      height = canvas.clientHeight
       const isPhone = width < 768
       const pixelRatio = Math.min(window.devicePixelRatio, isPhone ? 1.5 : 2)
       canvas.width = Math.round(width * pixelRatio)
       canvas.height = Math.round(height * pixelRatio)
       page.width = canvas.width
       page.height = canvas.height
-      paintPage(page, shell, width, height)
+      paintPage(page, content, canvas.getBoundingClientRect(), width, height)
+      // Le texte vit désormais sur le drap : l'original reste pour les moteurs et les lecteurs d'écran, invisible.
+      content.style.opacity = '0'
       gl.bindTexture(gl.TEXTURE_2D, texture)
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page)
       gl.viewport(0, 0, canvas.width, canvas.height)
       gl.uniform2f(uniform('uSize'), width, height)
-      gl.uniform1f(uniform('uFocal'), 1400)
+      gl.uniform1f(uniform('uFocal'), focal)
       cloth = createDrapeCloth(width, height, {
         columns: isPhone ? 26 : 58,
         pleat: isPhone ? 22 : pleat,
@@ -169,11 +226,21 @@ export function createFabricCurtain(canvas: HTMLCanvasElement) {
       }
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW)
       indexCount = indices.length
-      last = 0
+      grab = null
       carry = 0
     },
-    pointer(x: number, y: number, isOn: boolean) {
+    isPrepared: () => cloth !== null,
+    setState(next: FabricState) {
+      state = next
+    },
+    setActive(active: boolean) {
+      isActive = active
+      run()
+    },
+    // La souris pousse le tissu en passant, comme dans le Drape de Kokonut.
+    hover(clientX: number, clientY: number, isOn: boolean) {
       const { hand } = forces
+      const { x, y } = local(clientX, clientY)
       if (isOn && hand.on) {
         hand.vx = hand.vx * 0.5 + (x - hand.x) * 0.5
         hand.vy = hand.vy * 0.5 + (y - hand.y) * 0.5
@@ -182,38 +249,47 @@ export function createFabricCurtain(canvas: HTMLCanvasElement) {
       hand.y = y
       hand.on = isOn
     },
-    // `released` déroule le tissu, `relaxed` le tend à plat sur la page, `lifted` le remonte hors de l'écran.
-    frame(now: number, state: { released: number; relaxed: number; lifted: number; wind: number }) {
-      if (!cloth) return
-      releaseRows(cloth, state.released)
-      forces.wind = state.wind
-      carry += last ? Math.min((now - last) / 1000, 0.1) : step
-      last = now
-      let steps = 0
-      while (carry >= step && steps < 3) {
-        forces.time += step
-        stepDrape(cloth, forces)
-        carry -= step
-        steps++
+    // Saisit le point du tissu affiché le plus proche, à 70 px au plus. Renvoie s'il a été saisi.
+    grab(clientX: number, clientY: number) {
+      if (!cloth || !isActive) return false
+      const { x, y } = local(clientX, clientY)
+      let best = -1
+      let bestDistance = 70 * 70
+      for (let n = cloth.cols; n < cloth.pinned.length; n++) {
+        if (cloth.pinned[n]) continue
+        const k = n * 3
+        const scale = focal / (focal + cloth.pos[k + 2]!)
+        const px = width / 2 + (cloth.pos[k]! - width / 2) * scale
+        const py = height / 2 + (cloth.pos[k + 1]! - height / 2) * scale
+        const distance = (px - x) ** 2 + (py - y) ** 2
+        if (distance < bestDistance) {
+          bestDistance = distance
+          best = n
+        }
       }
-      carry = Math.min(carry, step)
-      forces.hand.vx *= 0.8
-      forces.hand.vy *= 0.8
-      writeVertices(cloth, vertices, state, height)
-      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.DYNAMIC_DRAW)
-      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
-      gl.drawElements(gl.TRIANGLES, indexCount, gl.UNSIGNED_SHORT, 0)
+      if (best < 0) return false
+      grab = { index: best, x, y }
+      forces.hand.on = false
+      return true
+    },
+    drag(clientX: number, clientY: number) {
+      if (!grab) return
+      const { x, y } = local(clientX, clientY)
+      grab.x = x
+      grab.y = y
+    },
+    release() {
+      grab = null
+    },
+    dispose() {
+      cancelAnimationFrame(raf)
+      observer.disconnect()
     },
   }
 }
 
-// Position et normale de chaque point, rapprochées du tissu à plat selon `relaxed`.
-function writeVertices(
-  cloth: DrapeCloth,
-  out: Float32Array,
-  { relaxed, lifted }: { relaxed: number; lifted: number },
-  height: number,
-) {
+// Position et normale de chaque point, le tout remonté de `lifted` (0 à 1) quand le rideau se relève.
+function writeVertices(cloth: DrapeCloth, out: Float32Array, lifted: number, height: number) {
   const { cols, rows, pos } = cloth
   const lift = lifted * height * 1.2
   for (let j = 0; j < rows; j++) {
@@ -233,14 +309,13 @@ function writeVertices(
       const ny = bz * ax - bx * az
       const nz = bx * ay - by * ax
       const length = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1
-      const [flatX, flatY] = flatPosition(cloth, n)
       const o = n * 8
-      out[o] = pos[n * 3]! + (flatX - pos[n * 3]!) * relaxed
-      out[o + 1] = pos[n * 3 + 1]! + (flatY - pos[n * 3 + 1]!) * relaxed - lift
-      out[o + 2] = pos[n * 3 + 2]! * (1 - relaxed)
-      out[o + 3] = (nx / length) * (1 - relaxed)
-      out[o + 4] = (ny / length) * (1 - relaxed)
-      out[o + 5] = (nz / length) * (1 - relaxed) - relaxed
+      out[o] = pos[n * 3]!
+      out[o + 1] = pos[n * 3 + 1]! - lift
+      out[o + 2] = pos[n * 3 + 2]!
+      out[o + 3] = nx / length
+      out[o + 4] = ny / length
+      out[o + 5] = nz / length
     }
   }
 }

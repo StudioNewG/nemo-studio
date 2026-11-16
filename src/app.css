@@ -139,3 +139,12 @@
   letter-spacing: -0.015em;
   font-weight: 650;
 }
+
+/* Pendant que le drap se déroule ou remonte, seul le drap se voit, par-dessus l'intro du cheval. */
+[data-draping] {
+  background-color: transparent;
+}
+
+[data-draping] > :not([data-drape]) {
+  visibility: hidden;
+}
