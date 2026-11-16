@@ -71,10 +71,8 @@ export default function ProjectScreen({ screen }: { screen: Screen }) {
   }
   return (
     <div className="absolute inset-0 bg-horse-white">
-      <p className="absolute top-[18%] left-[6%] text-[calc(var(--card-width)*0.052)] leading-[1.05] tracking-[-0.03em]">
-        {texts.nemo.title[0]}
-        <br />
-        {texts.nemo.title[1]}
+      <p className="absolute bottom-[8%] left-[6%] text-[calc(var(--card-width)*0.13)] leading-none font-extrabold tracking-[-0.05em]">
+        {texts.nemo.title}
       </p>
       <span className="absolute top-[60%] -right-[10%] -left-[10%] h-[3px] -rotate-3 bg-horse-blue shadow-[0_0_18px_6px_rgb(143_168_255/0.7)]" />
       <span className="absolute top-[70%] -right-[10%] left-[20%] h-[2px] rotate-6 bg-horse-blue shadow-[0_0_14px_5px_rgb(143_168_255/0.6)]" />

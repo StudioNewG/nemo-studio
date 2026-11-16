@@ -1,8 +1,8 @@
 import { useRef } from 'react'
-import { Link } from 'react-router'
+import { ArrowDownIcon } from 'lucide-react'
 
 import { lightFlowShader } from '@/components/pages/Home/lightFlowShader'
-import RevealLines from '@/components/pages/Home/RevealLines'
+import useCurtainFrame from '@/components/pages/Home/useCurtainFrame'
 import useCurtainOpened from '@/components/pages/Home/useCurtainOpened'
 import useShaderCanvas, { cssColor } from '@/components/pages/Home/useShaderCanvas'
 import { home } from '@/data/home'
@@ -16,6 +16,18 @@ export default function HeroSection() {
   const openedAt = useCurtainOpened(sectionRef)
   const isOpen = openedAt !== null
   const pointer = useRef({ x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 })
+  const nameRef = useRef<HTMLHeadingElement>(null)
+
+  // Le nom s'éloigne et pâlit quand on quitte l'ouverture, comme sur get-daffed.com.
+  useCurtainFrame(sectionRef, () => {
+    const section = sectionRef.current
+    const name = nameRef.current
+    if (!section || !name) return false
+    const { top, height } = section.getBoundingClientRect()
+    const left = Math.min(Math.max(-top / height, 0), 1)
+    name.style.opacity = String(1 - left * 0.8)
+    name.style.translate = `0 ${left * -60}px`
+  })
 
   useShaderCanvas(
     canvasRef,
@@ -61,7 +73,7 @@ export default function HeroSection() {
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      className="relative h-svh min-h-[640px] overflow-hidden"
+      className="relative flex h-[calc(100svh-3.5rem)] min-h-[560px] flex-col overflow-hidden"
       onPointerMove={(event) => {
         const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
         pointer.current.targetX = (event.clientX - left) / width
@@ -69,25 +81,36 @@ export default function HeroSection() {
       }}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full" />
-      <div className="relative z-10 px-5 pt-28 lg:px-8">
-        <h1 id="hero-title" className="type-display">
-          <RevealLines lines={home.hero.title} isShown={isOpen} />
-        </h1>
-        <div
+      <div className="relative z-10 mx-auto flex w-full max-w-[1240px] justify-between px-5 pt-4 type-nav md:px-8">
+        <p>
+          {home.header.tagline.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </p>
+        <p className="flex items-center gap-1.5 self-start">
+          {home.hero.scrollCue}
+          <ArrowDownIcon aria-hidden="true" className="size-4" />
+        </p>
+      </div>
+      <h1
+        ref={nameRef}
+        id="hero-title"
+        className="relative z-10 mt-auto overflow-hidden pb-[4vh] text-center type-giant whitespace-nowrap"
+      >
+        <span
           className={cn(
-            'mt-10 flex flex-col gap-6 transition-opacity delay-300 duration-1000 ease-studio sm:flex-row sm:items-end sm:gap-12 motion-reduce:opacity-100',
-            isOpen ? 'opacity-100' : 'opacity-0',
+            'inline-block transition-transform duration-[1400ms] ease-studio motion-reduce:translate-y-0 motion-reduce:transition-none',
+            isOpen ? 'translate-y-0' : 'translate-y-[105%]',
           )}
         >
-          <Link
-            to={home.hero.projectsCta.to}
-            className="self-start border-b border-current pb-1 type-body transition-opacity duration-300 ease-studio hover:opacity-50"
-          >
-            {home.hero.projectsCta.label}
-          </Link>{' '}
-          <p className="max-w-[320px] type-body text-secondary">{home.hero.text}</p>
-        </div>
-      </div>
+          {home.hero.name}
+          <span aria-hidden="true" className="text-accent">
+            .
+          </span>
+        </span>
+      </h1>
     </section>
   )
 }

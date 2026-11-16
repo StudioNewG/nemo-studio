@@ -2,11 +2,10 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
 import ClosingSection from '@/components/pages/Home/ClosingSection'
-import CraftSection from '@/components/pages/Home/CraftSection'
 import HeroSection from '@/components/pages/Home/HeroSection'
 import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
-import ManifestoSection from '@/components/pages/Home/ManifestoSection'
+import StatementSection from '@/components/pages/Home/StatementSection'
 import useSteppedImageSequence from '@/components/pages/Home/useSteppedImageSequence'
 import WorkSection from '@/components/pages/Home/WorkSection'
 import Seo from '@/components/ui/Seo'
@@ -65,9 +64,8 @@ export default function HomePage() {
           <HomeHeader />
           <main>
             <HeroSection />
-            <ManifestoSection />
+            <StatementSection />
             <WorkSection />
-            <CraftSection />
             <ClosingSection />
           </main>
           <HomeFooter />
