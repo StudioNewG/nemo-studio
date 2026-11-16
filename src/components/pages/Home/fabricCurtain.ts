@@ -8,6 +8,7 @@ import {
   type DrapeForces,
   type DrapeGrab,
 } from '@/logic/animation/drapeCloth/drapeCloth'
+import { hexToRgb } from '@/logic/color/hexToRgb/hexToRgb'
 
 // Rendu repris du Drape Background de Kokonut UI (MIT) : lumière enveloppante venue d'en haut à gauche
 // et léger reflet satiné. Le haut de la page y est imprimé, dessiné en direct pour rester modifiable.
@@ -30,23 +31,41 @@ void main() {
 const fragmentSource = `
 precision mediump float;
 uniform sampler2D uPage;
+uniform vec3 uGlow;
+uniform vec3 uBase;
+uniform vec3 uFold;
+uniform vec3 uNight;
 varying vec3 vNormal;
 varying vec2 vPage;
-// Face éclairée blanche, creux froids tirés vers le bleu du cheval.
-const vec3 lit = vec3(1.0);
-const vec3 shade = vec3(0.80, 0.82, 0.89);
+const vec3 light = vec3(-0.4511, -0.5514, -0.7018);
+float brightness(vec3 n) {
+  float wrap = max(dot(n, light), 0.0) * 0.8 + 0.2;
+  float sheen = pow(max(dot(reflect(-light, n), vec3(0.0, 0.0, -1.0)), 0.0), 18.0);
+  return wrap * wrap + sheen * 0.087;
+}
+// Le dégradé du cheval imprimé sur le tissu : un halo clair en haut à gauche qui s'enfonce dans le bleu,
+// puis dans la nuit en bas à droite. Il suit le drap, et se plie avec lui.
+vec3 gradient(vec2 p) {
+  float t = clamp(length((p - vec2(0.3, 0.3)) * vec2(0.85, 0.95)) / 0.8, 0.0, 1.0);
+  if (t < 0.22) return mix(uGlow, uBase, t / 0.22);
+  if (t < 0.5) return mix(uBase, uFold * 0.6, (t - 0.22) / 0.28);
+  return mix(uFold * 0.6, uNight, smoothstep(0.5, 0.95, t));
+}
 void main() {
   vec3 n = normalize(vNormal);
   if (n.z > 0.0) n = -n;
-  vec3 light = normalize(vec3(-0.45, -0.55, -0.7));
-  float diffuse = max(dot(n, light), 0.0);
-  float wrap = diffuse * 0.8 + 0.2;
-  float sheen = pow(max(dot(reflect(-light, n), vec3(0.0, 0.0, -1.0)), 0.0), 18.0);
-  // Ramené pour qu'un tissu face à l'écran soit blanc pur, comme la page : la passation ne se voit pas.
-  float t = clamp(wrap * wrap / 0.58 + sheen * 0.15, 0.0, 1.0);
+  // Divisé par l'éclat d'un tissu face à l'écran : celui-ci rend le dégradé à l'identique.
+  float b = brightness(n) / brightness(vec3(0.0, 0.0, -1.0));
+  vec3 base = gradient(vPage);
+  vec3 cloth = b < 1.0
+    ? base * mix(0.45, 1.0, clamp((b - 0.07) / 0.93, 0.0, 1.0))
+    : mix(base, uGlow, clamp((b - 1.0) / 0.9, 0.0, 1.0) * 0.5);
+  // La page peinte vaut le bleu de base partout où rien n'y est écrit : le rapport vaut alors 1.
   bool isPrinted = vPage.x >= 0.0 && vPage.x <= 1.0 && vPage.y >= 0.0 && vPage.y <= 1.0;
-  vec3 ink = isPrinted ? texture2D(uPage, vPage).rgb : vec3(1.0);
-  gl_FragColor = vec4(ink * mix(shade, lit, t), 1.0);
+  vec3 ink = isPrinted ? texture2D(uPage, vPage).rgb / max(uBase, vec3(0.001)) : vec3(1.0);
+  // Le grain de la photo de référence, fixe à l'écran.
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  gl_FragColor = vec4(clamp(cloth * ink + grain * 0.05, 0.0, 1.0), 1.0);
 }`
 
 const pleat = 34
@@ -59,12 +78,13 @@ function paintPage(
   origin: DOMRect,
   width: number,
   height: number,
+  background: string,
 ) {
   const scale = target.width / width
   const context = target.getContext('2d')
   if (!context) return
   context.setTransform(scale, 0, 0, scale, 0, 0)
-  context.fillStyle = '#ffffff'
+  context.fillStyle = background
   context.fillRect(0, 0, width, height)
   context.textBaseline = 'middle'
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
@@ -196,7 +216,15 @@ export function createFabricCurtain(canvas: HTMLCanvasElement) {
       canvas.height = Math.round(height * pixelRatio)
       page.width = canvas.width
       page.height = canvas.height
-      paintPage(page, content, canvas.getBoundingClientRect(), width, height)
+      // Les couleurs du drap sont les tokens du cheval, posés sur le rideau dans app.css.
+      const style = getComputedStyle(canvas)
+      const token = (name: string) => style.getPropertyValue(name).trim()
+      const base = hexToRgb(token('--drape-base')) ?? [1, 1, 1]
+      gl.uniform3fv(uniform('uBase'), base)
+      gl.uniform3fv(uniform('uGlow'), hexToRgb(token('--drape-glow')) ?? base)
+      gl.uniform3fv(uniform('uFold'), hexToRgb(token('--drape-fold')) ?? base)
+      gl.uniform3fv(uniform('uNight'), hexToRgb(token('--drape-night')) ?? base)
+      paintPage(page, content, canvas.getBoundingClientRect(), width, height, token('--drape-base'))
       // Le texte vit désormais sur le drap : l'original reste pour les moteurs et les lecteurs d'écran, invisible.
       content.style.opacity = '0'
       gl.bindTexture(gl.TEXTURE_2D, texture)

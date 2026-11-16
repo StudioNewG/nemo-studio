@@ -146,6 +146,19 @@
   background-color: transparent;
 }
 
+/* Le drap porte le dégradé du cheval, et le menu posé dessus passe en blanc pour rester lisible. */
+[data-curtain][data-fabric] {
+  --drape-glow: var(--color-horse-aura);
+  --drape-base: var(--color-horse-blue);
+  --drape-fold: var(--color-horse-core);
+  --drape-night: var(--color-horse-black);
+}
+
+[data-curtain][data-fabric] header,
+[data-curtain][data-fabric] header .text-accent {
+  color: var(--color-horse-white);
+}
+
 [data-draping] > :not([data-drape]) {
   visibility: hidden;
 }
