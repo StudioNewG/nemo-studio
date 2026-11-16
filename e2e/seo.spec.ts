@@ -2,7 +2,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 
 // Une page ajoutée au prérendu s'ajoute ici (seo.md).
 const pages = [
-  { path: '/', heading: 'Nemo Studio' },
+  { path: '/', heading: 'imaginons.' },
   { path: '/mentions-legales', heading: 'Mentions légales' },
 ]
 

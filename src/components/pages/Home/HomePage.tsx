@@ -2,7 +2,6 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
 import ClosingSection from '@/components/pages/Home/ClosingSection'
-import HeroSection from '@/components/pages/Home/HeroSection'
 import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
 import StatementSection from '@/components/pages/Home/StatementSection'
@@ -63,18 +62,12 @@ export default function HomePage() {
         >
           <HomeHeader />
           <main>
-            <HeroSection />
             <StatementSection />
             <WorkSection />
             <ClosingSection />
           </main>
           <HomeFooter />
         </div>
-        {/* La corde noire tressée pend sous le rideau, comme si le cheval venait de le tirer. */}
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-24 left-1/2 h-24 w-[3px] -translate-x-1/2 rounded-sm bg-[repeating-linear-gradient(160deg,var(--color-horse-black)_0_3px,#2b2b2e_3px_6px)] after:absolute after:-bottom-1.5 after:left-1/2 after:size-[9px] after:-translate-x-1/2 after:rounded-full after:bg-horse-black"
-        />
       </div>
     </div>
   )
