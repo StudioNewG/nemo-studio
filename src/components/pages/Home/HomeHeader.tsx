@@ -31,30 +31,27 @@ export default function HomeHeader() {
     <header
       ref={headerRef}
       className={cn(
-        'sticky top-0 z-50 -mb-20 grid h-20 grid-cols-[1fr_auto] items-center px-5 transition-colors duration-500 ease-studio sm:grid-cols-[1fr_auto_1fr] lg:px-8',
+        'sticky top-0 z-50 -mb-16 grid h-16 grid-cols-[1fr_auto] items-center px-5 type-label transition-colors duration-500 ease-studio sm:grid-cols-[1fr_auto_1fr] lg:px-8',
         isOnDark ? 'text-on-inverse' : 'text-primary',
       )}
     >
       <Link
         to="/"
         aria-label={navigation.homeLabel}
-        className="flex items-center gap-2.5 text-[15px] font-medium hover:text-accent"
+        className="flex items-center gap-2 transition-opacity duration-300 ease-studio hover:opacity-50"
       >
-        <span
-          aria-hidden="true"
-          className="flex size-7 items-center justify-center rounded-lg bg-accent font-semibold text-on-accent"
-        >
+        <span aria-hidden="true" className="text-base leading-none font-semibold">
           {site.logoMark}
         </span>{' '}
         <span>{site.name}</span>
       </Link>
       <nav aria-label={home.header.label} className="hidden sm:block">
-        <ul className="flex items-center gap-7 type-label">
+        <ul className="flex items-center gap-7">
           {home.header.links.map((link) => (
             <li key={link.to}>
               <Link
                 to={link.to}
-                className="py-3 transition-colors duration-300 ease-studio hover:text-accent"
+                className="py-3 transition-opacity duration-300 ease-studio hover:opacity-50"
               >
                 {link.label}
               </Link>
@@ -62,13 +59,7 @@ export default function HomeHeader() {
           ))}
         </ul>
       </nav>
-      <p className="flex items-center gap-2.5 justify-self-end type-label">
-        <span
-          aria-hidden="true"
-          className="size-2 rounded-full bg-accent shadow-[0_0_0_3px_rgb(143_168_255/0.3)]"
-        />{' '}
-        {clock}
-      </p>
+      <p className="justify-self-end">{clock}</p>
     </header>
   )
 }

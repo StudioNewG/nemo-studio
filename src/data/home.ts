@@ -19,7 +19,6 @@ export const home = {
     title: ['Nous imaginons, concevons', 'et développons.'],
     projectsCta: { label: 'Voir les réalisations', to: '/#realisations' },
     text: 'Sites, applications web et mobiles, intelligence artificielle. Un studio indépendant en Île-de-France.',
-    scrollCue: 'Faire défiler',
   },
   // Réglages choisis par Nico sur la page de réglage du flux, le 2026-11-16.
   lightFlow: {
@@ -46,17 +45,17 @@ export const home = {
     seed: 0,
   },
   manifesto: {
+    label: 'Manifeste',
     lines: ['Ce qu’on montre,', 'c’est ce qu’on', 'sait faire.'],
     paragraphs: [
       'Pas de modèle recyclé. On écoute, on dessine, on code, on teste, puis on reprend jusqu’à ce que ce soit juste.',
       'Chaque projet présenté ici a été pensé et développé de bout en bout, du premier croquis à la mise en ligne.',
       'Défilez, ils sont juste en dessous.',
     ],
-    highlights: ['juste.', 'croquis', 'dessous.'],
   },
   projects: {
-    eyebrow: 'Sélection',
-    title: 'Réalisations',
+    label: 'Réalisations',
+    title: ['Pensés et développés', 'de bout en bout.'],
     items: [
       {
         name: 'Olive Chicken',
@@ -107,70 +106,45 @@ export const home = {
     nemo: { title: ['Nous imaginons, concevons', 'et développons.'] },
   },
   craft: {
-    title: 'Savoir-faire',
-    lede: 'Ce que nous maîtrisons, de l’interface au serveur, et ce qui fait qu’un projet tient dans le temps.',
-    material: 'Mat · Bleu',
+    label: 'Savoir-faire',
+    title: ['Ce que nous', 'maîtrisons'],
+    lede: 'De l’interface au serveur, et ce qui fait qu’un projet tient dans le temps.',
     items: [
       {
         name: 'Design d’interface',
         short: 'Design',
-        glyph: 'n',
         text: 'Des interfaces claires et soignées, du premier croquis à la maquette haute fidélité, pensées pour le téléphone d’abord.',
-        specs: [
-          ['Outils', 'Figma'],
-          ['Livrable', 'Design system'],
-          ['Format', 'Prototype'],
-        ],
+        specs: ['Figma', 'Design system', 'Prototype'],
       },
       {
         name: 'Développement web et mobile',
         short: 'Développement',
-        glyph: '</>',
         text: 'Des applications rapides et robustes, typées de bout en bout, testées, et livrées en continu.',
-        specs: [
-          ['Front', 'React'],
-          ['Langage', 'TypeScript'],
-          ['Serveur', 'Node.js'],
-        ],
+        specs: ['React', 'TypeScript', 'Node.js'],
       },
       {
         name: 'Animation et 3D',
         short: 'Animation',
-        glyph: '3D',
         text: 'Des mouvements qui racontent quelque chose, comme le cheval de l’intro ou les traînées de lumière de l’ouverture.',
-        specs: [
-          ['Rendu', 'WebGL'],
-          ['Images', 'Canvas'],
-          ['Rythme', 'Défilement'],
-        ],
+        specs: ['WebGL', 'Canvas', 'Défilement'],
       },
       {
         name: 'Intelligence artificielle',
         short: 'IA',
-        glyph: 'AI',
         text: 'Des agents et des automatisations qui comprennent, trient et rédigent, en gardant l’humain dans la boucle.',
-        specs: [
-          ['Modèles', 'Claude'],
-          ['Forme', 'Agents'],
-          ['Usage', 'Workflows'],
-        ],
+        specs: ['Claude', 'Agents', 'Workflows'],
       },
       {
         name: 'Référencement et performance',
         short: 'SEO',
-        glyph: '↗',
         text: 'Des pages légères et prérendues, lisibles par Google comme par les assistants IA.',
-        specs: [
-          ['Moteurs', 'SEO'],
-          ['Rendu', 'Prérendu'],
-          ['Mesure', 'Web Vitals'],
-        ],
+        specs: ['SEO', 'Prérendu', 'Web Vitals'],
       },
     ],
   },
   closing: {
-    eyebrow: 'Contact',
-    title: 'Une idée en tête ?',
+    label: 'Contact',
+    title: ['Une idée en tête ?'],
     text: 'Écrivez-nous, on en parle.',
   },
   footer: {

@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 
+import RevealLines from '@/components/pages/Home/RevealLines'
+import SectionLabel from '@/components/pages/Home/SectionLabel'
 import ProjectScreen from '@/components/pages/Home/ProjectScreen'
 import useCurtainFrame from '@/components/pages/Home/useCurtainFrame'
 import { home } from '@/data/home'
@@ -87,15 +89,12 @@ export default function WorkSection() {
       <div className="sticky top-0 h-svh overflow-hidden [--card-width:82vw] md:[--card-width:min(60vw,720px)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-[20%] bg-[radial-gradient(40%_35%_at_50%_50%,rgb(23_53_249/0.24),transparent_70%)]"
+          className="pointer-events-none absolute -inset-[20%] bg-[radial-gradient(40%_35%_at_50%_50%,rgb(23_53_249/0.16),transparent_70%)]"
         />
-        <div
-          ref={titleRef}
-          className="pointer-events-none absolute inset-x-0 top-[12vh] z-30 text-center"
-        >
-          <p className="type-label text-on-inverse-muted">+ {home.projects.eyebrow}</p>
-          <h2 id="work-title" className="mt-3 type-title">
-            {home.projects.title}
+        <div ref={titleRef} className="pointer-events-none absolute inset-x-0 top-24 z-30">
+          <SectionLabel label={home.projects.label} />
+          <h2 id="work-title" className="mt-[14vh] px-5 text-center type-display">
+            <RevealLines lines={home.projects.title} />
           </h2>
         </div>
         <div className="absolute inset-0 [perspective:1100px]">
@@ -107,7 +106,7 @@ export default function WorkSection() {
                   ghostRefs.current[index] = element
                 }}
                 aria-hidden="true"
-                className="absolute rounded-md bg-horse-aura/15 opacity-0 blur-md"
+                className="absolute bg-white/10 opacity-0 blur-md"
                 style={{ width: ghost.width, height: ghost.width * 0.6 }}
               />
             ))}
@@ -118,13 +117,13 @@ export default function WorkSection() {
                   cardRefs.current[index] = element
                 }}
                 aria-hidden="true"
-                className="absolute top-[calc(var(--card-width)*-0.31)] left-[calc(var(--card-width)/-2)] h-[calc(var(--card-width)*0.62)] w-[var(--card-width)] overflow-hidden rounded-2xl bg-horse-white text-primary shadow-[0_40px_80px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.08)] will-change-transform"
+                className="absolute top-[calc(var(--card-width)*-0.31)] left-[calc(var(--card-width)/-2)] h-[calc(var(--card-width)*0.62)] w-[var(--card-width)] overflow-hidden bg-horse-white text-primary shadow-[0_40px_80px_rgb(0_0_0/0.6),0_0_0_1px_rgb(255_255_255/0.08)] will-change-transform"
               >
-                <div className="flex h-[26px] items-center gap-1.5 border-b bg-muted px-3">
+                <div className="flex h-[26px] items-center gap-1.5 border-b bg-muted px-3 type-label">
                   <i className="size-2 rounded-full bg-[#d0d0d5]" />
                   <i className="size-2 rounded-full bg-[#d0d0d5]" />
                   <i className="size-2 rounded-full bg-[#d0d0d5]" />
-                  <span className="ml-2.5 font-mono text-[10px] text-secondary">{project.url}</span>
+                  <span className="ml-2.5 text-[10px] text-secondary">{project.url}</span>
                 </div>
                 <div className="absolute inset-x-0 top-[26px] bottom-0">
                   <ProjectScreen screen={project.screen} />
@@ -134,7 +133,7 @@ export default function WorkSection() {
           </div>
         </div>
         <div ref={overlayRef} className="pointer-events-none absolute inset-0 z-40 opacity-0">
-          <p className="absolute top-1/2 left-8 hidden max-w-[240px] -translate-y-1/2 text-sm leading-normal text-on-inverse-muted lg:block">
+          <p className="absolute top-1/2 left-8 hidden max-w-[260px] -translate-y-1/2 type-body text-on-inverse-muted lg:block">
             {current?.text}
           </p>
           <ol aria-hidden="true" className="absolute top-1/2 right-8 grid -translate-y-1/2 gap-2.5">
@@ -142,23 +141,22 @@ export default function WorkSection() {
               <li
                 key={project.name}
                 className={cn(
-                  'h-px transition-all duration-500 ease-studio',
-                  index === focused ? 'w-9 bg-accent' : 'w-[18px] bg-white/25',
+                  'h-px bg-white transition-all duration-500 ease-studio',
+                  index === focused ? 'w-9 opacity-100' : 'w-[18px] opacity-25',
                 )}
               />
             ))}
           </ol>
           <div className="absolute inset-x-0 bottom-[7vh] grid items-end gap-6 px-8 text-center lg:grid-cols-[1fr_auto_1fr] lg:text-left">
-            <p className="type-label hidden text-on-inverse-muted lg:block">
-              [ {String(focused + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}{' '}
-              ]
+            <p className="hidden type-label text-on-inverse-muted lg:block">
+              {String(focused + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
               <br />
               {current?.category}
             </p>
-            <p aria-live="polite" className="pill justify-self-center">
+            <p aria-live="polite" className="type-heading">
               {current?.name}
             </p>
-            <p className="type-label hidden text-right text-on-inverse-muted lg:block">
+            <p className="hidden text-right type-label text-on-inverse-muted lg:block">
               {current?.year}
               <br />
               {current?.tags}

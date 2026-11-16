@@ -1,12 +1,14 @@
 import { useRef } from 'react'
 
+import RevealLines from '@/components/pages/Home/RevealLines'
+import SectionLabel from '@/components/pages/Home/SectionLabel'
 import useCurtainFrame from '@/components/pages/Home/useCurtainFrame'
 import { home } from '@/data/home'
 import { damp } from '@/logic/animation/damp/damp'
 import { litWordCount } from '@/logic/animation/manifestoReveal/manifestoReveal'
 import { sectionProgress } from '@/logic/animation/sectionProgress/sectionProgress'
 
-const { lines, paragraphs, highlights } = home.manifesto
+const { label, lines, paragraphs } = home.manifesto
 
 export default function ManifestoSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -27,32 +29,21 @@ export default function ManifestoSection() {
 
   return (
     <section ref={sectionRef} aria-labelledby="manifesto-title" className="relative h-[240vh]">
-      <div className="sticky top-0 h-svh p-3">
-        <div className="mx-auto grid h-full max-w-[1400px] content-center gap-8 overflow-hidden rounded-[32px] bg-accent-soft px-6 md:grid-cols-2 md:items-center md:gap-16 md:px-[clamp(32px,6vw,96px)]">
-          <h2 id="manifesto-title" className="type-title">
-            {lines.map((line, index) => (
-              <span
-                key={line}
-                className="block whitespace-nowrap"
-                style={{ paddingLeft: `${index * 14}%` }}
-              >
-                {line}{' '}
-              </span>
-            ))}
+      <div className="sticky top-0 flex h-svh flex-col pt-24">
+        <SectionLabel label={label} />
+        <div className="grid flex-1 content-center gap-10 px-5 md:grid-cols-2 md:gap-16 lg:px-8">
+          <h2 id="manifesto-title" className="type-display">
+            <RevealLines lines={lines} />
           </h2>
-          <div className="type-lead">
+          <div className="type-heading">
             {paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mb-[0.9em] last:mb-0">
+              <p key={paragraph} className="mb-[0.6em] last:mb-0">
                 {paragraph.split(' ').map((word, index) => (
                   <span key={index}>
                     <span
                       data-word=""
                       data-lit="false"
-                      className={
-                        (highlights as readonly string[]).includes(word)
-                          ? 'text-[color-mix(in_srgb,var(--color-horse-grey)_40%,white)] transition-colors duration-500 ease-studio data-[lit=true]:text-accent'
-                          : 'text-[color-mix(in_srgb,var(--color-horse-grey)_40%,white)] transition-colors duration-500 ease-studio data-[lit=true]:text-primary'
-                      }
+                      className="opacity-20 transition-opacity duration-500 ease-studio data-[lit=true]:opacity-100"
                     >
                       {word}
                     </span>{' '}

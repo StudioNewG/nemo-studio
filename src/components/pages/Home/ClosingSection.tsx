@@ -1,5 +1,7 @@
 import { useRef } from 'react'
 
+import RevealLines from '@/components/pages/Home/RevealLines'
+import SectionLabel from '@/components/pages/Home/SectionLabel'
 import { swirlShader } from '@/components/pages/Home/swirlShader'
 import useShaderCanvas, { cssColor } from '@/components/pages/Home/useShaderCanvas'
 import { contact } from '@/data/contact'
@@ -39,27 +41,35 @@ export default function ClosingSection() {
       }}
     >
       <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 size-full" />
-      <div className="relative z-10 px-6 py-[22vh]">
-        <p className="type-label text-on-inverse-muted">+ {home.closing.eyebrow}</p>
-        <h2 id="contact-title" className="mt-4 type-display">
-          {home.closing.title}
+      <div className="absolute inset-x-0 top-24 z-10">
+        <SectionLabel label={home.closing.label} />
+      </div>
+      <div className="relative z-10 px-6 py-[24vh]">
+        <h2 id="contact-title" className="type-display">
+          <RevealLines lines={home.closing.title} />
         </h2>
-        <p className="mt-7 mb-8 text-on-inverse-muted">{home.closing.text}</p>
+        <p className="mt-6 mb-10 type-body text-on-inverse-muted">{home.closing.text}</p>
         <a
           href={contact.email.href}
-          className="type-lead border-b-2 border-accent pb-2 transition-colors duration-300 ease-studio hover:text-horse-aura"
+          className="border-b border-current pb-1 type-heading transition-opacity duration-300 ease-studio hover:opacity-50"
         >
           {contact.email.label}
         </a>
-        <ul className="type-label mt-7 flex justify-center gap-7 text-on-inverse-muted">
+        <ul className="mt-10 flex justify-center gap-8 type-body text-on-inverse-muted">
           <li>
-            <a href={contact.phone.href} className="hover:text-on-inverse">
-              [ {contact.phone.label} ]
+            <a
+              href={contact.phone.href}
+              className="transition-colors duration-300 ease-studio hover:text-on-inverse"
+            >
+              {contact.phone.label}
             </a>
           </li>
           <li>
-            <a href={contact.whatsapp.href} className="hover:text-on-inverse">
-              [ {contact.whatsapp.label} ]
+            <a
+              href={contact.whatsapp.href}
+              className="transition-colors duration-300 ease-studio hover:text-on-inverse"
+            >
+              {contact.whatsapp.label}
             </a>
           </li>
         </ul>

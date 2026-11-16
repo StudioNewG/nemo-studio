@@ -5,52 +5,50 @@ import { footer } from '@/data/footer'
 import { home } from '@/data/home'
 import { site } from '@/data/site'
 
-const letterDepth = Array.from({ length: 7 }, (_, step) => {
-  const shade = 100 - (step + 1) * 4
-  return `0 ${step + 1}px 0 color-mix(in srgb, var(--color-horse-grey-light) ${shade}%, var(--color-horse-black))`
-})
-// Lettres en relief avec une ombre noire douce, comme « Nemo.Studio » dans l'intro.
-const wordmarkShadow = [
-  ...letterDepth,
-  '0 16px 22px rgb(11 11 13 / 0.22)',
-  '0 34px 60px rgb(11 11 13 / 0.12)',
-].join(', ')
-
 export default function HomeFooter() {
   return (
-    <footer className="overflow-hidden bg-page px-5 pt-14 lg:px-8">
-      <div className="grid gap-8 md:grid-cols-[1.2fr_1fr_1fr]">
-        <ul className="grid gap-1">
+    <footer className="overflow-hidden bg-page px-5 pt-8 lg:px-8">
+      <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr]">
+        <ul className="grid content-start gap-1">
           {home.footer.links.map((link) => (
             <li key={link.to}>
               <Link
                 to={link.to}
-                className="text-3xl leading-tight tracking-[-0.03em] hover:text-accent"
+                className="type-heading transition-opacity duration-300 ease-studio hover:opacity-50"
               >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
-        <ul className="grid content-start gap-2.5 text-[15px]">
+        <ul className="grid content-start gap-1.5 type-body">
           <li>
-            <Link to={footer.legalLink.to} className="hover:text-accent">
+            <Link
+              to={footer.legalLink.to}
+              className="transition-opacity duration-300 ease-studio hover:opacity-50"
+            >
               {footer.legalLink.label}
             </Link>
           </li>
           <li>
-            <a href={contact.email.href} className="hover:text-accent">
+            <a
+              href={contact.email.href}
+              className="transition-opacity duration-300 ease-studio hover:opacity-50"
+            >
               {contact.email.label}
             </a>
           </li>
           <li>{contact.area}</li>
         </ul>
-        <div>
-          <p className="text-[15px]">{home.footer.askHeading}</p>
-          <ul className="type-label mt-4 flex flex-wrap gap-3.5">
+        <div className="type-body">
+          <p>{home.footer.askHeading}</p>
+          <ul className="mt-3 flex flex-wrap gap-4">
             {home.footer.ask.map((assistant) => (
               <li key={assistant.label}>
-                <a href={assistant.href} className="underline hover:text-accent">
+                <a
+                  href={assistant.href}
+                  className="border-b border-current transition-opacity duration-300 ease-studio hover:opacity-50"
+                >
                   {assistant.label}
                 </a>
               </li>
@@ -58,20 +56,14 @@ export default function HomeFooter() {
           </ul>
         </div>
       </div>
-      <p className="mt-12 text-xs text-secondary">{footer.copyright}</p>
+      <p className="mt-16 type-label text-secondary">{footer.copyright}</p>
       <p
         aria-hidden="true"
-        className="mt-10 flex items-center justify-between pb-[0.12em] text-[clamp(4rem,14vw,14.5rem)] leading-[0.82] font-medium tracking-[-0.06em] text-horse-white"
+        className="mt-16 flex items-center justify-between pb-6 text-[clamp(3rem,7vw,6.5rem)] leading-none font-medium tracking-[-0.04em]"
       >
-        <span style={{ textShadow: wordmarkShadow, WebkitTextStroke: '1px #e6e7eb' }}>
-          {home.footer.wordmark[0]}
-        </span>{' '}
-        <span className="grid size-[0.62em] place-items-center rounded-[0.18em] bg-[radial-gradient(circle_at_35%_30%,var(--color-horse-aura),var(--color-horse-blue)_52%,var(--color-horse-core))] text-[0.5em] font-semibold tracking-normal shadow-[inset_0_2px_2px_rgb(255_255_255/0.85),inset_0_-6px_10px_rgb(0_0_0/0.25),0_0_50px_rgb(143_168_255/0.3)]">
-          {site.logoMark}
-        </span>{' '}
-        <span style={{ textShadow: wordmarkShadow, WebkitTextStroke: '1px #e6e7eb' }}>
-          {home.footer.wordmark[1]}
-        </span>
+        <span>{home.footer.wordmark[0]}</span>{' '}
+        <span className="text-[0.6em] font-semibold">{site.logoMark}</span>{' '}
+        <span>{home.footer.wordmark[1]}</span>
       </p>
     </footer>
   )
