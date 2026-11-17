@@ -17,6 +17,10 @@ export const home = {
       { label: 'Contact', to: '/#contact' },
     ],
   },
+  drape: {
+    lines: ['Un seul projet', 'à la fois.'],
+    accent: 'Le vôtre.',
+  },
   statement: {
     lines: ['Nous imaginons.', 'Nous concevons.', 'Nous développons.'],
     text: 'Un studio indépendant qui pense et code des sites, des applications web et mobiles, et des outils d’intelligence artificielle. Du premier croquis à la mise en ligne.',

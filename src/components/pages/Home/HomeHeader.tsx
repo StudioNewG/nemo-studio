@@ -11,7 +11,7 @@ export default function HomeHeader() {
         <Link
           to="/"
           aria-label={navigation.homeLabel}
-          className="transition-opacity duration-200 ease-out hover:opacity-60"
+          className="whitespace-nowrap transition-opacity duration-200 ease-out hover:opacity-60"
         >
           {site.name}
           <span aria-hidden="true" className="text-accent">

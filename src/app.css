@@ -114,6 +114,15 @@
   font-weight: 500;
 }
 
+/* Très grand texte : interlettrage serré, mais l'espace entre les mots est rouvert pour qu'ils ne se collent pas. */
+@utility type-drape {
+  font-size: clamp(2.5rem, 10.5vw, 10rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
+  font-weight: 500;
+}
+
 @utility type-section {
   font-size: clamp(2.75rem, 5.6vw, 5.75rem);
   line-height: 1;

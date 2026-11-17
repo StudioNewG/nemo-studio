@@ -66,7 +66,19 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-x-0 top-0 z-40 h-svh w-full"
           />
           <HomeHeader />
-          <div data-drape-content="" aria-hidden="true" className="h-svh" />
+          <div
+            data-drape-content=""
+            className="mx-auto flex h-svh max-w-[1240px] items-center justify-center px-8 text-center md:px-16"
+          >
+            <p className="type-drape">
+              {home.drape.lines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}{' '}
+              <span className="block text-accent">{home.drape.accent}</span>
+            </p>
+          </div>
           <main className="bg-page">
             <StatementSection />
             <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
