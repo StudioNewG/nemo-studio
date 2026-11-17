@@ -1,14 +1,5 @@
 // Textes de l'accueil repris de la maquette HTML validée le 2026-11-16, à confirmer par Nico.
 export const home = {
-  sequence: {
-    frameCount: 192,
-    poster: '/sequence/small/000.webp',
-    large: '/sequence/large',
-    small: '/sequence/small',
-    // L'image où le cheval tire la corde : le rideau tombe à ce moment-là.
-    pullFrame: 102,
-    loadingLabel: 'Chargement de l’intro',
-  },
   header: {
     label: 'Sections de l’accueil',
     links: [

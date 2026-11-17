@@ -116,7 +116,7 @@
 
 /* Très grand texte : interlettrage serré, mais l'espace entre les mots est rouvert pour qu'ils ne se collent pas. */
 @utility type-drape {
-  font-size: clamp(2.5rem, 10.5vw, 10rem);
+  font-size: clamp(2.25rem, 9.5vw, 10rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
   word-spacing: 0.08em;
@@ -150,31 +150,7 @@
   font-weight: 650;
 }
 
-/* Le drap est posé sur l'intro du cheval, qui se voit quand il se déroule, remonte ou se soulève. */
-[data-draping],
-[data-curtain][data-fabric] {
-  background-color: transparent;
-}
-
+/* Pendant que le drap se déroule, seul le drap se voit. */
 [data-draping] > :not([data-drape]) {
   visibility: hidden;
-}
-
-/* Le loader de l'intro : un anneau en dix crans qui tourne, aux couleurs du cheval. */
-@utility loader-ring {
-  --ring: 6px;
-  border-radius: 50%;
-  padding: 1px;
-  background: conic-gradient(#0000 10%, var(--color-horse-blue)) content-box;
-  mask:
-    repeating-conic-gradient(#0000 0deg, #000 1deg 20deg, #0000 21deg 36deg),
-    radial-gradient(farthest-side, #0000 calc(100% - var(--ring) - 1px), #000 calc(100% - var(--ring)));
-  mask-composite: intersect;
-  animation: loader-turn 1s infinite steps(10);
-}
-
-@keyframes loader-turn {
-  to {
-    transform: rotate(1turn);
-  }
 }
