@@ -8,9 +8,41 @@ export const home = {
       { label: 'Contact', to: '/#contact' },
     ],
   },
-  drape: {
+  promise: {
     lines: ['Un seul projet', 'à la fois.'],
     accent: 'Le vôtre.',
+  },
+  // Logos et témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers clients.
+  clients: {
+    title: 'Ils nous font confiance',
+    placeholderLabel: 'Exemple',
+    names: ['Maison Lumen', 'Café Brume', 'Onde', 'Atelier Verre', 'Nord & Fils', 'Pâtisserie Sève', 'Kairo', 'Les Ateliers Rive'],
+  },
+  testimonials: {
+    title: 'Ce qu’ils en disent',
+    placeholderLabel: 'Exemple',
+    items: [
+      {
+        quote: 'Pendant trois mois, Nemo Studio n’a travaillé que sur notre site. On avait l’impression d’avoir un développeur dans l’équipe.',
+        name: 'Claire Martin',
+        role: 'Fondatrice, Maison Lumen',
+      },
+      {
+        quote: 'La réservation en ligne a remplacé la moitié de nos appels. Le site est rapide, et nos clients le trouvent tout de suite sur Google.',
+        name: 'Karim Benali',
+        role: 'Gérant, Café Brume',
+      },
+      {
+        quote: 'Ils ont compris notre métier avant de proposer quoi que ce soit. L’outil d’IA nous fait gagner une heure par jour.',
+        name: 'Sophie Laurent',
+        role: 'Directrice des opérations, Onde',
+      },
+      {
+        quote: 'Un interlocuteur unique, des points chaque semaine, et un site livré à la date prévue. Rien de plus à demander.',
+        name: 'Julien Moreau',
+        role: 'Artisan, Atelier Verre',
+      },
+    ],
   },
   statement: {
     lines: ['Nous imaginons.', 'Nous concevons.', 'Nous développons.'],

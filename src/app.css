@@ -118,9 +118,9 @@
   font-weight: 500;
 }
 
-/* Très grand texte : interlettrage serré, mais l'espace entre les mots est rouvert pour qu'ils ne se collent pas. */
-@utility type-drape {
-  font-size: clamp(2.25rem, 9.5vw, 10rem);
+/* La promesse du studio, en très grand dans le bloc d'ouverture. */
+@utility type-promise {
+  font-size: clamp(2.25rem, 7.5vw, 7.5rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
   word-spacing: 0.08em;
@@ -162,7 +162,9 @@
   font-weight: 650;
 }
 
-/* Pendant que le drap se déroule, seul le drap se voit. */
-[data-draping] > :not([data-drape]) {
-  visibility: hidden;
+/* Le défilé des logos clients, qui boucle sans fin. */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
 }

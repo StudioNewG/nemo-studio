@@ -22,9 +22,9 @@ const underlineClass =
 
 export default function HomeFooter() {
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const isHeadingInView = useInView(headingRef, 0.05)
+  const isHeadingInView = useInView(headingRef, 0.05, true)
   const linksRef = useRef<HTMLDivElement>(null)
-  const isLinksInView = useInView(linksRef, 0.05)
+  const isLinksInView = useInView(linksRef, 0.05, true)
   const fadeIn = cn(
     'transition-opacity duration-1000 ease-out motion-reduce:opacity-100',
     isLinksInView ? 'opacity-100' : 'opacity-0',

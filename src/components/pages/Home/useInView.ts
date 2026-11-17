@@ -1,6 +1,12 @@
 import { useEffect, useState, type RefObject } from 'react'
 
-export default function useInView(ref: RefObject<Element | null>, threshold = 0.2) {
+// Par défaut l'élément n'apparaît qu'une fois. Rejoué, il se cache dès qu'il quitte l'écran, pour
+// réapparaître au prochain passage.
+export default function useInView(
+  ref: RefObject<Element | null>,
+  threshold = 0.2,
+  isReplayed = false,
+) {
   const [isInView, setIsInView] = useState(false)
 
   useEffect(() => {
@@ -8,15 +14,19 @@ export default function useInView(ref: RefObject<Element | null>, threshold = 0.
     if (!element) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry?.isIntersecting) return
-        setIsInView(true)
-        observer.disconnect()
+        if (!entry) return
+        if (entry.isIntersecting) {
+          setIsInView(true)
+          if (!isReplayed) observer.disconnect()
+        } else if (isReplayed && entry.intersectionRatio === 0) {
+          setIsInView(false)
+        }
       },
-      { threshold },
+      { threshold: [0, threshold] },
     )
     observer.observe(element)
     return () => observer.disconnect()
-  }, [ref, threshold])
+  }, [ref, threshold, isReplayed])
 
   return isInView
 }

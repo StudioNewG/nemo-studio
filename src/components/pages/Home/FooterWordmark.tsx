@@ -23,18 +23,20 @@ function bounce(letter: HTMLElement) {
   )
 }
 
-// Le nom du studio sur toute la largeur. À son arrivée à l'écran, ses lettres montent dans un ordre tiré
-// au hasard, puis le point apparaît en grossissant.
+// Le nom du studio sur toute la largeur. À chaque arrivée à l'écran, ses lettres montent dans un ordre
+// tiré au hasard, puis le point apparaît en grossissant.
 export default function FooterWordmark() {
   const ref = useRef<HTMLParagraphElement>(null)
-  const isInView = useInView(ref, 0.05)
-  // Le tirage se fait dans le navigateur, une fois la page reprise : le HTML prérendu n'en dépend pas.
+  const isInView = useInView(ref, 0.05, true)
+  // Un nouvel ordre est tiré à chaque fois que le nom quitte l'écran, dans le navigateur seulement : le
+  // HTML prérendu n'en dépend pas.
   useEffect(() => {
+    if (isInView) return
     const ranks = shuffledOrder(letters.length - 1, Math.random)
     ref.current?.querySelectorAll<HTMLElement>('[data-rise]').forEach((letter, index) => {
       letter.style.transitionDelay = `${200 + ranks[index]! * 30}ms`
     })
-  }, [])
+  }, [isInView])
   const lastIndex = letters.length - 1
 
   return (
