@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 
 import useInView from '@/components/pages/Home/useInView'
+import { revealDelay } from '@/logic/animation/revealDelay/revealDelay'
 import { cn } from '@/lib/utils'
 
 type RevealWordsProps = {
@@ -30,10 +31,10 @@ export default function RevealWords({ text, as: Tag = 'p', id, className, delay 
                 <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
                   <span
                     className={cn(
-                      'inline-block transition-transform duration-[900ms] ease-studio motion-reduce:translate-y-0',
-                      isInView ? 'translate-y-0' : 'translate-y-[110%]',
+                      'inline-block transition-[translate,opacity] duration-[900ms] ease-studio motion-reduce:translate-y-0',
+                      isInView ? 'translate-y-0 opacity-100' : 'translate-y-[110%] opacity-0',
                     )}
-                    style={{ transitionDelay: `${delay + order * 45}ms` }}
+                    style={{ transitionDelay: `${delay + revealDelay(order)}ms` }}
                   >
                     {word}
                   </span>

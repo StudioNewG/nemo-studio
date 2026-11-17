@@ -4,7 +4,7 @@ import { contact } from '@/data/contact'
 import { footer } from '@/data/footer'
 import { home } from '@/data/home'
 
-const linkClass = 'transition-opacity duration-300 hover:opacity-60'
+const linkClass = 'transition-opacity duration-200 ease-out hover:opacity-60'
 
 export default function HomeFooter() {
   return (

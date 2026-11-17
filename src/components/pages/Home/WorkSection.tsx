@@ -17,8 +17,8 @@ function ProjectCard({ index }: { index: number }) {
     <li
       ref={ref}
       className={cn(
-        'group md:even:relative md:even:top-[16vw] transition-[opacity,translate] duration-1000 ease-studio motion-reduce:translate-y-0 motion-reduce:opacity-100',
-        isInView ? 'translate-y-0 opacity-100' : 'translate-y-16 opacity-0',
+        'group md:even:relative md:even:top-[16vw] transition-[opacity,translate] duration-700 ease-studio motion-reduce:translate-y-0',
+        isInView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
       )}
     >
       <div
@@ -27,7 +27,7 @@ function ProjectCard({ index }: { index: number }) {
           index % 2 === 0 ? 'bg-surface' : 'bg-accent-soft',
         )}
       >
-        <div className="absolute inset-0 grid place-items-center transition-transform duration-700 ease-studio group-hover:scale-[1.04]">
+        <div className="absolute inset-0 grid place-items-center transition-transform duration-500 ease-studio group-hover:scale-[1.03]">
           <span aria-hidden="true" className="type-hero text-accent/15">
             {String(index + 1).padStart(2, '0')}
           </span>

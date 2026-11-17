@@ -15,7 +15,7 @@ export default function ClosingSection() {
     >
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 -z-10 h-[90%] bg-[radial-gradient(ellipse_60%_70%_at_50%_100%,rgb(143_168_255/0.55),rgb(238_242_255/0.6)_55%,transparent_80%)]"
+        className="absolute inset-x-0 bottom-0 -z-10 h-[90%] bg-[radial-gradient(ellipse_50%_45%_at_50%_62%,rgb(143_168_255/0.5),rgb(238_242_255/0.5)_55%,transparent_100%)]"
       />
       <RevealWords
         as="h2"
@@ -31,13 +31,13 @@ export default function ClosingSection() {
       <div className="mt-10 flex flex-wrap justify-center gap-3">
         <a
           href={contact.email.href}
-          className="inline-flex h-14 cursor-pointer items-center rounded-full bg-inverse px-8 type-nav text-on-inverse transition-transform duration-500 ease-studio hover:scale-105"
+          className="inline-flex h-14 cursor-pointer items-center rounded-full bg-inverse px-8 type-nav text-on-inverse transition-[scale,background-color] duration-150 ease-studio active:scale-[0.97] hover:bg-accent"
         >
           {copy.emailLabel}
         </a>
         <a
           href={contact.whatsapp.href}
-          className="inline-flex h-14 cursor-pointer items-center gap-1.5 rounded-full border border-strong/40 bg-surface/60 px-8 type-nav transition-transform duration-500 ease-studio hover:scale-105"
+          className="inline-flex h-14 cursor-pointer items-center gap-1.5 rounded-full border border-strong/40 bg-surface/60 px-8 type-nav transition-[scale,background-color] duration-150 ease-studio active:scale-[0.97] hover:bg-surface"
         >
           {copy.whatsappLabel}
           <ArrowUpRightIcon aria-hidden="true" className="size-4" />

@@ -84,6 +84,14 @@
   body {
     @apply bg-page font-sans text-primary;
   }
+  /* Sur téléphone, pas de flash gris au toucher ni d'attente du double tap avant le clic. */
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
 }
 
 /* Sur grand écran, une section occupe au moins toute la hauteur de l'écran, contenu centré. */

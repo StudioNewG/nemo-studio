@@ -11,7 +11,7 @@ export default function HomeHeader() {
         <Link
           to="/"
           aria-label={navigation.homeLabel}
-          className="transition-opacity duration-300 hover:opacity-60"
+          className="transition-opacity duration-200 ease-out hover:opacity-60"
         >
           {site.name}
           <span aria-hidden="true" className="text-accent">
@@ -28,8 +28,8 @@ export default function HomeHeader() {
                     to={link.to}
                     className={
                       isLast
-                        ? 'inline-flex h-10 items-center rounded-full bg-inverse px-5 text-on-inverse transition-transform duration-500 ease-studio hover:scale-105'
-                        : 'transition-opacity duration-300 hover:opacity-60'
+                        ? 'inline-flex h-10 items-center rounded-full bg-inverse px-5 text-on-inverse transition-[scale,background-color] duration-150 ease-studio active:scale-[0.97] hover:bg-accent'
+                        : 'transition-opacity duration-200 ease-out hover:opacity-60'
                     }
                   >
                     {link.label}
