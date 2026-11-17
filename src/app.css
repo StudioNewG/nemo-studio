@@ -123,6 +123,14 @@
   font-weight: 500;
 }
 
+/* Le nom du studio étalé sur toute la largeur du pied de page. */
+@utility type-wordmark {
+  font-size: 16cqw;
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+  font-weight: 600;
+}
+
 @utility type-section {
   font-size: clamp(2.75rem, 5.6vw, 5.75rem);
   line-height: 1;

@@ -1,4 +1,3 @@
-import ClosingSection from '@/components/pages/Home/ClosingSection'
 import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
 import StatementSection from '@/components/pages/Home/StatementSection'
@@ -48,7 +47,6 @@ export default function HomePage() {
         <StatementSection />
         <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
           <WorkSection />
-          <ClosingSection />
           <HomeFooter />
         </div>
       </main>
