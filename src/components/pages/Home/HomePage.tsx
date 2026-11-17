@@ -1,6 +1,8 @@
 import ClientsSection from '@/components/pages/Home/ClientsSection'
 import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
+import ProcessSection from '@/components/pages/Home/ProcessSection'
+import ServicesSection from '@/components/pages/Home/ServicesSection'
 import StatementSection from '@/components/pages/Home/StatementSection'
 import TestimonialsSection from '@/components/pages/Home/TestimonialsSection'
 import WorkSection from '@/components/pages/Home/WorkSection'
@@ -27,6 +29,8 @@ export default function HomePage() {
         <ClientsSection />
         <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
           <WorkSection />
+          <ServicesSection />
+          <ProcessSection />
           <TestimonialsSection />
           <HomeFooter />
         </div>

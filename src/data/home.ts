@@ -5,6 +5,7 @@ export const home = {
     links: [
       { label: 'Studio', to: '/#studio' },
       { label: 'Réalisations', to: '/#realisations' },
+      { label: 'Services', to: '/#services' },
       { label: 'Contact', to: '/#contact' },
     ],
   },
@@ -77,6 +78,78 @@ export const home = {
         cover: 'job',
         alt: 'Écran de connexion de l’application Nemo Job',
         text: 'Une application qui compare chaque offre d’emploi au CV et l’adapte avec l’IA.',
+      },
+    ],
+  },
+  services: {
+    title: 'Services',
+    intro:
+      'Des sites qui donnent envie de vous appeler, et des outils d’IA qui répondent, trient et relancent à votre place.',
+    items: [
+      {
+        name: 'Création de site',
+        text: 'Un site sur mesure, de la maquette à la mise en ligne, pensé pour le téléphone et pour Google.',
+        tags: ['Maquette', 'Développement', 'Référencement'],
+      },
+      {
+        name: 'Refonte de site',
+        text: 'Votre site actuel, plus rapide, plus clair et plus moderne, sans perdre ce qui marche déjà.',
+        tags: ['Audit', 'Design', 'Vitesse'],
+      },
+      {
+        name: 'Agents vocaux IA',
+        text: 'Un agent qui décroche, répond aux questions, qualifie les demandes et prend les rendez-vous, jour et nuit.',
+        tags: ['Appels entrants', 'Appels sortants', 'Rendez-vous'],
+      },
+      {
+        name: 'Chat IA et support',
+        text: 'Un assistant sur votre site qui répond à vos clients à toute heure, avec vos propres informations.',
+        tags: ['Site', 'Questions fréquentes', '24 h/24'],
+      },
+      {
+        name: 'Automatisation des tâches',
+        text: 'Vos outils reliés entre eux, agenda, emails, CRM ou caisse, pour en finir avec les saisies en double.',
+        tags: ['Workflows', 'CRM', 'Agenda'],
+      },
+      {
+        name: 'Intégrations IA sur mesure',
+        text: 'Des connexions entre vos logiciels, construites pour votre façon de travailler. Rien à coder de votre côté.',
+        tags: ['API', 'Données', 'Sur mesure'],
+      },
+      {
+        name: 'Suivi et tableaux de bord',
+        text: 'Des chiffres clairs sur vos appels, vos demandes et le temps gagné, pour savoir ce que l’IA vous rapporte.',
+        tags: ['Statistiques', 'Rapports', 'Rentabilité'],
+      },
+      {
+        name: 'Hébergement et maintenance',
+        text: 'Hébergement, mises à jour, sauvegardes et petites modifications, longtemps après la mise en ligne.',
+        tags: ['Hébergement', 'Mises à jour', 'Support'],
+      },
+    ],
+  },
+  process: {
+    eyebrow: 'Déroulé',
+    title: 'Comment nous travaillons',
+    intro:
+      'Site web ou automatisation, chaque projet commence par un échange gratuit et suit les mêmes quatre étapes.',
+    stepLabel: 'Étape',
+    steps: [
+      {
+        name: 'Premier échange',
+        text: 'Gratuit et sans engagement. On parle de vos objectifs, de vos délais et de votre budget.',
+      },
+      {
+        name: 'Maquette',
+        text: 'La structure, les textes et le design, validés avec vous avant la moindre ligne de code.',
+      },
+      {
+        name: 'Développement',
+        text: 'Le site ou l’automatisation prend vie, avec des points réguliers et des tests sur téléphone et ordinateur.',
+      },
+      {
+        name: 'Mise en ligne et suivi',
+        text: 'La mise en ligne, une prise en main simple, puis un suivi si vous le souhaitez.',
       },
     ],
   },
