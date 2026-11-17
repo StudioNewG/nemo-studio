@@ -1,11 +1,16 @@
 import { useRef } from 'react'
 
+import jobCover from '@/assets/nemo-job-connexion.webp'
+import oliveCover from '@/assets/olive-chicken-accueil.webp'
+
 import RevealWords from '@/components/pages/Home/RevealWords'
 import useInView from '@/components/pages/Home/useInView'
 import { home } from '@/data/home'
 import { cn } from '@/lib/utils'
 
 const { projects } = home
+
+const covers = { olive: oliveCover, job: jobCover }
 
 function ProjectCard({ index }: { index: number }) {
   const ref = useRef<HTMLLIElement>(null)
@@ -21,20 +26,16 @@ function ProjectCard({ index }: { index: number }) {
         isInView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
       )}
     >
-      <div
-        className={cn(
-          'relative aspect-square overflow-hidden rounded-2xl md:rounded-3xl',
-          index % 2 === 0 ? 'bg-surface' : 'bg-accent-soft',
-        )}
-      >
-        <div className="absolute inset-0 grid place-items-center transition-transform duration-500 ease-studio group-hover:scale-[1.03]">
-          <span aria-hidden="true" className="type-hero text-accent/15">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-        </div>
-        <span className="absolute top-4 left-4 rounded-full bg-page px-3 py-1 type-nav text-secondary md:top-5 md:left-5">
-          {projects.placeholderLabel}
-        </span>
+      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.06)] md:rounded-3xl">
+        <img
+          src={covers[project.cover]}
+          alt={project.alt}
+          width={1389}
+          height={868}
+          loading="lazy"
+          decoding="async"
+          className="block h-auto w-full transition-transform duration-500 ease-studio group-hover:scale-[1.03]"
+        />
       </div>
       <p className="mt-6 type-nav text-secondary">{project.name}</p>
       <p className="mt-1 max-w-[440px] type-caption">{project.text}</p>
