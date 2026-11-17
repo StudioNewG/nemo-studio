@@ -1,10 +1,13 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 
+import ClosingSection from '@/components/pages/Home/ClosingSection'
+import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
 import SequenceLoader from '@/components/pages/Home/SequenceLoader'
 import StatementSection from '@/components/pages/Home/StatementSection'
 import useSteppedImageSequence from '@/components/pages/Home/useSteppedImageSequence'
+import WorkSection from '@/components/pages/Home/WorkSection'
 import Seo from '@/components/ui/Seo'
 import { home } from '@/data/home'
 import { pages } from '@/data/pages'
@@ -63,8 +66,14 @@ export default function HomePage() {
             className="pointer-events-none absolute inset-x-0 top-0 z-40 h-svh w-full"
           />
           <HomeHeader />
-          <main>
+          <div data-drape-content="" aria-hidden="true" className="h-svh" />
+          <main className="bg-page">
             <StatementSection />
+            <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
+              <WorkSection />
+              <ClosingSection />
+              <HomeFooter />
+            </div>
           </main>
         </div>
       </div>

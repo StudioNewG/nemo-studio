@@ -94,37 +94,30 @@
   min-height: 100svh;
 }
 
-/* Accueil, style de get-daffed.com (2026-11-16) : grotesque très grasse et serrée, un point bleu du cheval, fond clair et pied de page sombre. */
+/* Accueil, direction artistique de cuberto.com (2026-11-17), en tons clairs : grotesque de graisse moyenne et serrée, mots qui montent un par un, panneau gris pâle arrondi. */
 @theme {
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@utility type-giant {
-  font-size: clamp(3.5rem, 13.6vw, 15rem);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  font-weight: 800;
-}
-
-@utility type-statement {
-  font-size: clamp(2.75rem, 6.4vw, 6rem);
-  line-height: 0.92;
+@utility type-hero {
+  font-size: clamp(2.5rem, 7.4vw, 7.5rem);
+  line-height: 1;
   letter-spacing: -0.045em;
-  font-weight: 800;
+  font-weight: 500;
 }
 
-@utility type-lead {
-  font-size: clamp(1.5rem, 2.9vw, 2.8rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  font-weight: 750;
+@utility type-section {
+  font-size: clamp(2.75rem, 5.6vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 500;
 }
 
-@utility type-card {
-  font-size: 1.75rem;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  font-weight: 750;
+@utility type-caption {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 400;
 }
 
 @utility type-body {
