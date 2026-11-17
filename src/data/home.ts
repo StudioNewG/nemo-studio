@@ -49,5 +49,6 @@ export const home = {
   },
   footer: {
     navigation: 'Navigation',
+    workLink: { label: 'Voir les réalisations', to: '/#realisations' },
   },
 } as const

@@ -105,6 +105,10 @@
 /* Accueil, direction artistique de cuberto.com (2026-11-17), en tons clairs : grotesque de graisse moyenne et serrée, mots qui montent un par un, panneau gris pâle arrondi. */
 @theme {
   --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Les courbes du pied de page de noth.in (power4.inOut, power4.out et back.out de GSAP). */
+  --ease-noth: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-noth-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-noth-back: cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 
 @utility type-hero {
@@ -125,8 +129,8 @@
 
 /* Le nom du studio étalé sur toute la largeur du pied de page. */
 @utility type-wordmark {
-  font-size: 16cqw;
-  line-height: 0.82;
+  font-size: 16.4cqw;
+  line-height: 0.8;
   letter-spacing: -0.07em;
   font-weight: 600;
 }
