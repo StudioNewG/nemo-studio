@@ -20,7 +20,13 @@ export default function ServicesSection() {
         </h2>
         <p className="type-caption text-secondary">{services.intro}</p>
       </div>
-      <ServiceList items={serviceItems} fillColor="var(--color-horse-blue)" className="mt-14" />
+      <ServiceList
+        items={serviceItems}
+        fillColor="var(--color-horse-blue)"
+        fillDuration={1100}
+        reveal="accordion"
+        className="mt-14"
+      />
     </section>
   )
 }
