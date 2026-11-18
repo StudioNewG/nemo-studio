@@ -1,4 +1,4 @@
-import ClientsSection from '@/components/pages/Home/ClientsSection'
+import ExperienceSection from '@/components/pages/Home/ExperienceSection'
 import HomeFooter from '@/components/pages/Home/HomeFooter'
 import HomeHeader from '@/components/pages/Home/HomeHeader'
 import ProcessSection from '@/components/pages/Home/ProcessSection'
@@ -26,8 +26,8 @@ export default function HomePage() {
       <HomeHeader />
       <main>
         <StatementSection />
-        <ClientsSection />
-        <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
+        <ExperienceSection />
+        <div className="border-t border-default bg-page">
           <WorkSection />
           <ServicesSection />
           <ProcessSection />

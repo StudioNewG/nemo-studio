@@ -13,21 +13,47 @@ export const home = {
     lines: ['Un seul projet', 'à la fois.'],
     accent: 'Le vôtre.',
   },
-  // Logos et témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers clients.
-  clients: {
-    title: 'Ils nous font confiance',
-    placeholderLabel: 'Exemple',
-    names: [
-      'Maison Lumen',
-      'Café Brume',
-      'Onde',
-      'Atelier Verre',
-      'Nord & Fils',
-      'Pâtisserie Sève',
-      'Kairo',
-      'Les Ateliers Rive',
+  // Le parcours du fondateur.
+  experience: {
+    title: 'Un savoir-faire forgé en entreprise',
+    intro:
+      'Avant Nemo Studio, des années à construire des produits utilisés chaque jour, de la start-up au grand groupe.',
+    // Logos en couleur unie dans le bandeau. PMU reste en texte en attendant son fichier.
+    logos: [
+      { name: 'PMU', logo: null },
+      { name: 'Koncile', logo: 'koncile' },
+      { name: 'Davidson Consulting', logo: 'davidson' },
+      { name: 'Shopify', logo: 'shopify' },
+    ],
+    items: [
+      {
+        name: 'PMU',
+        role: 'Développeur front-end',
+        text: 'Les applications KIWI et MANGO, en React et Electron, au cœur du Pari Mutuel Urbain.',
+        tag: 'Applications',
+      },
+      {
+        name: 'Koncile',
+        role: 'Développeur full stack',
+        text: 'Un produit SaaS en Next.js et TypeScript, branché aux automatisations n8n, Make et Zapier.',
+        tag: 'Automatisation',
+      },
+      {
+        name: 'Davidson Consulting',
+        role: 'Ingénieur logiciel IA',
+        text: 'Les outils ERP et CRM de plus de 3 000 collaborateurs, pour les commerciaux, la RH et la paie, développés avec des agents IA.',
+        figure: 'plus de 3 000 collaborateurs',
+        tag: 'IA',
+      },
+      {
+        name: 'Boutiques Shopify',
+        role: 'Création de boutiques',
+        text: 'Des boutiques en ligne pour des marques, de la mise en place à la mise en vente.',
+        tag: 'E-commerce',
+      },
     ],
   },
+  // Témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers clients.
   testimonials: {
     title: 'Ce qu’ils en disent',
     placeholderLabel: 'Exemple',

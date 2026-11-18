@@ -26,7 +26,7 @@ function ProjectCard({ index }: { index: number }) {
         isInView ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0',
       )}
     >
-      <div className="overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.06)] md:rounded-3xl">
+      <div className="overflow-hidden rounded-2xl border border-default bg-white md:rounded-3xl">
         <img
           src={covers[project.cover]}
           alt={project.alt}
@@ -53,7 +53,7 @@ export default function WorkSection() {
     >
       <h2 id="work-title" className="flex items-center gap-4 type-section">
         <RevealWords as="p" text={projects.title} />
-        <span aria-hidden="true" className="size-3 rounded-full bg-accent md:size-4" />
+        <span aria-hidden="true" className="size-3 rounded-full bg-inverse md:size-4" />
       </h2>
       <ul className="mt-16 grid gap-16 md:grid-cols-2 md:gap-x-[8%] md:gap-y-28 md:pb-[16vw]">
         {projects.items.map((project, index) => (

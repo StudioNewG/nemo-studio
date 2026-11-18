@@ -34,7 +34,7 @@ export default function PromiseCard() {
     <div className="px-[max(1rem,1.25vw)]">
       <div
         ref={ref}
-        className="mx-auto grid aspect-[4/5] max-w-[1600px] origin-top place-items-center overflow-hidden rounded-3xl bg-accent px-8 text-center text-on-inverse sm:aspect-[16/9] md:rounded-[2.5rem]"
+        className="mx-auto grid aspect-[4/5] max-w-[1600px] origin-top place-items-center overflow-hidden rounded-3xl border border-default bg-muted px-8 text-center text-primary sm:aspect-[16/9] md:rounded-[2.5rem]"
       >
         <p className="type-promise">
           {promise.lines.map((line) => (
@@ -42,7 +42,7 @@ export default function PromiseCard() {
               {line}
             </span>
           ))}{' '}
-          <span className="block text-on-inverse/60">{promise.accent}</span>
+          <span className="block text-secondary">{promise.accent}</span>
         </p>
       </div>
     </div>

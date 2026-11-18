@@ -7,8 +7,13 @@ export default function TestimonialsSection() {
   return (
     <section aria-labelledby="testimonials-title" className="pt-[6vh] pb-[4vh]">
       <div className="mx-auto flex max-w-[1240px] flex-wrap items-baseline gap-4 px-5 md:px-8">
-        <RevealWords as="h2" id="testimonials-title" text={testimonials.title} className="type-section" />
-        <span className="rounded-full bg-page px-3 py-1 type-nav text-secondary">
+        <RevealWords
+          as="h2"
+          id="testimonials-title"
+          text={testimonials.title}
+          className="type-section"
+        />
+        <span className="rounded-full bg-accent-soft px-3 py-1 type-nav text-accent">
           {testimonials.placeholderLabel}
         </span>
       </div>
@@ -16,7 +21,7 @@ export default function TestimonialsSection() {
         {testimonials.items.map((testimonial) => (
           <li
             key={testimonial.name}
-            className="flex w-[min(85vw,440px)] shrink-0 snap-start flex-col justify-between gap-10 rounded-3xl bg-page p-8 md:p-10"
+            className="flex w-[min(85vw,440px)] shrink-0 snap-start flex-col justify-between gap-10 rounded-3xl border border-default bg-muted p-8 md:p-10"
           >
             <blockquote className="type-caption">“{testimonial.quote}”</blockquote>
             <p>
