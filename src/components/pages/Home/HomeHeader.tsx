@@ -22,8 +22,9 @@ export default function HomeHeader() {
           <ul className="flex items-center gap-3 md:gap-7">
             {home.header.links.map((link, index) => {
               const isLast = index === home.header.links.length - 1
+              const isHiddenOnPhone = index < home.header.links.length - 2
               return (
-                <li key={link.to}>
+                <li key={link.to} className={isHiddenOnPhone ? 'max-sm:hidden' : undefined}>
                   <Link
                     to={link.to}
                     className={
