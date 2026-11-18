@@ -130,26 +130,26 @@ export const home = {
   },
   process: {
     eyebrow: 'Déroulé',
-    title: 'Comment nous travaillons',
+    title: 'Voici comment ça fonctionne',
     intro:
       'Site web ou automatisation, chaque projet commence par un échange gratuit et suit les mêmes quatre étapes.',
     stepLabel: 'Étape',
     steps: [
       {
-        name: 'Premier échange',
-        text: 'Gratuit et sans engagement. On parle de vos objectifs, de vos délais et de votre budget.',
+        name: 'Consultation initiale',
+        text: 'Gratuit et sans engagement\u00a0: objectifs, périmètre, échéancier et budget.',
       },
       {
-        name: 'Maquette',
-        text: 'La structure, les textes et le design, validés avec vous avant la moindre ligne de code.',
+        name: 'Conception et design',
+        text: 'Structure, contenu et design, coordonnés avec vous avant même qu’une seule ligne de code ne soit écrite.',
       },
       {
-        name: 'Développement',
-        text: 'Le site ou l’automatisation prend vie, avec des points réguliers et des tests sur téléphone et ordinateur.',
+        name: 'Mise en œuvre',
+        text: 'Développement, création de contenu et tests sur tous les appareils.',
       },
       {
-        name: 'Mise en ligne et suivi',
-        text: 'La mise en ligne, une prise en main simple, puis un suivi si vous le souhaitez.',
+        name: 'Lancement et assistance',
+        text: 'Mise en service, formation et maintenance continue sur demande.',
       },
     ],
   },
