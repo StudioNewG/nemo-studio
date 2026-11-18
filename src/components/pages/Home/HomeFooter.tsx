@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 const copy = home.contact
 
 const pillClass =
-  'group inline-flex h-12 cursor-pointer items-center gap-4 rounded-full border border-primary/30 pr-9 pl-6 font-mono text-[13px] uppercase tracking-[0.08em] transition-[border-color,scale] duration-300 ease-out hover:border-primary active:scale-[0.97]'
+  'group inline-flex h-12 cursor-pointer items-center gap-4 rounded-full border border-primary/30 pr-9 pl-6 font-mono text-[13px] uppercase tracking-[0.08em] [transition:border-color_300ms_ease-out,scale_150ms_var(--ease-studio)] hover:border-primary active:scale-[0.97]'
 // La flèche s'allonge vers la droite au survol, vite à l'aller, plus doucement au retour.
 const arrowClass =
   'size-4 origin-left transition-[scale] duration-[800ms] ease-noth-out group-hover:scale-x-[1.45] group-hover:duration-[400ms] group-hover:ease-noth'
@@ -36,7 +36,10 @@ export default function HomeFooter() {
       aria-labelledby="contact-title"
       className="flex min-h-svh flex-col justify-end px-[max(1rem,1.25vw)] pt-[20vh] pb-3"
     >
-      <div ref={linksRef} className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+      <div
+        ref={linksRef}
+        className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between"
+      >
         <div>
           <h2
             ref={headingRef}
@@ -62,7 +65,7 @@ export default function HomeFooter() {
               {copy.emailLabel}
               <AtSignIcon
                 aria-hidden="true"
-                className="size-3.5 transition-[scale] duration-200 ease-in group-hover:scale-[1.2]"
+                className="size-3.5 transition-[scale] duration-200 ease-studio group-hover:scale-[1.2]"
               />
             </a>
             <a href={contact.whatsapp.href} className={pillClass}>

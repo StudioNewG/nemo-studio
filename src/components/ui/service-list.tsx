@@ -19,6 +19,8 @@ type ServiceListProps = {
 }
 
 const ease = 'ease-[cubic-bezier(0.22,1,0.36,1)]'
+// Le disque se retire plus vite qu'il ne remplit : lent quand on s'attarde, vif quand on s'en va.
+const FILL_EXIT_MS = 600
 const grid =
   'grid items-center gap-x-8 gap-y-4 px-4 py-9 md:grid-cols-[80px_calc(50%-104px)_minmax(0,1fr)_auto]'
 
@@ -180,10 +182,13 @@ function ServiceRow({
       <Tag
         {...(item.href ? { href: item.href } : {})}
         onPointerEnter={(event: PointerEvent<HTMLElement>) => {
+          // Sur écran tactile, un appui pour défiler ferait clignoter le disque : il reste réservé à la souris.
+          if (event.pointerType === 'touch') return
           placeFill(event)
           setIsOn(true)
         }}
         onPointerLeave={(event: PointerEvent<HTMLElement>) => {
+          if (event.pointerType === 'touch') return
           placeFill(event)
           setIsOn(false)
         }}
@@ -200,7 +205,10 @@ function ServiceRow({
               ? '[clip-path:circle(var(--r,1400px)_at_var(--x,50%)_var(--y,50%))]'
               : '[clip-path:circle(0px_at_var(--x,50%)_var(--y,50%))]'
           }`}
-          style={{ backgroundColor: fillColor, transitionDuration: `${fillDuration}ms` }}
+          style={{
+            backgroundColor: fillColor,
+            transitionDuration: `${isOn ? fillDuration : Math.min(fillDuration, FILL_EXIT_MS)}ms`,
+          }}
         >
           <RowContent item={item} index={index} isOn={isOn} isCollapsed={reveal === 'accordion'} />
         </div>
