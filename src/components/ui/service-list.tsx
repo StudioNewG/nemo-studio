@@ -221,7 +221,7 @@ function ServiceRow({
 // rétracte vers son point de sortie. Au défilement, chaque ligne monte (« rise ») ou se déplie (« accordion »).
 export function ServiceList({
   items,
-  fillColor = '#1735f9',
+  fillColor = '#261fec',
   fillDuration = 750,
   reveal = 'rise',
   className = '',

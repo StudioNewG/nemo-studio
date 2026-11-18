@@ -3,21 +3,21 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/geist-mono';
 
-/* Palette de l'intro du cheval (2026-11-16) : blanc, noir de la corde, bleu électrique du cheval et ses nuances de lumière. */
+/* Bleu outremer et blanc lavande (2026-11-18), les noms horse-* restent ceux de l'intro du cheval. */
 @theme {
   --font-heading: 'Space Grotesk Variable', sans-serif;
   --font-sans: 'Inter Variable', sans-serif;
   --font-mono: 'Geist Mono Variable', monospace;
   --font-serif: Georgia, 'Times New Roman', serif;
 
-  --color-horse-white: #ffffff;
+  --color-horse-white: #fcfaff;
   --color-horse-black: #0b0b0d;
-  --color-horse-blue: #1735f9;
-  --color-horse-core: #0626fb;
-  --color-horse-aura: #8fa8ff;
-  --color-horse-mist: #eef2ff;
+  --color-horse-blue: #261fec;
+  --color-horse-core: #1a14c4;
+  --color-horse-aura: #9c98f6;
+  --color-horse-mist: #efeefe;
   --color-horse-grey: #6b6d75;
-  --color-horse-grey-light: #f1f2f4;
+  --color-horse-grey-light: #f2f0f8;
 
   --background-color-page: var(--color-horse-white);
   --background-color-surface: var(--color-horse-white);
@@ -55,7 +55,7 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  --shadow-card: 0 20px 48px 0 #1735f929;
+  --shadow-card: 0 20px 48px 0 #261fec29;
 
   --text-display: 4rem;
   --text-display--line-height: 4.25rem;
