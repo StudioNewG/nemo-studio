@@ -27,7 +27,7 @@ export default function HomePage() {
       <main>
         <StatementSection />
         <ClientsSection />
-        <div className="rounded-t-[2.5rem] bg-muted md:rounded-t-[4rem]">
+        <div className="theme-inverse rounded-t-[2.5rem] md:rounded-t-[4rem]">
           <WorkSection />
           <ServicesSection />
           <ProcessSection />

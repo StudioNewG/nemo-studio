@@ -31,7 +31,7 @@
   --background-color-error-soft: #fdecec;
 
   --text-color-primary: var(--color-horse-black);
-  --text-color-secondary: var(--color-horse-grey);
+  --text-color-secondary: var(--color-horse-black);
   --text-color-placeholder: #70727b;
   --text-color-disabled: #a1a3ab;
   --text-color-accent: var(--color-horse-blue);
@@ -92,6 +92,18 @@
   button {
     touch-action: manipulation;
   }
+}
+
+/* Bloc sur fond noir : les jetons sont réécrits localement pour que les composants dedans gardent leurs classes. */
+@utility theme-inverse {
+  --background-color-page: #18181b;
+  --background-color-inverse: var(--color-horse-white);
+  --text-color-primary: var(--color-horse-white);
+  --text-color-secondary: var(--color-horse-white);
+  --text-color-on-inverse: var(--color-horse-black);
+  --border-color-default: #2c2c33;
+  background-color: var(--color-horse-black);
+  color: var(--text-color-primary);
 }
 
 /* Sur grand écran, une section occupe au moins toute la hauteur de l'écran, contenu centré. */

@@ -37,7 +37,7 @@ function RowContent({
 }) {
   return (
     <>
-      <span className="text-sm tabular-nums opacity-50">{String(index + 1).padStart(2, '0')}</span>
+      <span className="text-sm tabular-nums">{String(index + 1).padStart(2, '0')}</span>
       <h3
         className={`text-[clamp(28px,3.2vw,52px)] leading-[1.05] font-normal tracking-[-0.03em] transition-transform duration-[600ms] motion-reduce:transition-none ${ease} ${
           isOn ? '[transform:translateX(16px)]' : ''
@@ -47,11 +47,7 @@ function RowContent({
       </h3>
       <div data-panel className="overflow-hidden" style={isCollapsed ? { height: 0 } : undefined}>
         <div data-panel-inner style={isCollapsed ? { opacity: 0 } : undefined}>
-          <p
-            className={`text-[15px] leading-[1.65] transition-opacity duration-[400ms] ${isOn ? 'opacity-75' : 'opacity-50'}`}
-          >
-            {item.text}
-          </p>
+          <p className="text-[15px] leading-[1.65]">{item.text}</p>
           {item.tags && (
             <ul className="mt-3.5 flex flex-wrap gap-1.5">
               {item.tags.map((tag) => (

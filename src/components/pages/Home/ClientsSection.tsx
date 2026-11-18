@@ -19,7 +19,7 @@ export default function ClientsSection() {
             <li
               key={`${name}-${index}`}
               aria-hidden={index >= clients.names.length}
-              className="px-[clamp(1.5rem,4vw,4rem)] text-[clamp(1.75rem,3.2vw,3rem)] font-semibold tracking-[-0.04em] whitespace-nowrap text-secondary/70"
+              className="px-[clamp(1.5rem,4vw,4rem)] text-[clamp(1.75rem,3.2vw,3rem)] font-semibold tracking-[-0.04em] whitespace-nowrap text-secondary"
             >
               {name}
             </li>
