@@ -14,7 +14,9 @@ export default function HomeHeader() {
           className="whitespace-nowrap transition-opacity duration-200 ease-out hover:opacity-60"
         >
           {site.name}
-          <span aria-hidden="true">.</span>
+          <span aria-hidden="true" className="text-accent">
+            .
+          </span>
         </Link>
         <nav aria-label={home.header.label}>
           <ul className="flex items-center gap-3 md:gap-7">
@@ -27,7 +29,7 @@ export default function HomeHeader() {
                     to={link.to}
                     className={
                       isLast
-                        ? 'inline-flex h-10 items-center rounded-full bg-accent px-4 text-on-accent md:px-5 transition-[scale,background-color] duration-150 ease-studio active:scale-[0.97] hover:bg-accent-hover'
+                        ? 'inline-flex h-10 items-center rounded-full bg-inverse px-4 text-on-inverse md:px-5 transition-[scale,background-color] duration-150 ease-studio active:scale-[0.97] hover:bg-accent'
                         : 'transition-opacity duration-200 ease-out hover:opacity-60'
                     }
                   >

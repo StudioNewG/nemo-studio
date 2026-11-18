@@ -7,7 +7,7 @@ export default function Logo({ tone = 'default' }: { tone?: 'default' | 'inverse
     <span className="flex items-center gap-3 font-heading text-h3 font-medium">
       <span
         aria-hidden="true"
-        className="flex size-9 items-center justify-center rounded-md bg-inverse text-on-inverse"
+        className="flex size-9 items-center justify-center rounded-md bg-accent text-on-accent"
       >
         {site.logoMark}
       </span>{' '}

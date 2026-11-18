@@ -59,10 +59,10 @@ export default function ProcessSection() {
             key={step.name}
             data-step
             style={{ top: `${STICKY_TOP_REM + index * STICKY_STEP_REM}rem` }}
-            className="sticky origin-top rounded-3xl border border-default bg-muted p-7 md:min-h-[16rem] md:p-11"
+            className="group sticky origin-top rounded-3xl border border-default bg-page p-7 md:min-h-[16rem] md:p-11"
           >
             <div className="flex items-start justify-between gap-6">
-              <span className="text-[clamp(3.5rem,7vw,5.5rem)] leading-none font-light tracking-[-0.04em] tabular-nums">
+              <span className="text-[clamp(3.5rem,7vw,5.5rem)] leading-none font-light tracking-[-0.04em] tabular-nums transition-colors duration-300 group-hover:text-accent">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span

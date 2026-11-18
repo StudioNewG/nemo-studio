@@ -3,7 +3,7 @@
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/geist-mono';
 
-/* Thème suisse minimaliste (2026-11-18) : blanc pur, cartes gris clair à bordure fine, encre et ardoise, bleu royal réservé aux actions et aux chiffres clés. */
+/* Palette de l'intro du cheval (2026-11-16) : blanc, noir de la corde, bleu électrique du cheval et ses nuances de lumière. */
 @theme {
   --font-heading: 'Space Grotesk Variable', sans-serif;
   --font-sans: 'Inter Variable', sans-serif;
@@ -11,13 +11,13 @@
   --font-serif: Georgia, 'Times New Roman', serif;
 
   --color-horse-white: #ffffff;
-  --color-horse-black: #111827;
-  --color-horse-blue: #2b44ff;
-  --color-horse-core: #1e3a8a;
+  --color-horse-black: #0b0b0d;
+  --color-horse-blue: #1735f9;
+  --color-horse-core: #0626fb;
   --color-horse-aura: #8fa8ff;
   --color-horse-mist: #eef2ff;
-  --color-horse-grey: #4b5563;
-  --color-horse-grey-light: #f3f4f6;
+  --color-horse-grey: #6b6d75;
+  --color-horse-grey-light: #f1f2f4;
 
   --background-color-page: var(--color-horse-white);
   --background-color-surface: var(--color-horse-white);
@@ -42,7 +42,7 @@
   --text-color-success: #0e7a3e;
   --text-color-error: #c81e1e;
 
-  --border-color-default: #e5e7eb;
+  --border-color-default: #e6e7eb;
   --border-color-strong: #8a8c95;
   --border-color-accent: var(--color-horse-blue);
   --border-color-error: #c81e1e;
@@ -55,7 +55,7 @@
   --radius-lg: 12px;
   --radius-xl: 16px;
 
-  --shadow-card: 0 1px 2px 0 rgb(17 24 39 / 0.05);
+  --shadow-card: 0 20px 48px 0 #1735f929;
 
   --text-display: 4rem;
   --text-display--line-height: 4.25rem;
@@ -162,7 +162,7 @@
   font-weight: 650;
 }
 
-/* Le bandeau des logos, qui boucle sans fin. */
+/* Le défilé des logos clients, qui boucle sans fin. */
 @keyframes marquee {
   to {
     translate: -50% 0;

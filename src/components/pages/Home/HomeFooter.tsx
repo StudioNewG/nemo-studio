@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 const copy = home.contact
 
 const pillClass =
-  'group inline-flex h-12 cursor-pointer items-center gap-4 rounded-full border border-default pr-9 pl-6 font-mono text-[13px] uppercase tracking-[0.08em] [transition:border-color_300ms_ease-out,color_300ms_ease-out,scale_150ms_var(--ease-studio)] hover:border-accent hover:text-accent active:scale-[0.97]'
+  'group inline-flex h-12 cursor-pointer items-center gap-4 rounded-full border border-primary/30 pr-9 pl-6 font-mono text-[13px] uppercase tracking-[0.08em] [transition:border-color_300ms_ease-out,scale_150ms_var(--ease-studio)] hover:border-primary active:scale-[0.97]'
 // La flèche s'allonge vers la droite au survol, vite à l'aller, plus doucement au retour.
 const arrowClass =
   'size-4 origin-left transition-[scale] duration-[800ms] ease-noth-out group-hover:scale-x-[1.45] group-hover:duration-[400ms] group-hover:ease-noth'

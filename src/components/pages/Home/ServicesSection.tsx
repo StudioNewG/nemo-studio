@@ -16,7 +16,7 @@ export default function ServicesSection() {
       <div className="grid gap-6 md:grid-cols-2 md:items-end">
         <h2 id="services-title" className="flex items-center gap-4 type-section">
           <RevealWords as="p" text={services.title} />
-          <span aria-hidden="true" className="size-3 rounded-full bg-inverse md:size-4" />
+          <span aria-hidden="true" className="size-3 rounded-full bg-accent md:size-4" />
         </h2>
         <p className="type-caption text-secondary">{services.intro}</p>
       </div>

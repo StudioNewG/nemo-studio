@@ -48,16 +48,12 @@ export default function FooterWordmark() {
       {letters.map((letter, index) => {
         const isDot = index === lastIndex
         return (
-          <span
-            key={index}
-            className="inline-block"
-            onPointerEnter={(event) => bounce(event.currentTarget)}
-          >
+          <span key={index} className="inline-block" onPointerEnter={(event) => bounce(event.currentTarget)}>
             <span
               className={cn(
                 'inline-block motion-reduce:translate-y-0 motion-reduce:scale-100',
                 isDot
-                  ? 'origin-center transition-[scale] duration-[600ms] ease-noth-back'
+                  ? 'origin-center text-accent transition-[scale] duration-[600ms] ease-noth-back'
                   : 'transition-[translate] duration-[1200ms] ease-noth',
                 isInView ? 'translate-y-0 scale-100' : isDot ? 'scale-0' : 'translate-y-[120%]',
               )}
