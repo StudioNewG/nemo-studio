@@ -1,5 +1,5 @@
-import jobCover from '@/assets/nemo-job-connexion.webp'
 import jobDashboardCover from '@/assets/nemo-job-tableau-de-bord.webp'
+import newayCover from '@/assets/neway-tableau-de-bord.webp'
 import oliveCover from '@/assets/olive-chicken-accueil.webp'
 
 import RevealWords from '@/components/pages/Home/RevealWords'
@@ -8,7 +8,7 @@ import { home } from '@/data/home'
 
 const { projects } = home
 
-const covers = { olive: oliveCover, job: jobCover, jobDashboard: jobDashboardCover }
+const covers = { olive: oliveCover, jobDashboard: jobDashboardCover, neway: newayCover }
 
 const items = projects.items.map((project) => ({
   title: project.name,
