@@ -69,15 +69,27 @@ export const home = {
     items: [
       {
         name: 'Olive Chicken',
+        client: 'Restaurant',
+        year: '2026',
         cover: 'olive',
         alt: 'Page d’accueil du site Olive Chicken, « Le poulet frit coréen comme à Séoul ! » sur fond vert',
         text: 'Un site à l’image du restaurant, en trois langues, avec la carte, l’accès et la commande en livraison.',
       },
       {
         name: 'Nemo Job',
+        client: 'Application IA',
+        year: '2026',
         cover: 'job',
         alt: 'Écran de connexion de l’application Nemo Job',
         text: 'Une application qui compare chaque offre d’emploi au CV et l’adapte avec l’IA.',
+      },
+      {
+        name: 'Nemo Job, suivi',
+        client: 'Application IA',
+        year: '2026',
+        cover: 'jobDashboard',
+        alt: 'Tableau de bord de Nemo Job, nouvelles offres du jour, meilleure correspondance et liste des offres',
+        text: 'Les offres du jour triées par score, avec le CV adapté à chaque annonce.',
       },
     ],
   },
