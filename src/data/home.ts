@@ -58,7 +58,7 @@ export const home = {
     lines: ['Nous imaginons.', 'Nous concevons.', 'Nous développons.'],
     text: 'Un studio indépendant qui pense et code des sites, des applications web et mobiles, et des outils d’intelligence artificielle. Du premier croquis à la mise en ligne.',
     nowLabel: 'En ce moment.',
-    now: 'Nemo Job, une application qui repère les offres d’emploi, les compare au CV et l’adapte avec l’IA.',
+    now: 'Postulo, une application qui repère les offres d’emploi, les compare au CV et l’adapte avec l’IA.',
   },
   projects: {
     title: 'Réalisations',
@@ -73,12 +73,12 @@ export const home = {
         text: 'Un site à l’image du restaurant, en trois langues, avec la carte, l’accès et la commande en livraison.',
       },
       {
-        name: 'Nemo Job',
+        name: 'Postulo',
         href: 'https://nemo-job.vercel.app',
         client: 'Application IA',
         year: '2026',
-        cover: 'jobDashboard',
-        alt: 'Tableau de bord de Nemo Job, nouvelles offres du jour, meilleure correspondance et liste des offres',
+        cover: 'postulo',
+        alt: 'Tableau de bord de Postulo, nouvelles offres du jour, meilleure correspondance et liste des offres',
         text: 'Les offres du jour triées par score, avec le CV adapté à chaque annonce.',
       },
       {
