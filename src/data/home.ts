@@ -13,21 +13,11 @@ export const home = {
     lines: ['Un seul projet', 'à la fois.'],
     accent: 'Le vôtre.',
   },
-  // Logos et témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers clients.
   clients: {
     title: 'Ils nous font confiance',
-    placeholderLabel: 'Exemple',
-    names: [
-      'Maison Lumen',
-      'Café Brume',
-      'Onde',
-      'Atelier Verre',
-      'Nord & Fils',
-      'Pâtisserie Sève',
-      'Kairo',
-      'Les Ateliers Rive',
-    ],
+    names: ['PMU', 'Colorz', 'Liora', 'Bonne Maman', 'Koncile'],
   },
+  // Témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers retours clients.
   testimonials: {
     title: 'Ce qu’ils en disent',
     placeholderLabel: 'Exemple',
