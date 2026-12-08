@@ -29,7 +29,7 @@ export default function ClientsSection() {
         <RevealWords as="h2" id="clients-title" text={clients.title} className="type-section" />
       </div>
       <div className="mt-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
-        <ul className="flex w-max items-center animate-[marquee_80s_linear_infinite] motion-reduce:animate-none hover:[animation-play-state:paused]">
+        <ul className="flex w-max items-center animate-[marquee_80s_linear_infinite] motion-reduce:animate-none">
           {[...track, ...track].map((client, index) => {
             const logo = logos[client.logo]
             const isCopy = index >= clients.items.length
