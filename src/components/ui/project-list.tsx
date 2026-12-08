@@ -133,30 +133,30 @@ export function ProjectList({ items, className }: ProjectListProps) {
                 onPointerEnter={() => setHovered(index)}
                 onFocus={() => setHovered(index)}
                 onBlur={() => setHovered(null)}
-                className={`grid h-full translate-y-[2px] grid-cols-[minmax(0,1fr)_auto_auto] content-center items-center gap-x-6 gap-y-2 uppercase md:grid-cols-[minmax(0,1fr)_24%_8rem_4rem] ${item.href ? 'cursor-pointer' : ''} ${fade}`}
+                className={`grid h-full translate-y-[2px] grid-cols-[minmax(0,1fr)_auto_auto] content-center items-center gap-x-6 gap-y-2 md:grid-cols-[minmax(0,1fr)_24%_8rem_4rem] ${item.href ? 'cursor-pointer' : ''} ${fade}`}
                 style={{ opacity: rowOpacity(index, hovered) }}
               >
                 <Rising
                   isShown={isShown}
-                  className="col-span-3 text-[clamp(1.25rem,1.6vw,1.75rem)] leading-none font-bold md:col-span-1"
+                  className="col-span-3 text-[clamp(1.5rem,2vw,2.25rem)] leading-none font-medium tracking-[-0.035em] md:col-span-1"
                 >
                   {item.title}
                 </Rising>
                 <Rising
                   isShown={isShown}
-                  className="text-[clamp(0.6875rem,0.8vw,0.875rem)] font-medium"
+                  className="text-[clamp(0.875rem,0.95vw,1rem)] font-medium tracking-[-0.015em]"
                 >
                   {item.client}
                 </Rising>
                 <Rising
                   isShown={isShown}
-                  className="text-[clamp(0.6875rem,0.8vw,0.875rem)] md:text-center"
+                  className="text-[clamp(0.875rem,0.95vw,1rem)] tracking-[-0.015em] tabular-nums md:text-center"
                 >
                   {item.year}
                 </Rising>
                 <Rising
                   isShown={isShown}
-                  className="text-[clamp(0.6875rem,0.8vw,0.875rem)] md:text-center"
+                  className="text-[clamp(0.875rem,0.95vw,1rem)] tracking-[-0.015em] tabular-nums md:text-center"
                 >
                   /{String(index + 1).padStart(3, '0')}
                 </Rising>
