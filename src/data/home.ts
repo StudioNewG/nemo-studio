@@ -65,6 +65,7 @@ export const home = {
     items: [
       {
         name: 'Olive Chicken',
+        href: 'https://www.olivechicken.fr',
         client: 'Restaurant',
         year: '2026',
         cover: 'olive',
@@ -73,6 +74,7 @@ export const home = {
       },
       {
         name: 'Nemo Job',
+        href: 'https://nemo-job.vercel.app',
         client: 'Application IA',
         year: '2026',
         cover: 'jobDashboard',
@@ -81,6 +83,7 @@ export const home = {
       },
       {
         name: 'Neway',
+        href: 'https://neway-demo.vercel.app',
         client: 'Logiciel de caisse',
         year: '2026',
         cover: 'neway',

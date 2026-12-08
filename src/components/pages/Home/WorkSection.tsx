@@ -12,6 +12,7 @@ const covers = { olive: oliveCover, jobDashboard: jobDashboardCover, neway: newa
 
 const items = projects.items.map((project) => ({
   title: project.name,
+  href: project.href,
   client: project.client,
   year: project.year,
   media: (

@@ -113,7 +113,11 @@ export function ProjectList({ items, className }: ProjectListProps) {
           ) : null,
         )}
       </div>
-      <ul ref={ref} className="relative z-10 mix-blend-difference" onPointerLeave={() => setHovered(null)}>
+      <ul
+        ref={ref}
+        className="relative z-10 mix-blend-difference"
+        onPointerLeave={() => setHovered(null)}
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1
           const Row = item.href ? 'a' : 'div'
@@ -129,7 +133,9 @@ export function ProjectList({ items, className }: ProjectListProps) {
                 />
               )}
               <Row
-                {...(item.href ? { href: item.href } : {})}
+                {...(item.href
+                  ? { href: item.href, target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
                 onPointerEnter={() => setHovered(index)}
                 onFocus={() => setHovered(index)}
                 onBlur={() => setHovered(null)}
