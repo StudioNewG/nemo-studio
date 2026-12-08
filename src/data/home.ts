@@ -15,7 +15,13 @@ export const home = {
   },
   clients: {
     title: 'Ils nous font confiance',
-    names: ['PMU', 'Colorz', 'Liora', 'Bonne Maman', 'Koncile'],
+    items: [
+      { name: 'PMU', logo: 'pmu' },
+      { name: 'Colorz', logo: 'colorz' },
+      { name: 'Liora', logo: 'liora' },
+      { name: 'Bonne Maman', logo: 'bonneMaman' },
+      { name: 'Koncile', logo: 'koncile' },
+    ],
   },
   // Témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers retours clients.
   testimonials: {
