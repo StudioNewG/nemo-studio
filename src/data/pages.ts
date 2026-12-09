@@ -12,7 +12,6 @@ export const pages = {
       'Textes de l’accueil',
       'Projets présentés',
       'Numéro de téléphone',
-      'Adresse email',
     ],
   },
   legalNotice: {
