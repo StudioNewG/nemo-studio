@@ -17,6 +17,7 @@ export const home = {
     title: 'Notre équipe est passée par',
     items: [
       { name: 'PMU', logo: 'pmu' },
+      { name: 'Ville de Paris', logo: 'villeDeParis' },
       { name: 'Colorz', logo: 'colorz' },
       { name: 'Liora', logo: 'liora' },
       { name: 'Bonne Maman', logo: 'bonneMaman' },

@@ -3,6 +3,7 @@ import colorzLogo from '@/assets/logo-colorz.svg'
 import koncileLogo from '@/assets/logo-koncile.svg'
 import lioraLogo from '@/assets/logo-liora.svg'
 import pmuLogo from '@/assets/logo-pmu.svg'
+import villeDeParisLogo from '@/assets/logo-ville-de-paris.svg'
 
 import RevealWords from '@/components/pages/Home/RevealWords'
 import { home } from '@/data/home'
@@ -15,6 +16,7 @@ const logos = {
   colorz: { src: colorzLogo, width: 94, height: 22, className: 'h-8' },
   liora: { src: lioraLogo, width: 142, height: 43, className: 'h-8' },
   bonneMaman: { src: bonneMamanLogo, width: 364, height: 139, className: 'h-14 brightness-75 contrast-125' },
+  villeDeParis: { src: villeDeParisLogo, width: 167, height: 45, className: 'h-10' },
   koncile: { src: koncileLogo, width: 117, height: 29, className: 'h-8' },
 }
 
