@@ -64,7 +64,7 @@ export const home = {
   services: {
     title: 'Services',
     intro:
-      'Des sites qui donnent envie de vous appeler, et des outils d’IA qui répondent, trient et relancent à votre place.',
+      'Des sites et des applications qui donnent envie de revenir, et des outils d’IA qui répondent, trient et relancent à votre place.',
     items: [
       {
         name: 'Création de site',
@@ -112,12 +112,12 @@ export const home = {
     eyebrow: 'Déroulé',
     title: 'Voici comment ça fonctionne',
     intro:
-      'Site web ou automatisation, chaque projet commence par un échange gratuit et suit les mêmes quatre étapes.',
+      'Site web ou automatisation, chaque projet commence par un premier échange, sans engagement, et suit les mêmes quatre étapes.',
     stepLabel: 'Étape',
     steps: [
       {
         name: 'Consultation initiale',
-        text: 'Gratuit et sans engagement\u00a0: objectifs, périmètre, échéancier et budget.',
+        text: 'Sans engagement. Objectifs, périmètre, échéancier et budget.',
       },
       {
         name: 'Conception et design',
