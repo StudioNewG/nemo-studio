@@ -11,7 +11,6 @@ export const pages = {
       'Domaine de production',
       'Textes de l’accueil',
       'Projets présentés',
-      'Numéro de téléphone',
     ],
   },
   legalNotice: {
