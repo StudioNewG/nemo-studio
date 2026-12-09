@@ -4,7 +4,6 @@ import HomeHeader from '@/components/pages/Home/HomeHeader'
 import ProcessSection from '@/components/pages/Home/ProcessSection'
 import ServicesSection from '@/components/pages/Home/ServicesSection'
 import StatementSection from '@/components/pages/Home/StatementSection'
-import TestimonialsSection from '@/components/pages/Home/TestimonialsSection'
 import WorkSection from '@/components/pages/Home/WorkSection'
 import Seo from '@/components/ui/Seo'
 import { pages } from '@/data/pages'
@@ -31,7 +30,6 @@ export default function HomePage() {
           <WorkSection />
           <ServicesSection />
           <ProcessSection />
-          <TestimonialsSection />
           <HomeFooter />
         </div>
       </main>

@@ -23,37 +23,6 @@ export const home = {
       { name: 'Koncile', logo: 'koncile' },
     ],
   },
-  // Témoignages fictifs, marqués « Exemple » à l'écran, en attendant les premiers retours clients.
-  testimonials: {
-    title: 'Ce qu’ils en disent',
-    placeholderLabel: 'Exemple',
-    items: [
-      {
-        quote:
-          'Pendant trois mois, Nemo Studio n’a travaillé que sur notre site. On avait l’impression d’avoir un développeur dans l’équipe.',
-        name: 'Claire Martin',
-        role: 'Fondatrice, Maison Lumen',
-      },
-      {
-        quote:
-          'La réservation en ligne a remplacé la moitié de nos appels. Le site est rapide, et nos clients le trouvent tout de suite sur Google.',
-        name: 'Karim Benali',
-        role: 'Gérant, Café Brume',
-      },
-      {
-        quote:
-          'Ils ont compris notre métier avant de proposer quoi que ce soit. L’outil d’IA nous fait gagner une heure par jour.',
-        name: 'Sophie Laurent',
-        role: 'Directrice des opérations, Onde',
-      },
-      {
-        quote:
-          'Un interlocuteur unique, des points chaque semaine, et un site livré à la date prévue. Rien de plus à demander.',
-        name: 'Julien Moreau',
-        role: 'Artisan, Atelier Verre',
-      },
-    ],
-  },
   statement: {
     lines: ['Nous imaginons.', 'Nous concevons.', 'Nous développons.'],
     text: 'Un studio indépendant qui pense et code des sites, des applications web et mobiles, et des outils d’intelligence artificielle. Du premier croquis à la mise en ligne.',
