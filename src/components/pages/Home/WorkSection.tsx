@@ -1,6 +1,6 @@
-import postuloCover from '@/assets/postulo-tableau-de-bord.webp'
-import newayCover from '@/assets/neway-tableau-de-bord.webp'
-import oliveCover from '@/assets/olive-chicken-accueil.webp'
+import newayCover from '@/assets/neway-cover.webp'
+import oliveCover from '@/assets/olive-chicken-cover.webp'
+import postuloCover from '@/assets/postulo-cover.webp'
 
 import RevealWords from '@/components/pages/Home/RevealWords'
 import { ProjectList } from '@/components/ui/project-list'

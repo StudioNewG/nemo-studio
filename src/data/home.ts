@@ -39,7 +39,7 @@ export const home = {
         client: 'Restaurant',
         year: '2026',
         cover: 'olive',
-        alt: 'Page d’accueil du site Olive Chicken, « Le poulet frit coréen comme à Séoul ! » sur fond vert',
+        alt: 'Cover du projet Olive Chicken, le site du restaurant sur ordinateur et sur téléphone, sur fond vert',
         text: 'Un site à l’image du restaurant, en trois langues, avec la carte, l’accès et la commande en livraison.',
       },
       {
@@ -48,7 +48,7 @@ export const home = {
         client: 'Application IA',
         year: '2026',
         cover: 'postulo',
-        alt: 'Tableau de bord de Postulo, nouvelles offres du jour, meilleure correspondance et liste des offres',
+        alt: 'Cover du projet Postulo, le tableau de bord des offres d’emploi sur fond corail',
         text: 'Les offres du jour triées par score, avec le CV adapté à chaque annonce.',
       },
       {
@@ -57,7 +57,7 @@ export const home = {
         client: 'Logiciel de caisse',
         year: '2026',
         cover: 'neway',
-        alt: 'Tableau de bord de Neway pour un restaurant, chiffre d’affaires de la semaine, meilleures ventes, moyens de paiement et équipe',
+        alt: 'Cover du projet Neway, le tableau de bord du gérant sur ordinateur et sur téléphone, sur fond bleu',
         text: 'Une caisse pour restaurants qui range le stock, les clôtures et la compta toute seule.',
       },
     ],
