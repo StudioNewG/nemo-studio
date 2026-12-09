@@ -105,7 +105,7 @@ export const home = {
       {
         name: 'Refonte de site',
         text: 'Votre site actuel, plus rapide, plus clair et plus moderne, sans perdre ce qui marche déjà.',
-        tags: ['Audit', 'Design', 'Vitesse'],
+        tags: ['Design', 'Vitesse', 'Contenu'],
       },
       {
         name: 'Agents vocaux IA',
