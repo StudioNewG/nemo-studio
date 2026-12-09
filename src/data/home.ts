@@ -14,7 +14,7 @@ export const home = {
     accent: 'Le vôtre.',
   },
   clients: {
-    title: 'Ils nous font confiance',
+    title: 'Notre équipe est passée par',
     items: [
       { name: 'PMU', logo: 'pmu' },
       { name: 'Colorz', logo: 'colorz' },
