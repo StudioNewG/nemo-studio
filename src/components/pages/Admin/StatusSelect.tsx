@@ -1,4 +1,3 @@
-import StatusDot from '@/components/pages/Admin/StatusDot'
 import {
   Select,
   SelectContent,
@@ -34,15 +33,17 @@ export default function StatusSelect({
       <SelectTrigger
         id={id}
         aria-label={label}
-        className={cn(isCompact ? 'h-7 w-[136px] rounded-full pl-3' : 'w-full')}
+        className={cn(
+          isCompact
+            ? '-ml-2 h-8 w-fit justify-start gap-1 bg-transparent px-2 shadow-none hover:bg-muted hover:shadow-none'
+            : 'w-full',
+        )}
       >
-        <StatusDot status={value} />
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         {statusItems.map((item) => (
           <SelectItem key={item.value} value={item.value}>
-            <StatusDot status={item.value} />
             {item.label}
           </SelectItem>
         ))}

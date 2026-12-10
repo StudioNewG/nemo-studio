@@ -1,20 +1,35 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { XIcon } from 'lucide-react'
 
+import CopyEmailButton from '@/components/pages/Admin/CopyEmailButton'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
+import { Checkbox } from '@/components/ui/checkbox'
 import { prospectsScreen } from '@/data/admin'
 import { prospectKeys, updateProspect } from '@/lib/api/prospects'
+import { cn } from '@/lib/utils'
 import type { Prospect, ProspectStatus } from '@/types/apiContract'
 
 const cellClassName = 'h-14 px-4 align-middle shadow-[0_1px_0_rgb(15_23_42/0.08)]'
-const headClassName = 'h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]'
+const headClassName =
+  'sticky top-0 z-10 h-10 bg-surface px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]'
 const columns = prospectsScreen.columns
 
 export default function ProspectsTable({
   prospects,
+  selectedIds,
+  isScrollable,
   onOpen,
+  onToggle,
+  onToggleAll,
+  onDelete,
 }: {
   prospects: Prospect[]
+  selectedIds: ReadonlySet<string>
+  isScrollable: boolean
   onOpen: (prospect: Prospect) => void
+  onToggle: (id: string) => void
+  onToggleAll: (isSelected: boolean) => void
+  onDelete: (prospect: Prospect) => void
 }) {
   const queryClient = useQueryClient()
   const statusChange = useMutation({
@@ -28,6 +43,8 @@ export default function ProspectsTable({
     onSettled: () => queryClient.invalidateQueries({ queryKey: prospectKeys.all }),
   })
 
+  const selectedOnPage = prospects.filter((prospect) => selectedIds.has(prospect.id)).length
+
   return (
     <>
       {statusChange.isError && (
@@ -35,20 +52,38 @@ export default function ProspectsTable({
           {prospectsScreen.statusFailed}
         </p>
       )}
-      <div className="overflow-x-auto">
+      <div
+        className={cn(
+          'overflow-x-auto',
+          isScrollable && 'max-h-[calc(100dvh-240px)] overflow-y-auto',
+        )}
+      >
         <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
           <colgroup>
-            <col className="w-[36%]" />
+            <col className="w-12" />
+            <col className="w-[34%]" />
             <col className="w-[20%]" />
-            <col className="w-[26%]" />
+            <col className="w-[28%]" />
             <col className="w-[18%]" />
+            <col className="w-14" />
           </colgroup>
           <thead>
             <tr className="text-horse-grey">
+              <th className={cn(headClassName, 'pr-0')}>
+                <Checkbox
+                  aria-label={prospectsScreen.selectAll}
+                  checked={selectedOnPage > 0 && selectedOnPage === prospects.length}
+                  indeterminate={selectedOnPage > 0 && selectedOnPage < prospects.length}
+                  onCheckedChange={(isChecked) => onToggleAll(isChecked)}
+                />
+              </th>
               <th className={headClassName}>{columns.business}</th>
               <th className={headClassName}>{columns.phone}</th>
               <th className={headClassName}>{columns.email}</th>
               <th className={headClassName}>{columns.status}</th>
+              <th className={headClassName}>
+                <span className="sr-only">{prospectsScreen.deleteTooltip}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -56,8 +91,21 @@ export default function ProspectsTable({
               <tr
                 key={prospect.id}
                 onClick={() => onOpen(prospect)}
-                className="cursor-pointer transition-colors hover:bg-[#fcfbfe] [&:last-child>td]:shadow-none"
+                className={cn(
+                  'cursor-pointer transition-colors hover:bg-[#fcfbfe] [&:last-child>td]:shadow-none',
+                  selectedIds.has(prospect.id) && 'bg-accent-soft/40 hover:bg-accent-soft/60',
+                )}
               >
+                <td
+                  className={cn(cellClassName, 'pr-0')}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <Checkbox
+                    aria-label={prospectsScreen.selectOne(prospect.business_name)}
+                    checked={selectedIds.has(prospect.id)}
+                    onCheckedChange={() => onToggle(prospect.id)}
+                  />
+                </td>
                 <td className={cellClassName}>
                   <button
                     type="button"
@@ -66,7 +114,7 @@ export default function ProspectsTable({
                       onOpen(prospect)
                     }}
                     title={prospect.business_name}
-                    className="block max-w-full cursor-pointer truncate text-left font-medium focus-visible:outline-2 focus-visible:outline-accent"
+                    className="block max-w-[75%] cursor-pointer truncate text-left font-medium focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     {prospect.business_name}
                   </button>
@@ -86,14 +134,17 @@ export default function ProspectsTable({
                 </td>
                 <td className={cellClassName}>
                   {prospect.email ? (
-                    <a
-                      href={`mailto:${prospect.email}`}
-                      title={prospect.email}
-                      onClick={(event) => event.stopPropagation()}
-                      className="block truncate hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-                    >
-                      {prospect.email}
-                    </a>
+                    <div className="flex items-center gap-1">
+                      <a
+                        href={`mailto:${prospect.email}`}
+                        title={prospect.email}
+                        onClick={(event) => event.stopPropagation()}
+                        className="max-w-[75%] truncate hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      >
+                        {prospect.email}
+                      </a>
+                      <CopyEmailButton email={prospect.email} />
+                    </div>
                   ) : (
                     <span className="text-horse-grey">{prospectsScreen.noEmail}</span>
                   )}
@@ -106,6 +157,20 @@ export default function ProspectsTable({
                     label={prospectsScreen.statusLabel(prospect.business_name)}
                     onChange={(status) => statusChange.mutate({ id: prospect.id, status })}
                   />
+                </td>
+                <td className={cn(cellClassName, 'pl-0 text-right')}>
+                  <button
+                    type="button"
+                    aria-label={prospectsScreen.deleteOne(prospect.business_name)}
+                    title={prospectsScreen.deleteTooltip}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      onDelete(prospect)
+                    }}
+                    className="inline-flex size-8 cursor-pointer items-center justify-center rounded-md text-horse-grey hover:bg-error-soft hover:text-error focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
+                  >
+                    <XIcon className="size-4" strokeWidth={1.5} />
+                  </button>
                 </td>
               </tr>
             ))}

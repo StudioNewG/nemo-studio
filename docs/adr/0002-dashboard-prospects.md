@@ -20,4 +20,4 @@ Nico et 2 collègues démarchent des commerces. Ils veulent une liste partagée 
 
 ## Révision du 2026-12-10
 
-Nico réduit le dashboard au nom du restaurant, au téléphone, à l'email et à trois statuts (À contacter, Contacté, Client), sans import de fichier. La migration 0003 restreint les statuts. Les autres colonnes restent en base, inutilisées, pour ne pas perdre les fiches déjà importées.
+Nico réduit le dashboard au nom du restaurant, au téléphone, à l'email et à trois statuts (À contacter, Contacté, Client), avec import d'un fichier CSV, suppression (un par un ou par sélection) et un onglet Historique. La migration 0003 restreint les statuts. La migration 0004 crée `prospect_events`, remplie par un déclencheur sur `prospects` (ajout, modification, suppression, avec l'email de l'auteur tiré du jeton), pour que le journal ne dépende pas du navigateur et ne puisse pas être réécrit : l'équipe le lit, personne ne l'écrit directement. Les autres colonnes restent en base, inutilisées, pour ne pas perdre les fiches déjà importées.

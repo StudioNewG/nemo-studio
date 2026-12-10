@@ -41,6 +41,20 @@ export type Prospect = {
 
 export type ProspectInput = Omit<Prospect, 'id' | 'created_at'>
 
+// Table public.prospect_events, remplie par un déclencheur à chaque ajout ou modification.
+
+export type ProspectField = 'business_name' | 'phone' | 'email' | 'status'
+
+export type ProspectEvent = {
+  id: number
+  prospect_id: string | null
+  business_name: string
+  actor_email: string | null
+  action: 'created' | 'updated' | 'deleted'
+  changes: Partial<Record<ProspectField, { from: string | null; to: string | null }>>
+  created_at: string
+}
+
 export type TeamMember = {
   email: string
   first_name: string

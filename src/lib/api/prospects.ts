@@ -1,9 +1,10 @@
 import { supabase } from '@/lib/supabase'
-import type { Prospect, ProspectInput, TeamMember } from '@/types/apiContract'
+import type { Prospect, ProspectEvent, ProspectInput, TeamMember } from '@/types/apiContract'
 
 export const prospectKeys = {
   all: ['prospects'] as const,
   team: ['team-members'] as const,
+  events: ['prospect-events'] as const,
 }
 
 export async function fetchProspects(): Promise<Prospect[]> {
@@ -24,12 +25,27 @@ export async function fetchTeamMembers(): Promise<TeamMember[]> {
   return data
 }
 
-export async function createProspect(input: ProspectInput): Promise<void> {
-  const { error } = await supabase().from('prospects').insert(input)
+export async function createProspects(inputs: ProspectInput[]): Promise<void> {
+  const { error } = await supabase().from('prospects').insert(inputs)
   if (error) throw error
 }
 
 export async function updateProspect(id: string, input: Partial<ProspectInput>): Promise<void> {
   const { error } = await supabase().from('prospects').update(input).eq('id', id)
+  if (error) throw error
+}
+
+export async function fetchProspectEvents(): Promise<ProspectEvent[]> {
+  const { data, error } = await supabase()
+    .from('prospect_events')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(300)
+  if (error) throw error
+  return data as ProspectEvent[]
+}
+
+export async function deleteProspects(ids: string[]): Promise<void> {
+  const { error } = await supabase().from('prospects').delete().in('id', ids)
   if (error) throw error
 }

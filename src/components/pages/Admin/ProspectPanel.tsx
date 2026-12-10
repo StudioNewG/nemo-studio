@@ -15,7 +15,7 @@ import {
   SheetTitle,
 } from '@/components/ui/sheet'
 import { prospectPanel } from '@/data/admin'
-import { createProspect, prospectKeys, updateProspect } from '@/lib/api/prospects'
+import { createProspects, prospectKeys, updateProspect } from '@/lib/api/prospects'
 import {
   prospectFormSchema,
   type ProspectFormInput,
@@ -88,7 +88,7 @@ function ProspectForm({
   })
   const saving = useMutation({
     mutationFn: (values: ProspectFormValues) =>
-      prospect ? updateProspect(prospect.id, values) : createProspect(values),
+      prospect ? updateProspect(prospect.id, values) : createProspects([values]),
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: prospectKeys.all })
       onDone()
