@@ -1,0 +1,19 @@
+# 0002 · Dashboard admin des prospects
+
+Date : 2026-12-10 · Statut : accepté
+
+## Contexte
+
+Nico et 2 collègues démarchent des commerces. Ils veulent une liste partagée de prospects, ajouter un commerce à la main et en importer depuis un fichier. Le site n'avait ni base de données ni connexion.
+
+## Décision
+
+- **Supabase** (choix de Nico, 2026-12-10) pour la base Postgres et la connexion par lien email. Le schéma vit dans `supabase/migrations/`.
+- **Accès.** Seuls les emails de la table `team_members` lisent et écrivent, par des règles RLS. Le navigateur parle à Supabase avec la clé publiable, l'autorisation est vérifiée côté serveur par ces règles. Le lien crée le compte à la première connexion (`shouldCreateUser: true`), ce qui évite d'inviter chaque collègue : un compte hors de `team_members` ne voit rien. Ajouter un collègue revient à ajouter son email dans `team_members`.
+- **Page `/admin`** dans le même repo, prérendue comme une coquille (`noindex`, hors du sitemap, `isPrivate` dans `data/pages.ts`). La session ne se lit qu'après l'hydratation.
+- **Chargement à part.** La route `/admin` est en `lazy`, pour que la vitrine n'embarque ni Supabase ni le dashboard. `main.tsx` charge la route avant de reprendre le HTML.
+
+## Conséquences
+
+- Variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` sur Vercel.
+- Dans Supabase, l'adresse `/admin` du site doit figurer dans les adresses de redirection autorisées.

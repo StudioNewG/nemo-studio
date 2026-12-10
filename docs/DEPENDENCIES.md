@@ -38,3 +38,4 @@ Chaque paquet installé dans ce repo a sa ligne ici, ajoutée avant son installa
 | @upstash/ratelimit                 | prod | Limite de 5 envois par heure et par adresse IP                                          | 03 Contact       | 2026-11-11 |
 | @upstash/redis                     | prod | Stockage du compteur de la limite d'envois                                              | 03 Contact       | 2026-11-11 |
 | motion                             | prod | Animations des scènes des pages d'offre (étapes, réordonnancement, effets 3D au survol) | Scènes animées   | 2026-11-12 |
+| @supabase/supabase-js              | prod | Base des prospects et connexion par lien email du dashboard admin (ADR 0002)            | Dashboard admin  | 2026-12-10 |

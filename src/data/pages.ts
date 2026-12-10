@@ -7,11 +7,7 @@ export const pages = {
     shareImage: '/og/accueil.png',
     description:
       'Nemo Studio imagine, conçoit et développe des sites, des applications web et mobiles et des outils IA. Découvrez nos réalisations.',
-    pendingConfirmations: [
-      'Domaine de production',
-      'Textes de l’accueil',
-      'Projets présentés',
-    ],
+    pendingConfirmations: ['Domaine de production', 'Textes de l’accueil', 'Projets présentés'],
   },
   legalNotice: {
     path: '/mentions-legales',
@@ -26,5 +22,12 @@ export const pages = {
       'Durée de conservation des données',
       'Relecture du texte modèle',
     ],
+  },
+  admin: {
+    path: '/admin',
+    title: 'Prospects · Nemo Studio',
+    description: 'Espace privé de l’équipe Nemo Studio pour suivre les commerces à démarcher.',
+    isPrivate: true,
+    pendingConfirmations: [],
   },
 }

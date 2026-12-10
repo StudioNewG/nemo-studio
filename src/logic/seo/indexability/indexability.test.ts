@@ -14,4 +14,10 @@ describe('isIndexable', () => {
 
     expect(isIndexable(confirmedPage)).toBe(true)
   })
+
+  test('laisse toujours hors des moteurs une page privée', () => {
+    const privatePage = { pendingConfirmations: [], isPrivate: true }
+
+    expect(isIndexable(privatePage)).toBe(false)
+  })
 })

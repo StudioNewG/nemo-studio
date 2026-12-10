@@ -4,6 +4,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test'
 const pages = [
   { path: '/', heading: 'imaginons.' },
   { path: '/mentions-legales', heading: 'Mentions légales' },
+  { path: '/admin', heading: 'Espace prospects' },
 ]
 
 async function rawPage(request: APIRequestContext, path: string) {

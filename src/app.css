@@ -56,6 +56,13 @@
   --radius-xl: 16px;
 
   --shadow-card: 0 20px 48px 0 #261fec29;
+  /* Dashboard admin : contours en anneau et ombres douces sur l'axe vertical (regles-design). */
+  --shadow-ring: 0 0 0 1px rgb(15 23 42 / 0.07);
+  --shadow-raised: 0 0 0 1px rgb(15 23 42 / 0.07), 0 1px 2px rgb(15 23 42 / 0.04);
+  --shadow-overlay:
+    0 0 0 1px rgb(15 23 42 / 0.07), 0 12px 32px -8px rgb(15 23 42 / 0.16),
+    0 4px 8px -4px rgb(15 23 42 / 0.06);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 
   --text-display: 4rem;
   --text-display--line-height: 4.25rem;
