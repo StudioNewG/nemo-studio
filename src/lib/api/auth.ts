@@ -35,18 +35,17 @@ export function serverSessionSnapshot(): SessionState {
   return { status: 'loading' }
 }
 
-export async function sendSignInLink(email: string): Promise<void> {
+export async function signInWithPassword(credentials: {
+  email: string
+  password: string
+}): Promise<void> {
   if (!isSupabaseConfigured) throw new Error('Variables Supabase absentes')
-  const { error } = await supabase().auth.signInWithOtp({
-    email,
-    options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/admin` },
-  })
+  const { error } = await supabase().auth.signInWithPassword(credentials)
   if (error) throw error
 }
 
-// Vu dans les journaux Auth du projet (2026-12-10) : l'email intégré de Supabase plafonne à quelques envois par heure.
-export function isSignInLinkRateLimited(error: unknown): boolean {
-  return isAuthApiError(error) && error.code === 'over_email_send_rate_limit'
+export function isWrongPassword(error: unknown): boolean {
+  return isAuthApiError(error) && error.code === 'invalid_credentials'
 }
 
 export async function signOut(): Promise<void> {

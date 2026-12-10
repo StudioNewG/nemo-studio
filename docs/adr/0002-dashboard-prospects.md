@@ -21,3 +21,7 @@ Nico et 2 collègues démarchent des commerces. Ils veulent une liste partagée 
 ## Révision du 2026-12-10
 
 Nico réduit le dashboard au nom du restaurant, au téléphone, à l'email et à trois statuts (À contacter, Contacté, Client), avec import d'un fichier CSV, suppression (un par un ou par sélection) et un onglet Historique. La migration 0003 restreint les statuts. La migration 0004 crée `prospect_events`, remplie par un déclencheur sur `prospects` (ajout, modification, suppression, avec l'email de l'auteur tiré du jeton), pour que le journal ne dépende pas du navigateur et ne puisse pas être réécrit : l'équipe le lit, personne ne l'écrit directement. Les autres colonnes restent en base, inutilisées, pour ne pas perdre les fiches déjà importées.
+
+## Mise à jour du 2026-12-10, compte partagé
+
+Nico trouve le lien par email trop lourd (Site URL à régler, 2 emails par heure avec l'envoi intégré de Supabase). La connexion passe à email et mot de passe, sur un seul compte partagé par l'équipe, créé à la main dans Supabase et inscrit dans `team_members`. Conséquence assumée : l'onglet Historique affiche l'email de ce compte pour toutes les actions, il ne dit plus qui a fait quoi.

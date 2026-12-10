@@ -1,18 +1,18 @@
 import { AuthApiError } from '@supabase/supabase-js'
 import { describe, expect, test } from 'vitest'
 
-import { isSignInLinkRateLimited } from '@/lib/api/auth'
+import { isWrongPassword } from '@/lib/api/auth'
 
-describe('isSignInLinkRateLimited', () => {
-  test('reconnaît la limite d’envoi d’emails de Supabase', () => {
-    const rateLimitError = new AuthApiError('email rate limit exceeded', 429, 'over_email_send_rate_limit')
+describe('isWrongPassword', () => {
+  test('reconnaît un email ou un mot de passe refusé par Supabase', () => {
+    const invalidCredentialsError = new AuthApiError('Invalid login credentials', 400, 'invalid_credentials')
 
-    expect(isSignInLinkRateLimited(rateLimitError)).toBe(true)
+    expect(isWrongPassword(invalidCredentialsError)).toBe(true)
   })
 
-  test('ne confond pas une autre erreur d’envoi avec la limite', () => {
-    const invalidEmailError = new AuthApiError('Email address is invalid', 400, 'email_address_invalid')
+  test('ne confond pas une autre erreur de connexion avec un mauvais mot de passe', () => {
+    const rateLimitError = new AuthApiError('Request rate limit reached', 429, 'over_request_rate_limit')
 
-    expect(isSignInLinkRateLimited(invalidEmailError)).toBe(false)
+    expect(isWrongPassword(rateLimitError)).toBe(false)
   })
 })
