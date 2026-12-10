@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react'
 
 import { prospectsScreen } from '@/data/admin'
 
+const iconSwap =
+  'absolute size-4 transition-[opacity,scale,filter] duration-200 ease-out-quint motion-reduce:transition-none'
+
 export default function CopyEmailButton({ email }: { email: string }) {
   const [isCopied, setIsCopied] = useState(false)
 
@@ -13,24 +16,37 @@ export default function CopyEmailButton({ email }: { email: string }) {
   }, [isCopied])
 
   return (
-    <button
-      type="button"
-      aria-label={prospectsScreen.copyEmail(email)}
-      title={isCopied ? prospectsScreen.emailCopied : prospectsScreen.copyEmailTooltip}
-      onClick={(event) => {
-        event.stopPropagation()
-        void navigator.clipboard.writeText(email).then(() => setIsCopied(true))
-      }}
-      className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-horse-grey hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
-    >
-      {isCopied ? (
-        <CheckIcon className="size-4 text-accent" strokeWidth={1.5} />
-      ) : (
-        <CopyIcon className="size-4" strokeWidth={1.5} />
-      )}
-      <span className="sr-only" aria-live="polite">
-        {isCopied ? prospectsScreen.emailCopied : ''}
+    <span className="relative flex shrink-0">
+      <button
+        type="button"
+        aria-label={prospectsScreen.copyEmail(email)}
+        title={isCopied ? undefined : prospectsScreen.copyEmailTooltip}
+        onClick={(event) => {
+          event.stopPropagation()
+          void navigator.clipboard.writeText(email).then(() => setIsCopied(true))
+        }}
+        className="relative flex size-6 cursor-pointer items-center justify-center rounded text-horse-grey transition-transform duration-150 ease-out-quint hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
+      >
+        <CopyIcon
+          aria-hidden
+          strokeWidth={1.5}
+          className={`${iconSwap} ${isCopied ? 'scale-50 opacity-0 blur-[2px]' : 'scale-100 opacity-100 blur-0'}`}
+        />
+        <CheckIcon
+          aria-hidden
+          strokeWidth={1.5}
+          className={`${iconSwap} text-accent ${isCopied ? 'scale-100 opacity-100 blur-0' : 'scale-50 opacity-0 blur-[2px]'}`}
+        />
+        <span className="sr-only" aria-live="polite">
+          {isCopied ? prospectsScreen.emailCopied : ''}
+        </span>
+      </button>
+      <span
+        aria-hidden
+        className={`pointer-events-none absolute top-full left-1/2 z-10 mt-1 -translate-x-1/2 origin-top rounded bg-horse-black px-2 py-1 text-xs whitespace-nowrap text-horse-white transition-[opacity,scale] duration-150 ease-out-quint motion-reduce:transition-none ${isCopied ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}
+      >
+        {prospectsScreen.copiedTooltip}
       </span>
-    </button>
+    </span>
   )
 }

@@ -54,6 +54,7 @@ export const prospectsScreen = {
   copyEmail: (email: string) => `Copier ${email}`,
   copyEmailTooltip: 'Copier l’email',
   emailCopied: 'Email copié',
+  copiedTooltip: 'Copié',
   noPhone: 'Aucun téléphone',
   noEmail: 'Aucun email',
   statusFailed: 'Le statut n’a pas pu être changé. Vérifiez votre connexion puis réessayez.',
