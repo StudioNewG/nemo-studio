@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { XIcon } from 'lucide-react'
+import { SearchIcon, XIcon } from 'lucide-react'
 
 import CopyEmailButton from '@/components/pages/Admin/CopyEmailButton'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
 import { Checkbox } from '@/components/ui/checkbox'
 import { prospectsScreen } from '@/data/admin'
 import { prospectKeys, updateProspect } from '@/lib/api/prospects'
+import { googleSearchUrl } from '@/logic/prospects/googleSearch/googleSearch'
 import { cn } from '@/lib/utils'
 import type { Prospect, ProspectStatus } from '@/types/apiContract'
 
@@ -107,17 +108,30 @@ export default function ProspectsTable({
                   />
                 </td>
                 <td className={cellClassName}>
-                  <button
-                    type="button"
-                    onClick={(event) => {
-                      event.stopPropagation()
-                      onOpen(prospect)
-                    }}
-                    title={prospect.business_name}
-                    className="block max-w-[75%] cursor-pointer truncate text-left font-medium focus-visible:outline-2 focus-visible:outline-accent"
-                  >
-                    {prospect.business_name}
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        onOpen(prospect)
+                      }}
+                      title={prospect.business_name}
+                      className="block max-w-[75%] cursor-pointer truncate text-left font-medium focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      {prospect.business_name}
+                    </button>
+                    <a
+                      href={googleSearchUrl(prospect)}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={prospectsScreen.searchOnGoogle(prospect.business_name)}
+                      title={prospectsScreen.searchOnGoogleTooltip}
+                      onClick={(event) => event.stopPropagation()}
+                      className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-horse-grey hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      <SearchIcon className="size-4" strokeWidth={1.5} />
+                    </a>
+                  </div>
                 </td>
                 <td className={cellClassName}>
                   {prospect.phone ? (

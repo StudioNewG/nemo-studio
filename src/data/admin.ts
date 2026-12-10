@@ -51,6 +51,8 @@ export const prospectsScreen = {
   nextPage: 'Page suivante',
   showAll: 'Tout afficher',
   showPages: 'Afficher par pages',
+  searchOnGoogle: (businessName: string) => `Voir ${businessName} sur Google`,
+  searchOnGoogleTooltip: 'Voir sur Google',
   copyEmail: (email: string) => `Copier ${email}`,
   copyEmailTooltip: 'Copier l’email',
   emailCopied: 'Email copié',
