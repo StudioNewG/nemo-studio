@@ -28,7 +28,7 @@ export default function LoginScreen() {
 
   return (
     <main className="flex min-h-dvh items-center justify-center p-4">
-      <div className="flex w-full max-w-[360px] flex-col gap-6 rounded-xl bg-surface p-8 shadow-raised">
+      <div className="flex w-full max-w-[360px] flex-col gap-6 rounded-md bg-surface p-8 shadow-raised">
         <span
           aria-hidden="true"
           className="flex size-8 items-center justify-center rounded-md bg-accent font-medium text-on-accent"

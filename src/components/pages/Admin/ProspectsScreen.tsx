@@ -78,7 +78,7 @@ export default function ProspectsScreen({ email }: { email: string }) {
   if (teamQuery.isSuccess && !currentMember) {
     return (
       <main className="flex min-h-dvh items-center justify-center p-4">
-        <div className="flex w-full max-w-[360px] flex-col gap-4 rounded-xl bg-surface p-8 shadow-raised">
+        <div className="flex w-full max-w-[360px] flex-col gap-4 rounded-md bg-surface p-8 shadow-raised">
           <div className="flex flex-col gap-1">
             <h1 className="text-base leading-6 font-medium">{noAccess.title}</h1>
             <p className="text-horse-grey">{noAccess.description(email)}</p>
@@ -167,7 +167,7 @@ export default function ProspectsScreen({ email }: { email: string }) {
             onSelect={(status) => updateFilters({ ...filters, status })}
           />
 
-          <section className="overflow-hidden rounded-lg bg-surface shadow-ring">
+          <section className="overflow-hidden rounded-md bg-surface shadow-ring">
             <div className="flex flex-wrap gap-2 p-3 shadow-[0_1px_0_rgb(15_23_42/0.08)]">
               <label className="flex h-8 w-full max-w-[360px] items-center gap-2 rounded-md px-3 text-horse-grey shadow-[inset_0_0_0_1px_rgb(15_23_42/0.12)] focus-within:shadow-[inset_0_0_0_1px_var(--color-horse-blue),0_0_0_3px_rgb(38_31_236/0.14)]">
                 <SearchIcon className="size-4 shrink-0" strokeWidth={1.5} />

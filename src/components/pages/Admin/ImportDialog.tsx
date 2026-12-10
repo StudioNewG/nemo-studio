@@ -136,7 +136,7 @@ function ImportFlow({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-lg bg-[#fcfbfe] text-horse-grey shadow-[inset_0_0_0_1px_rgb(15_23_42/0.12)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgb(15_23_42/0.2)] focus-visible:outline-2 focus-visible:outline-accent"
+            className="flex h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-md bg-[#fcfbfe] text-horse-grey shadow-[inset_0_0_0_1px_rgb(15_23_42/0.12)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgb(15_23_42/0.2)] focus-visible:outline-2 focus-visible:outline-accent"
           >
             <UploadIcon className="size-5" strokeWidth={1.5} />
             <span className="font-medium text-primary">{importDialog.pickButton}</span>
@@ -165,7 +165,7 @@ function ImportFlow({
       </DialogHeader>
 
       <div className="flex min-h-0 flex-col gap-5 overflow-y-auto px-6 pt-5 pb-6">
-        <div className="flex items-center gap-3 rounded-lg bg-[#fcfbfe] p-3 shadow-ring">
+        <div className="flex items-center gap-3 rounded-md bg-[#fcfbfe] p-3 shadow-ring">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent">
             <FileSpreadsheetIcon className="size-4" strokeWidth={1.5} />
           </span>
@@ -186,11 +186,11 @@ function ImportFlow({
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg px-4 py-3 shadow-ring">
+          <div className="rounded-md px-4 py-3 shadow-ring">
             <p className="text-xl leading-7 font-medium">{toImport}</p>
             <p className="text-horse-grey">{importDialog.newProspects(toImport)}</p>
           </div>
-          <div className="rounded-lg px-4 py-3 shadow-ring">
+          <div className="rounded-md px-4 py-3 shadow-ring">
             <p className="text-xl leading-7 font-medium">{preview.duplicateCount}</p>
             <p className="text-horse-grey">{importDialog.duplicates}</p>
           </div>
@@ -198,7 +198,7 @@ function ImportFlow({
 
         <div className="flex flex-col gap-2">
           <p className="font-medium">{importDialog.columnsTitle}</p>
-          <div className="overflow-hidden rounded-lg shadow-ring">
+          <div className="overflow-hidden rounded-md shadow-ring">
             <table className="w-full table-fixed border-collapse text-left">
               <colgroup>
                 <col className="w-[32%]" />

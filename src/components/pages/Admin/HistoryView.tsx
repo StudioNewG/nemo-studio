@@ -39,7 +39,7 @@ export default function HistoryView({
         <p className="mt-1 text-horse-grey">{historyScreen.description}</p>
       </div>
 
-      <section className="overflow-hidden rounded-lg bg-surface shadow-ring">
+      <section className="overflow-hidden rounded-md bg-surface shadow-ring">
         {eventsQuery.isError ? (
           <EmptyState
             title={historyScreen.loadFailed}
