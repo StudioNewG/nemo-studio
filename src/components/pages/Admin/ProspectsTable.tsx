@@ -1,69 +1,58 @@
-import OwnerName from '@/components/pages/Admin/OwnerName'
-import StatusBadge from '@/components/pages/Admin/StatusBadge'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+
+import StatusSelect from '@/components/pages/Admin/StatusSelect'
 import { prospectsScreen } from '@/data/admin'
-import { lastContactLabel } from '@/logic/prospects/lastContact/lastContact'
-import type { Prospect } from '@/types/apiContract'
+import { prospectKeys, updateProspect } from '@/lib/api/prospects'
+import type { Prospect, ProspectStatus } from '@/types/apiContract'
 
 const cellClassName = 'h-14 px-4 align-middle shadow-[0_1px_0_rgb(15_23_42/0.08)]'
+const headClassName = 'h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]'
 const columns = prospectsScreen.columns
 
 export default function ProspectsTable({
   prospects,
-  ownerNames,
-  now,
   onOpen,
 }: {
   prospects: Prospect[]
-  ownerNames: Map<string, string>
-  now: Date
   onOpen: (prospect: Prospect) => void
 }) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full min-w-[960px] table-fixed border-collapse text-left">
-        <colgroup>
-          <col className="w-[26%]" />
-          <col className="w-[7%]" />
-          <col className="w-[19%]" />
-          <col className="w-[12%]" />
-          <col className="w-[13%]" />
-          <col className="w-[12%]" />
-          <col className="w-[11%]" />
-        </colgroup>
-        <thead>
-          <tr className="text-horse-grey">
-            <th className="h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.business}
-            </th>
-            <th className="h-10 px-4 text-right whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.score}
-            </th>
-            <th className="h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.contact}
-            </th>
-            <th className="h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.profile}
-            </th>
-            <th className="h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.status}
-            </th>
-            <th className="h-10 px-4 whitespace-nowrap font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.owner}
-            </th>
-            <th className="h-10 px-4 whitespace-nowrap text-right font-normal shadow-[0_1px_0_rgb(15_23_42/0.08)]">
-              {columns.lastContact}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {prospects.map((prospect) => {
-            const ownerName = prospect.owner_email
-              ? ownerNames.get(prospect.owner_email)
-              : undefined
-            const place = [prospect.activity, prospect.city].filter(Boolean).join(', ')
-            const contactDetail = prospect.phone ?? prospect.email
+  const queryClient = useQueryClient()
+  const statusChange = useMutation({
+    mutationFn: ({ id, status }: { id: string; status: ProspectStatus }) =>
+      updateProspect(id, { status }),
+    onMutate: ({ id, status }) => {
+      queryClient.setQueryData<Prospect[]>(prospectKeys.all, (current) =>
+        current?.map((prospect) => (prospect.id === id ? { ...prospect, status } : prospect)),
+      )
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: prospectKeys.all }),
+  })
 
-            return (
+  return (
+    <>
+      {statusChange.isError && (
+        <p role="alert" className="px-4 py-3 text-error shadow-[0_1px_0_rgb(15_23_42/0.08)]">
+          {prospectsScreen.statusFailed}
+        </p>
+      )}
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
+          <colgroup>
+            <col className="w-[36%]" />
+            <col className="w-[20%]" />
+            <col className="w-[26%]" />
+            <col className="w-[18%]" />
+          </colgroup>
+          <thead>
+            <tr className="text-horse-grey">
+              <th className={headClassName}>{columns.business}</th>
+              <th className={headClassName}>{columns.phone}</th>
+              <th className={headClassName}>{columns.email}</th>
+              <th className={headClassName}>{columns.status}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {prospects.map((prospect) => (
               <tr
                 key={prospect.id}
                 onClick={() => onOpen(prospect)}
@@ -81,64 +70,48 @@ export default function ProspectsTable({
                   >
                     {prospect.business_name}
                   </button>
-                  {place && (
-                    <p className="truncate text-horse-grey" title={place}>
-                      {place}
-                    </p>
-                  )}
-                </td>
-                <td
-                  className={`${cellClassName} text-right ${prospect.score === null ? 'text-horse-grey' : ''}`}
-                >
-                  {prospect.score ?? prospectsScreen.noScore}
                 </td>
                 <td className={cellClassName}>
-                  {prospect.contact_name || contactDetail ? (
-                    <>
-                      {prospect.contact_name && (
-                        <p className="truncate" title={prospect.contact_name}>
-                          {prospect.contact_name}
-                        </p>
-                      )}
-                      {contactDetail && (
-                        <p className="truncate text-horse-grey" title={contactDetail}>
-                          {contactDetail}
-                        </p>
-                      )}
-                    </>
+                  {prospect.phone ? (
+                    <a
+                      href={`tel:${prospect.phone.replace(/[^\d+]/g, '')}`}
+                      onClick={(event) => event.stopPropagation()}
+                      className="block truncate whitespace-nowrap hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      {prospect.phone}
+                    </a>
                   ) : (
-                    <span className="text-horse-grey">{prospectsScreen.noContact}</span>
+                    <span className="text-horse-grey">{prospectsScreen.noPhone}</span>
                   )}
                 </td>
                 <td className={cellClassName}>
-                  {prospect.profile ? (
-                    <p className="truncate" title={prospect.profile}>
-                      {prospect.profile}
-                    </p>
+                  {prospect.email ? (
+                    <a
+                      href={`mailto:${prospect.email}`}
+                      title={prospect.email}
+                      onClick={(event) => event.stopPropagation()}
+                      className="block truncate hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                    >
+                      {prospect.email}
+                    </a>
                   ) : (
-                    <span className="text-horse-grey">{prospectsScreen.noProfile}</span>
+                    <span className="text-horse-grey">{prospectsScreen.noEmail}</span>
                   )}
                 </td>
-                <td className={cellClassName}>
-                  <StatusBadge status={prospect.status} />
-                </td>
-                <td className={cellClassName}>
-                  {ownerName ? (
-                    <OwnerName name={ownerName} />
-                  ) : (
-                    <span className="text-horse-grey">{prospectsScreen.ownerNone}</span>
-                  )}
-                </td>
-                <td
-                  className={`${cellClassName} text-right whitespace-nowrap ${prospect.last_contact_at ? '' : 'text-horse-grey'}`}
-                >
-                  {lastContactLabel(prospect.last_contact_at, now)}
+                {/* Le menu de statut ne doit pas ouvrir la fiche du restaurant. */}
+                <td className={cellClassName} onClick={(event) => event.stopPropagation()}>
+                  <StatusSelect
+                    isCompact
+                    value={prospect.status}
+                    label={prospectsScreen.statusLabel(prospect.business_name)}
+                    onChange={(status) => statusChange.mutate({ id: prospect.id, status })}
+                  />
                 </td>
               </tr>
-            )
-          })}
-        </tbody>
-      </table>
-    </div>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   )
 }

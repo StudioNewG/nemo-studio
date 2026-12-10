@@ -17,3 +17,7 @@ Nico et 2 collègues démarchent des commerces. Ils veulent une liste partagée 
 
 - Variables `VITE_SUPABASE_URL` et `VITE_SUPABASE_PUBLISHABLE_KEY` sur Vercel.
 - Dans Supabase, l'adresse `/admin` du site doit figurer dans les adresses de redirection autorisées.
+
+## Révision du 2026-12-10
+
+Nico réduit le dashboard au nom du restaurant, au téléphone, à l'email et à trois statuts (À contacter, Contacté, Client), sans import de fichier. La migration 0003 restreint les statuts. Les autres colonnes restent en base, inutilisées, pour ne pas perdre les fiches déjà importées.

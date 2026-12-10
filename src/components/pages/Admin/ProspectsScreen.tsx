@@ -1,21 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { LogOutIcon, PlusIcon, SearchIcon, UploadIcon } from 'lucide-react'
+import { LogOutIcon, PlusIcon, SearchIcon } from 'lucide-react'
 import { useMemo, useState } from 'react'
 
 import AdminButton from '@/components/pages/Admin/AdminButton'
-import ImportDialog from '@/components/pages/Admin/ImportDialog'
 import OwnerName from '@/components/pages/Admin/OwnerName'
 import ProspectPanel from '@/components/pages/Admin/ProspectPanel'
 import ProspectsTable from '@/components/pages/Admin/ProspectsTable'
 import StatusTabs from '@/components/pages/Admin/StatusTabs'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
-import { importDialog, noAccess, prospectsScreen } from '@/data/admin'
+import { noAccess, prospectsScreen } from '@/data/admin'
 import { site } from '@/data/site'
 import { signOut } from '@/lib/api/auth'
 import { fetchProspects, fetchTeamMembers, prospectKeys } from '@/lib/api/prospects'
@@ -23,7 +15,7 @@ import { filterProspects, type ProspectFilters } from '@/logic/prospects/filter/
 import { statusCounts } from '@/logic/prospects/statusCounts/statusCounts'
 import type { Prospect } from '@/types/apiContract'
 
-const noFilters: ProspectFilters = { status: 'all', ownerEmail: 'all', profile: 'all', query: '' }
+const noFilters: ProspectFilters = { status: 'all', query: '' }
 
 type PanelState = { isOpen: false } | { isOpen: true; prospect: Prospect | undefined }
 
@@ -32,20 +24,9 @@ export default function ProspectsScreen({ email }: { email: string }) {
   const prospectsQuery = useQuery({ queryKey: prospectKeys.all, queryFn: fetchProspects })
   const [filters, setFilters] = useState(noFilters)
   const [panel, setPanel] = useState<PanelState>({ isOpen: false })
-  const [isImportOpen, setIsImportOpen] = useState(false)
-  const [now] = useState(() => new Date())
 
   const teamMembers = useMemo(() => teamQuery.data ?? [], [teamQuery.data])
   const prospects = useMemo(() => prospectsQuery.data ?? [], [prospectsQuery.data])
-  const ownerNames = useMemo(
-    () => new Map(teamMembers.map((member) => [member.email, member.first_name])),
-    [teamMembers],
-  )
-  const profiles = useMemo(
-    () =>
-      [...new Set(prospects.map((prospect) => prospect.profile).filter((p) => p !== null))].sort(),
-    [prospects],
-  )
   const visibleProspects = filterProspects(prospects, filters)
   const currentMember = teamMembers.find((member) => member.email === email.toLowerCase())
 
@@ -65,18 +46,6 @@ export default function ProspectsScreen({ email }: { email: string }) {
       </main>
     )
   }
-
-  const ownerItems = [
-    { value: 'all', label: prospectsScreen.ownerAll },
-    ...teamMembers.map((member) => ({ value: member.email, label: member.first_name })),
-    { value: 'none', label: prospectsScreen.ownerNone },
-  ]
-  const profileItems = [
-    { value: 'all', label: prospectsScreen.profileAll },
-    ...profiles.map((profile) => ({ value: profile, label: profile })),
-  ]
-  const hasFilters =
-    filters.ownerEmail !== 'all' || filters.profile !== 'all' || filters.query !== ''
 
   return (
     <>
@@ -114,19 +83,13 @@ export default function ProspectsScreen({ email }: { email: string }) {
             </h1>
             <p className="mt-1 text-horse-grey">{prospectsScreen.count(prospects.length)}</p>
           </div>
-          <div className="flex gap-2">
-            <AdminButton onClick={() => setIsImportOpen(true)}>
-              <UploadIcon strokeWidth={1.5} />
-              {importDialog.open}
-            </AdminButton>
-            <AdminButton
-              variant="primary"
-              onClick={() => setPanel({ isOpen: true, prospect: undefined })}
-            >
-              <PlusIcon strokeWidth={1.5} />
-              {prospectsScreen.add}
-            </AdminButton>
-          </div>
+          <AdminButton
+            variant="primary"
+            onClick={() => setPanel({ isOpen: true, prospect: undefined })}
+          >
+            <PlusIcon strokeWidth={1.5} />
+            {prospectsScreen.add}
+          </AdminButton>
         </div>
 
         <StatusTabs
@@ -148,42 +111,6 @@ export default function ProspectsScreen({ email }: { email: string }) {
                 className="h-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder"
               />
             </label>
-            <Select
-              items={ownerItems}
-              value={filters.ownerEmail}
-              onValueChange={(ownerEmail) =>
-                setFilters({ ...filters, ownerEmail: ownerEmail ?? 'all' })
-              }
-            >
-              <SelectTrigger className="h-8">
-                <span className="text-horse-grey">{prospectsScreen.ownerFilterLabel}</span>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ownerItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select
-              items={profileItems}
-              value={filters.profile}
-              onValueChange={(profile) => setFilters({ ...filters, profile: profile ?? 'all' })}
-            >
-              <SelectTrigger className="h-8">
-                <span className="text-horse-grey">{prospectsScreen.profileFilterLabel}</span>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {profileItems.map((item) => (
-                  <SelectItem key={item.value} value={item.value}>
-                    {item.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
           </div>
 
           {prospectsQuery.isError ? (
@@ -212,11 +139,9 @@ export default function ProspectsScreen({ email }: { email: string }) {
             <>
               <ProspectsTable
                 prospects={visibleProspects}
-                ownerNames={ownerNames}
-                now={now}
                 onOpen={(prospect) => setPanel({ isOpen: true, prospect })}
               />
-              {(hasFilters || filters.status !== 'all') && (
+              {(filters.query !== '' || filters.status !== 'all') && (
                 <p className="px-4 py-3 text-horse-grey shadow-[0_-1px_0_rgb(15_23_42/0.08)]">
                   {prospectsScreen.shown(visibleProspects.length, prospects.length)}
                 </p>
@@ -226,18 +151,9 @@ export default function ProspectsScreen({ email }: { email: string }) {
         </section>
       </main>
 
-      <ImportDialog
-        isOpen={isImportOpen}
-        existingProspects={prospects}
-        onClose={() => setIsImportOpen(false)}
-      />
-
       <ProspectPanel
         isOpen={panel.isOpen}
         prospect={panel.isOpen ? panel.prospect : undefined}
-        teamMembers={teamMembers}
-        profiles={profiles}
-        currentEmail={email.toLowerCase()}
         onClose={() => setPanel({ isOpen: false })}
       />
     </>

@@ -9,9 +9,8 @@ export const prospectKeys = {
 export async function fetchProspects(): Promise<Prospect[]> {
   const { data, error } = await supabase()
     .from('prospects')
-    .select('*')
-    .order('score', { ascending: false, nullsFirst: false })
-    .order('created_at', { ascending: false })
+    .select('id, business_name, phone, email, status, created_at')
+    .order('business_name')
   if (error) throw error
   return data as Prospect[]
 }
@@ -25,8 +24,8 @@ export async function fetchTeamMembers(): Promise<TeamMember[]> {
   return data
 }
 
-export async function createProspects(inputs: Partial<ProspectInput>[]): Promise<void> {
-  const { error } = await supabase().from('prospects').insert(inputs)
+export async function createProspect(input: ProspectInput): Promise<void> {
+  const { error } = await supabase().from('prospects').insert(input)
   if (error) throw error
 }
 
