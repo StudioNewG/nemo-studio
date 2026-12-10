@@ -38,8 +38,20 @@ export const prospectsScreen = {
     phone: 'Téléphone',
     email: 'Email',
     address: 'Adresse',
+    score: 'Score',
+    assignees: 'Attribué à',
     status: 'Statut',
   },
+  sortByScore: 'Trier par score, du plus haut au plus bas',
+  sortByName: 'Revenir à l’ordre alphabétique',
+  noScore: 'Aucun',
+  noAssignee: 'Personne',
+  assigneesLabel: (businessName: string, names: string[]) =>
+    names.length > 0
+      ? `${businessName}, attribué à ${names.join(', ')}`
+      : `Attribuer ${businessName}`,
+  assigneesFailed:
+    'L’attribution n’a pas pu être changée. Vérifiez votre connexion puis réessayez.',
   statusLabel: (businessName: string) => `Statut de ${businessName}`,
   selectAll: 'Sélectionner les prospects de la page',
   selectOne: (businessName: string) => `Sélectionner ${businessName}`,
@@ -92,13 +104,16 @@ export const prospectPanel = {
     phone: 'Téléphone',
     email: 'Email',
     status: 'Statut',
+    score: 'Score sur 100',
   },
   placeholders: {
     phone: '01 23 45 67 89',
     email: 'contact@restaurant.fr',
+    score: '0 à 100',
   },
   businessNameRequired: 'Entrez le nom du restaurant',
   emailInvalid: 'Entrez une adresse email complète, par exemple contact@restaurant.fr',
+  scoreInvalid: 'Entrez un nombre entier entre 0 et 100',
   cancel: 'Annuler',
   submitAdd: 'Ajouter le prospect',
   submitEdit: 'Enregistrer',

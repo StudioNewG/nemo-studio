@@ -14,6 +14,8 @@ function prospect(overrides: Partial<Prospect>): Prospect {
     web_need: null,
     pitch_reason: null,
     approach: null,
+    score: null,
+    assignee_ids: [],
     created_at: '2026-12-01T10:00:00Z',
     ...overrides,
   }

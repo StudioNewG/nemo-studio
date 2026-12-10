@@ -25,3 +25,7 @@ Nico réduit le dashboard au nom du restaurant, au téléphone, à l'email et à
 ## Mise à jour du 2026-12-10, compte partagé
 
 Nico trouve le lien par email trop lourd (Site URL à régler, 2 emails par heure avec l'envoi intégré de Supabase). La connexion passe à email et mot de passe, sur un seul compte partagé par l'équipe, créé à la main dans Supabase et inscrit dans `team_members`. Conséquence assumée : l'onglet Historique affiche l'email de ce compte pour toutes les actions, il ne dit plus qui a fait quoi.
+
+## Mise à jour du 2026-12-10, attribution et score
+
+Le compte partagé ne dit pas qui s'occupe d'un prospect. La migration 0006 crée `assignees` (nom, couleur), remplie avec Nico et 2 collègues, et `prospect_assignees` qui relie un prospect à une ou plusieurs personnes. Ajouter une personne revient à insérer une ligne dans `assignees`, sans écran de gestion. Le score sur 100 reprend la colonne `score` de la migration 0002, et le tableau se trie par score. L'historique ne journalise ni le score ni les attributions.
