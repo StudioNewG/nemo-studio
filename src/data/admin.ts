@@ -120,16 +120,15 @@ export const historyScreen = {
 
 export const deleteDialog = {
   close: 'Fermer',
-  title: (names: string[]) =>
-    names.length === 1 ? `Supprimer ${names[0]} ?` : `Supprimer ${names.length} prospects ?`,
-  description: (count: number) =>
-    count === 1
-      ? 'Il disparaît de la liste pour toute l’équipe. Cette suppression est définitive, elle reste notée dans l’historique.'
-      : 'Ils disparaissent de la liste pour toute l’équipe. Cette suppression est définitive, elle reste notée dans l’historique.',
+  title: (count: number) =>
+    count === 1 ? 'Supprimer le prospect' : `Supprimer ${count} prospects`,
+  description: (names: string[]) =>
+    names.length === 1
+      ? `Le prospect « ${names[0]} » sera supprimé.`
+      : `Les ${names.length} prospects sélectionnés seront supprimés.`,
   cancel: 'Annuler',
-  submit: (count: number) =>
-    count === 1 ? 'Supprimer le prospect' : `Supprimer les ${count} prospects`,
-  deleting: 'Suppression en cours',
+  submit: 'Supprimer',
+  deleting: 'Suppression',
   failed: 'La suppression a échoué. Vérifiez votre connexion puis réessayez.',
 }
 
