@@ -1,4 +1,4 @@
-import type { Session } from '@supabase/supabase-js'
+import { isAuthApiError, type Session } from '@supabase/supabase-js'
 
 import { isSupabaseConfigured, supabase } from '@/lib/supabase'
 
@@ -42,6 +42,11 @@ export async function sendSignInLink(email: string): Promise<void> {
     options: { shouldCreateUser: true, emailRedirectTo: `${window.location.origin}/admin` },
   })
   if (error) throw error
+}
+
+// Vu dans les journaux Auth du projet (2026-12-10) : l'email intégré de Supabase plafonne à quelques envois par heure.
+export function isSignInLinkRateLimited(error: unknown): boolean {
+  return isAuthApiError(error) && error.code === 'over_email_send_rate_limit'
 }
 
 export async function signOut(): Promise<void> {

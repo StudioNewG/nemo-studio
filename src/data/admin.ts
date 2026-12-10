@@ -14,8 +14,8 @@ export const login = {
   submit: 'Recevoir le lien de connexion',
   sending: 'Envoi du lien de connexion',
   invalidEmail: 'Entrez une adresse email complète, par exemple prenom@exemple.fr',
-  sendFailed:
-    'Le lien n’a pas pu être envoyé. Seules les adresses de l’équipe peuvent se connecter.',
+  sendFailed: 'Le lien n’a pas pu être envoyé. Réessayez dans quelques minutes.',
+  tooManyLinks: 'Trop de liens envoyés en peu de temps. Réessayez dans une heure.',
   sentTitle: 'Vérifiez votre boîte mail',
   sentDescription: (email: string) =>
     `Un lien de connexion vient d’être envoyé à ${email}. Ouvrez-le sur cet appareil.`,

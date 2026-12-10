@@ -7,7 +7,7 @@ import AdminButton from '@/components/pages/Admin/AdminButton'
 import AdminField, { adminInputClassName } from '@/components/pages/Admin/AdminField'
 import { login } from '@/data/admin'
 import { site } from '@/data/site'
-import { sendSignInLink } from '@/lib/api/auth'
+import { isSignInLinkRateLimited, sendSignInLink } from '@/lib/api/auth'
 
 const minimumLoaderMs = 700
 
@@ -97,7 +97,7 @@ export default function LoginScreen() {
             </AdminField>
             {sending.isError && (
               <p role="alert" className="text-error">
-                {login.sendFailed}
+                {isSignInLinkRateLimited(sending.error) ? login.tooManyLinks : login.sendFailed}
               </p>
             )}
             <AdminButton variant="primary" type="submit">
