@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query'
-import { MailCheckIcon } from 'lucide-react'
+import { LoaderCircleIcon, MailCheckIcon } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
 import { z } from 'zod'
 
@@ -9,11 +9,22 @@ import { login } from '@/data/admin'
 import { site } from '@/data/site'
 import { sendSignInLink } from '@/lib/api/auth'
 
+const minimumLoaderMs = 700
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
 export default function LoginScreen() {
   const emailId = useId()
   const [email, setEmail] = useState('')
   const [isEmailInvalid, setIsEmailInvalid] = useState(false)
-  const sending = useMutation({ mutationFn: sendSignInLink })
+  const sending = useMutation({
+    // Supabase répond en quelques dizaines de ms : sans ce délai, le loader ne ferait que clignoter.
+    mutationFn: async (address: string) => {
+      await Promise.all([sendSignInLink(address), wait(minimumLoaderMs)])
+    },
+  })
 
   function submit(event: FormEvent) {
     event.preventDefault()
@@ -35,11 +46,22 @@ export default function LoginScreen() {
         >
           {site.logoMark}
         </span>
-        {sending.isSuccess ? (
+        {sending.isPending ? (
+          <div
+            className="flex min-h-[216px] items-center justify-center gap-2 text-horse-grey"
+            role="status"
+          >
+            <h1 className="sr-only">{login.title}</h1>
+            <LoaderCircleIcon aria-hidden="true" className="size-4 animate-spin" strokeWidth={1.5} />
+            {login.sending}
+          </div>
+        ) : sending.isSuccess ? (
           <div className="flex flex-col gap-4" role="status">
-            <MailCheckIcon className="size-5 text-accent" strokeWidth={1.5} />
             <div className="flex flex-col gap-1">
-              <h1 className="text-base leading-6 font-medium">{login.sentTitle}</h1>
+              <h1 className="flex items-center gap-2 text-base leading-6 font-medium">
+                {login.sentTitle}
+                <MailCheckIcon aria-hidden="true" className="size-4 text-accent" strokeWidth={1.5} />
+              </h1>
               <p className="text-horse-grey">{login.sentDescription(sending.variables)}</p>
             </div>
             <AdminButton
@@ -78,8 +100,8 @@ export default function LoginScreen() {
                 {login.sendFailed}
               </p>
             )}
-            <AdminButton variant="primary" type="submit" aria-busy={sending.isPending}>
-              {sending.isPending ? login.sending : login.submit}
+            <AdminButton variant="primary" type="submit">
+              {login.submit}
             </AdminButton>
           </form>
         )}

@@ -12,7 +12,7 @@ export const login = {
   emailLabel: 'Email',
   emailPlaceholder: 'prenom@exemple.fr',
   submit: 'Recevoir le lien de connexion',
-  sending: 'Envoi en cours',
+  sending: 'Envoi du lien de connexion',
   invalidEmail: 'Entrez une adresse email complète, par exemple prenom@exemple.fr',
   sendFailed:
     'Le lien n’a pas pu être envoyé. Seules les adresses de l’équipe peuvent se connecter.',
