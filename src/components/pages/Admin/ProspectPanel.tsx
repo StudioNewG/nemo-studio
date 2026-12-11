@@ -166,6 +166,8 @@ function ProspectForm({
           )}
         </AdminField>
 
+        {prospect && <ProspectInsights prospect={prospect} />}
+
         {saving.isError && (
           <p role="alert" className="text-error">
             {prospectPanel.saveFailed}
@@ -186,5 +188,23 @@ function ProspectForm({
         </AdminButton>
       </SheetFooter>
     </form>
+  )
+}
+
+const insightKeys = ['web_need', 'pitch_reason', 'approach'] as const
+
+function ProspectInsights({ prospect }: { prospect: Prospect }) {
+  const insights = insightKeys.filter((key) => prospect[key])
+  if (insights.length === 0) return null
+
+  return (
+    <dl className="mt-2 flex flex-col gap-4 rounded-md bg-muted p-4">
+      {insights.map((key) => (
+        <div key={key} className="flex flex-col gap-1">
+          <dt className="text-horse-grey">{prospectPanel.insights[key]}</dt>
+          <dd className="text-primary">{prospect[key]}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

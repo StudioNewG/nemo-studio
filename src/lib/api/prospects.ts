@@ -10,7 +10,7 @@ export const prospectKeys = {
 export async function fetchProspects(): Promise<Prospect[]> {
   const { data, error } = await supabase()
     .from('prospects')
-    .select('id, business_name, phone, email, status, address, created_at')
+    .select('id, business_name, phone, email, status, address, web_need, pitch_reason, approach, created_at')
     .order('business_name')
   if (error) throw error
   return data as Prospect[]

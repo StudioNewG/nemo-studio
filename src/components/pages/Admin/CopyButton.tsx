@@ -6,7 +6,17 @@ import { prospectsScreen } from '@/data/admin'
 const iconSwap =
   'absolute size-4 transition-[opacity,scale,filter] duration-200 ease-out-quint motion-reduce:transition-none'
 
-export default function CopyEmailButton({ email }: { email: string }) {
+export default function CopyButton({
+  value,
+  label,
+  tooltip,
+  copiedMessage,
+}: {
+  value: string
+  label: string
+  tooltip: string
+  copiedMessage: string
+}) {
   const [isCopied, setIsCopied] = useState(false)
 
   useEffect(() => {
@@ -19,11 +29,11 @@ export default function CopyEmailButton({ email }: { email: string }) {
     <span className="relative flex shrink-0">
       <button
         type="button"
-        aria-label={prospectsScreen.copyEmail(email)}
-        title={isCopied ? undefined : prospectsScreen.copyEmailTooltip}
+        aria-label={label}
+        title={isCopied ? undefined : tooltip}
         onClick={(event) => {
           event.stopPropagation()
-          void navigator.clipboard.writeText(email).then(() => setIsCopied(true))
+          void navigator.clipboard.writeText(value).then(() => setIsCopied(true))
         }}
         className="relative flex size-6 cursor-pointer items-center justify-center rounded text-horse-grey transition-transform duration-150 ease-out-quint hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
       >
@@ -38,7 +48,7 @@ export default function CopyEmailButton({ email }: { email: string }) {
           className={`${iconSwap} text-accent ${isCopied ? 'scale-100 opacity-100 blur-0' : 'scale-50 opacity-0 blur-[2px]'}`}
         />
         <span className="sr-only" aria-live="polite">
-          {isCopied ? prospectsScreen.emailCopied : ''}
+          {isCopied ? copiedMessage : ''}
         </span>
       </button>
       <span

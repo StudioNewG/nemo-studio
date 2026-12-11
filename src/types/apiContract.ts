@@ -37,10 +37,16 @@ export type Prospect = {
   email: string | null
   status: ProspectStatus
   address: string | null
+  web_need: string | null
+  pitch_reason: string | null
+  approach: string | null
   created_at: string
 }
 
-export type ProspectInput = Omit<Prospect, 'id' | 'created_at' | 'address'>
+export type ProspectInput = Omit<
+  Prospect,
+  'id' | 'created_at' | 'address' | 'web_need' | 'pitch_reason' | 'approach'
+>
 
 // Table public.prospect_events, remplie par un déclencheur à chaque ajout ou modification.
 

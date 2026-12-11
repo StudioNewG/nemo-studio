@@ -11,6 +11,9 @@ function prospect(overrides: Partial<Prospect>): Prospect {
     email: null,
     status: 'to_contact',
     address: null,
+    web_need: null,
+    pitch_reason: null,
+    approach: null,
     created_at: '2026-12-01T10:00:00Z',
     ...overrides,
   }

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { SearchIcon, XIcon } from 'lucide-react'
 
-import CopyEmailButton from '@/components/pages/Admin/CopyEmailButton'
+import CopyButton from '@/components/pages/Admin/CopyButton'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
 import { Checkbox } from '@/components/ui/checkbox'
 import { prospectsScreen } from '@/data/admin'
@@ -59,13 +59,14 @@ export default function ProspectsTable({
           isScrollable && 'max-h-[calc(100dvh-240px)] overflow-y-auto',
         )}
       >
-        <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
+        <table className="w-full min-w-[1040px] table-fixed border-collapse text-left">
           <colgroup>
             <col className="w-12" />
-            <col className="w-[34%]" />
-            <col className="w-[20%]" />
-            <col className="w-[28%]" />
-            <col className="w-[18%]" />
+            <col className="w-[24%]" />
+            <col className="w-[14%]" />
+            <col className="w-[22%]" />
+            <col className="w-[24%]" />
+            <col className="w-[16%]" />
             <col className="w-14" />
           </colgroup>
           <thead>
@@ -81,6 +82,7 @@ export default function ProspectsTable({
               <th className={headClassName}>{columns.business}</th>
               <th className={headClassName}>{columns.phone}</th>
               <th className={headClassName}>{columns.email}</th>
+              <th className={headClassName}>{columns.address}</th>
               <th className={headClassName}>{columns.status}</th>
               <th className={headClassName}>
                 <span className="sr-only">{prospectsScreen.deleteTooltip}</span>
@@ -157,10 +159,38 @@ export default function ProspectsTable({
                       >
                         {prospect.email}
                       </a>
-                      <CopyEmailButton email={prospect.email} />
+                      <CopyButton
+                        value={prospect.email}
+                        label={prospectsScreen.copyEmail(prospect.email)}
+                        tooltip={prospectsScreen.copyEmailTooltip}
+                        copiedMessage={prospectsScreen.emailCopied}
+                      />
                     </div>
                   ) : (
                     <span className="text-horse-grey">{prospectsScreen.noEmail}</span>
+                  )}
+                </td>
+                <td className={cellClassName}>
+                  {prospect.address ? (
+                    <div className="flex items-center gap-1">
+                      <span className="group/address relative max-w-[75%] min-w-0">
+                        <span className="block truncate">{prospect.address}</span>
+                        <span
+                          role="tooltip"
+                          className="pointer-events-none absolute top-full left-0 z-20 mt-1 w-max max-w-[360px] rounded bg-surface px-2 py-1 text-xs text-primary opacity-0 shadow-overlay transition-opacity duration-150 ease-out-quint group-hover/address:opacity-100 group-hover/address:delay-300 motion-reduce:transition-none"
+                        >
+                          {prospect.address}
+                        </span>
+                      </span>
+                      <CopyButton
+                        value={prospect.address}
+                        label={prospectsScreen.copyAddress(prospect.address)}
+                        tooltip={prospectsScreen.copyAddressTooltip}
+                        copiedMessage={prospectsScreen.addressCopied}
+                      />
+                    </div>
+                  ) : (
+                    <span className="text-horse-grey">{prospectsScreen.noAddress}</span>
                   )}
                 </td>
                 {/* Le menu de statut ne doit pas ouvrir la fiche du restaurant. */}
