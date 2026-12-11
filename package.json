@@ -7,6 +7,7 @@
     "node": "24.x"
   },
   "scripts": {
+    "setup:env": "node -e \"const fs=require('fs');if(fs.existsSync('.env')){console.log('.env existe déjà, rien n’a changé')}else{fs.copyFileSync('.env.example','.env');console.log('.env créé à partir de .env.example')}\"",
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/prerender.tsx --outDir dist-ssr && node scripts/prerender.ts",
     "preview": "vite preview",

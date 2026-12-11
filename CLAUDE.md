@@ -12,6 +12,7 @@ Site vitrine de l'agence Nemo Studio (création de sites web et automatisation I
 
 ## Commandes
 
+- `pnpm setup:env`, crée `.env` à partir de `.env.example` (sans écraser un `.env` existant), de quoi lancer le dashboard en local
 - `pnpm dev`
 - `pnpm typecheck`
 - `pnpm lint`

@@ -15,7 +15,7 @@ Les règles qui empêchent les failles les plus courantes (OWASP Top 10). Un man
 
 ## Secrets et données sensibles
 
-- Aucun secret dans le code ni dans un fichier commité. Les secrets passent par les variables d'environnement, documentées dans `.env.example` sans valeur réelle.
+- Aucun secret dans le code ni dans un fichier commité. Les secrets passent par les variables d'environnement, documentées dans `.env.example` sans valeur réelle. Seule exception, l'URL et la clé publiable Supabase, publiques par conception (décision de l'utilisateur du 2026-12-11).
 - Aucun mot de passe, token, cookie de session ni donnée personnelle dans un log ou un message d'erreur renvoyé au client.
 - Les erreurs internes (ORM, lib, stack trace) ne sortent jamais telles quelles vers le client. Elles sont ré-emballées en erreur métier avec un code du contrat d'API.
 
