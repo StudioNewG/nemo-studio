@@ -25,6 +25,7 @@ export const noAccess = {
 
 export const prospectsScreen = {
   title: 'Prospects',
+  tableLabel: 'Liste des prospects',
   count: (count: number) =>
     count === 1 ? '1 restaurant dans la liste' : `${count} restaurants dans la liste`,
   add: 'Ajouter un prospect',
@@ -75,6 +76,7 @@ export const prospectsScreen = {
 }
 
 export const prospectPanel = {
+  scrollLabel: 'Fiche du prospect',
   addTitle: 'Ajouter un prospect',
   editTitle: 'Modifier le prospect',
   description: 'Seul le nom du restaurant est obligatoire',
@@ -140,6 +142,7 @@ export const deleteDialog = {
 }
 
 export const importDialog = {
+  scrollLabel: 'Aperçu de l’import',
   open: 'Importer un fichier',
   title: 'Importer des prospects',
   close: 'Fermer',

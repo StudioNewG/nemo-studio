@@ -6,6 +6,7 @@ import { Controller, useForm } from 'react-hook-form'
 import AdminButton from '@/components/pages/Admin/AdminButton'
 import AdminField, { adminInputClassName } from '@/components/pages/Admin/AdminField'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
+import { SlimScrollbar } from '@/components/ui/slim-scrollbar'
 import {
   Sheet,
   SheetContent,
@@ -109,7 +110,11 @@ function ProspectForm({
         <SheetDescription>{prospectPanel.description}</SheetDescription>
       </SheetHeader>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 pt-5 pb-6">
+      <SlimScrollbar
+        label={prospectPanel.scrollLabel}
+        className="min-h-0 flex-1"
+        viewportClassName="flex flex-col gap-4 px-6 pt-5 pb-6"
+      >
         <AdminField
           id={id('business_name')}
           label={fields.business_name}
@@ -173,7 +178,7 @@ function ProspectForm({
             {prospectPanel.saveFailed}
           </p>
         )}
-      </div>
+      </SlimScrollbar>
 
       <SheetFooter>
         <AdminButton variant="ghost" type="button" onClick={onDone}>

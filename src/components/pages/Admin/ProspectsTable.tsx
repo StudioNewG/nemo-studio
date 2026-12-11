@@ -4,6 +4,7 @@ import { MapPinIcon, XIcon } from 'lucide-react'
 import CopyButton from '@/components/pages/Admin/CopyButton'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
 import { Checkbox } from '@/components/ui/checkbox'
+import { SlimScrollbar } from '@/components/ui/slim-scrollbar'
 import { prospectsScreen } from '@/data/admin'
 import { prospectKeys, updateProspect } from '@/lib/api/prospects'
 import { googleMapsUrl } from '@/logic/prospects/googleSearch/googleSearch'
@@ -53,11 +54,9 @@ export default function ProspectsTable({
           {prospectsScreen.statusFailed}
         </p>
       )}
-      <div
-        className={cn(
-          'overflow-x-auto',
-          isScrollable && 'max-h-[calc(100dvh-240px)] overflow-y-auto',
-        )}
+      <SlimScrollbar
+        label={prospectsScreen.tableLabel}
+        viewportClassName={cn('overflow-x-auto', isScrollable && 'max-h-[calc(100dvh-240px)]')}
       >
         <table className="w-full min-w-[1040px] table-fixed border-collapse text-left">
           <colgroup>
@@ -220,7 +219,7 @@ export default function ProspectsTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </SlimScrollbar>
     </>
   )
 }

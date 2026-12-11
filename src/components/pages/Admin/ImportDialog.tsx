@@ -9,6 +9,7 @@ import {
 import { useId, useRef, useState, type ChangeEvent } from 'react'
 
 import AdminButton from '@/components/pages/Admin/AdminButton'
+import { SlimScrollbar } from '@/components/ui/slim-scrollbar'
 import {
   Dialog,
   DialogContent,
@@ -164,7 +165,11 @@ function ImportFlow({
         <DialogDescription>{importDialog.reviewDescription}</DialogDescription>
       </DialogHeader>
 
-      <div className="flex min-h-0 flex-col gap-5 overflow-y-auto px-6 pt-5 pb-6">
+      <SlimScrollbar
+        label={importDialog.scrollLabel}
+        className="flex min-h-0 flex-col"
+        viewportClassName="flex min-h-0 flex-col gap-5 px-6 pt-5 pb-6"
+      >
         <div className="flex items-center gap-3 rounded-md bg-[#fcfbfe] p-3 shadow-ring">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-accent-soft text-accent">
             <FileSpreadsheetIcon className="size-4" strokeWidth={1.5} />
@@ -277,7 +282,7 @@ function ImportFlow({
             {importDialog.failed}
           </p>
         )}
-      </div>
+      </SlimScrollbar>
 
       <DialogFooter>
         <AdminButton variant="ghost" onClick={onDone}>
