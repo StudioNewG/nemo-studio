@@ -53,7 +53,9 @@ export function SlimScrollbar({
         baseSize = fullSize
         thumb.style.height = `${fullSize}px`
       }
-      thumb.style.opacity = isVisible ? '1' : '0'
+      // Un cadre passé en overflow-y hidden ne défile pas, même si une infobulle déborde de quelques pixels.
+      const canScroll = getComputedStyle(viewport).overflowY !== 'hidden'
+      thumb.style.opacity = isVisible && canScroll ? '1' : '0'
       thumb.style.transformOrigin = atBottom ? 'bottom' : 'top'
       const squashed = baseSize ? size / baseSize : 1
       const top = atBottom ? offset + size - baseSize : offset

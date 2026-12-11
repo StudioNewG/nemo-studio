@@ -56,7 +56,7 @@ export default function HistoryView({
             onAction={onShowProspects}
           />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             <table className="w-full min-w-[720px] table-fixed border-collapse text-left">
               <colgroup>
                 <col className="w-[16%]" />

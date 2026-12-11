@@ -2,6 +2,7 @@ import type { ImportField } from '@/logic/prospects/importRows/importRows'
 import type { ProspectStatus } from '@/types/apiContract'
 
 export const adminPage = {
+  scrollLabel: 'Espace prospects',
   loading: 'Chargement',
 }
 

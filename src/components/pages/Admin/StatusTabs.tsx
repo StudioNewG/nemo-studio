@@ -19,7 +19,7 @@ export default function StatusTabs({
   ]
 
   return (
-    <div className="-mx-1 flex gap-1 overflow-x-auto px-1 py-1">
+    <div className="-mx-1 flex gap-1 overflow-x-auto px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       {tabs.map(({ value, label }) => (
         <button
           key={value}

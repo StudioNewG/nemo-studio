@@ -56,7 +56,10 @@ export default function ProspectsTable({
       )}
       <SlimScrollbar
         label={prospectsScreen.tableLabel}
-        viewportClassName={cn('overflow-x-auto', isScrollable && 'max-h-[calc(100dvh-240px)]')}
+        viewportClassName={cn(
+          'overflow-x-auto',
+          isScrollable ? 'max-h-[calc(100dvh-240px)]' : 'overflow-y-hidden!',
+        )}
       >
         <table className="w-full min-w-[1040px] table-fixed border-collapse text-left">
           <colgroup>
