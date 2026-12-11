@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 
 import AdminButton from '@/components/pages/Admin/AdminButton'
+import { BusyLabel } from '@/components/ui/busy-label'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { deleteDialog } from '@/data/admin'
 import { deleteProspects, prospectKeys } from '@/lib/api/prospects'
@@ -56,7 +57,7 @@ export default function DeleteDialog({
             aria-busy={deleting.isPending}
             onClick={() => deleting.mutate(prospects.map((prospect) => prospect.id))}
           >
-            {deleting.isPending ? deleteDialog.deleting : deleteDialog.submit}
+            <BusyLabel isBusy={deleting.isPending} idle={deleteDialog.submit} busy={deleteDialog.deleting} />
           </AdminButton>
         </div>
       </DialogContent>
