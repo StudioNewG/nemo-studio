@@ -45,6 +45,8 @@ Les tests de bout en bout se lancent avec `pnpm test:e2e`, qui construit le site
 
 On travaille directement sur `main`, sans branche ni pull request. Chaque push sur `main` est déployé automatiquement par Vercel sur https://studionewg-nemo-studio.vercel.app, en une à deux minutes. Ne poussez donc que du code qui passe les trois vérifications ci-dessus.
 
+Si un commit ajoute une migration dans `supabase/migrations/`, elle doit aussi être appliquée sur la base Supabase, sinon le dashboard en ligne tombe en erreur.
+
 ## Où trouver quoi
 
 - `src/components/pages/Admin/`, les écrans du dashboard

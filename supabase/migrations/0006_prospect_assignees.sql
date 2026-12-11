@@ -27,5 +27,5 @@ create policy "L'équipe retire des attributions" on public.prospect_assignees
 
 insert into public.assignees (name, color) values
   ('Nico', '#261fec'),
-  ('Collègue 1', '#0f8a5f'),
-  ('Collègue 2', '#d9480f');
+  ('Marvin', '#0f8a5f'),
+  ('Kevin', '#d9480f');
