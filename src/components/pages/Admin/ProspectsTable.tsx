@@ -6,7 +6,7 @@ import StatusSelect from '@/components/pages/Admin/StatusSelect'
 import { Checkbox } from '@/components/ui/checkbox'
 import { prospectsScreen } from '@/data/admin'
 import { prospectKeys, updateProspect } from '@/lib/api/prospects'
-import { googleSearchUrl } from '@/logic/prospects/googleSearch/googleSearch'
+import { googleMapsUrl } from '@/logic/prospects/googleSearch/googleSearch'
 import { cn } from '@/lib/utils'
 import type { Prospect, ProspectStatus } from '@/types/apiContract'
 
@@ -121,15 +121,15 @@ export default function ProspectsTable({
                       {prospect.business_name}
                     </button>
                     <a
-                      href={googleSearchUrl(prospect)}
+                      href={googleMapsUrl(prospect)}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={prospectsScreen.searchOnGoogle(prospect.business_name)}
                       title={prospectsScreen.searchOnGoogleTooltip}
                       onClick={(event) => event.stopPropagation()}
-                      className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-horse-grey hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent"
+                      className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-horse-grey transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
                     >
-                      <SearchIcon className="size-4" strokeWidth={1.5} />
+                      <SearchIcon className="size-3.5" strokeWidth={1.5} />
                     </a>
                   </div>
                 </td>

@@ -10,6 +10,7 @@ function prospect(overrides: Partial<Prospect>): Prospect {
     phone: null,
     email: null,
     status: 'to_contact',
+    address: null,
     created_at: '2026-12-01T10:00:00Z',
     ...overrides,
   }

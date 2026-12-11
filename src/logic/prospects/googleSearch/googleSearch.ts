@@ -1,6 +1,11 @@
 import type { Prospect } from '@/types/apiContract'
 
-export function googleSearchUrl({ business_name, phone }: Pick<Prospect, 'business_name' | 'phone'>) {
-  const query = phone ? `${business_name} ${phone}` : business_name
-  return `https://www.google.com/search?${new URLSearchParams({ q: query })}`
+// Le nom seul tombe sur des définitions (« Back to Back ») : on ajoute de quoi viser l'établissement.
+export function googleMapsUrl({
+  business_name,
+  address,
+  phone,
+}: Pick<Prospect, 'business_name' | 'address' | 'phone'>) {
+  const query = `${business_name} ${address ?? phone ?? 'Paris'}`
+  return `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query })}`
 }
