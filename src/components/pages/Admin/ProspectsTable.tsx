@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { SearchIcon, XIcon } from 'lucide-react'
+import { MapPinIcon, XIcon } from 'lucide-react'
 
 import CopyButton from '@/components/pages/Admin/CopyButton'
 import StatusSelect from '@/components/pages/Admin/StatusSelect'
@@ -129,9 +129,9 @@ export default function ProspectsTable({
                       aria-label={prospectsScreen.searchOnGoogle(prospect.business_name)}
                       title={prospectsScreen.searchOnGoogleTooltip}
                       onClick={(event) => event.stopPropagation()}
-                      className="flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-horse-grey transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+                      className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-horse-grey transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
                     >
-                      <SearchIcon className="size-3.5" strokeWidth={1.5} />
+                      <MapPinIcon className="size-4" strokeWidth={1.5} />
                     </a>
                   </div>
                 </td>
@@ -150,7 +150,7 @@ export default function ProspectsTable({
                 </td>
                 <td className={cellClassName}>
                   {prospect.email ? (
-                    <div className="flex items-center gap-1">
+                    <div className="group/copy flex items-center gap-1">
                       <a
                         href={`mailto:${prospect.email}`}
                         title={prospect.email}
@@ -172,7 +172,7 @@ export default function ProspectsTable({
                 </td>
                 <td className={cellClassName}>
                   {prospect.address ? (
-                    <div className="flex items-center gap-1">
+                    <div className="group/copy flex items-center gap-1">
                       <span className="group/address relative max-w-[75%] min-w-0">
                         <span className="block truncate">{prospect.address}</span>
                         <span

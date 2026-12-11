@@ -26,7 +26,9 @@ export default function CopyButton({
   }, [isCopied])
 
   return (
-    <span className="relative flex shrink-0">
+    <span
+      className={`relative flex shrink-0 transition-opacity duration-150 ease-out-quint focus-within:opacity-100 group-hover/copy:opacity-100 motion-reduce:transition-none ${isCopied ? 'opacity-100' : 'opacity-0'}`}
+    >
       <button
         type="button"
         aria-label={label}
@@ -35,7 +37,7 @@ export default function CopyButton({
           event.stopPropagation()
           void navigator.clipboard.writeText(value).then(() => setIsCopied(true))
         }}
-        className="relative flex size-6 cursor-pointer items-center justify-center rounded text-horse-grey transition-transform duration-150 ease-out-quint hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
+        className="relative flex size-6 cursor-pointer items-center justify-center rounded text-horse-grey transition-transform duration-150 ease-out-quint hover:bg-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.97]"
       >
         <CopyIcon
           aria-hidden
