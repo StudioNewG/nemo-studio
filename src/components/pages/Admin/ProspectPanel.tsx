@@ -33,6 +33,7 @@ function formValuesOf(prospect: Prospect | undefined): ProspectFormInput {
     phone: prospect?.phone ?? '',
     email: prospect?.email ?? '',
     status: prospect?.status ?? 'to_contact',
+    score: prospect?.score?.toString() ?? '',
   }
 }
 
@@ -167,6 +168,27 @@ function ProspectForm({
               render={({ field }) => (
                 <StatusSelect id={fieldProps.id} value={field.value} onChange={field.onChange} />
               )}
+            />
+          )}
+        </AdminField>
+
+        <AdminField
+          id={id('score')}
+          label={fields.score}
+          isOptional
+          error={errors.score && prospectPanel.scoreInvalid}
+        >
+          {(fieldProps) => (
+            <input
+              {...fieldProps}
+              {...form.register('score')}
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={100}
+              step={1}
+              placeholder={placeholders.score}
+              className={adminInputClassName}
             />
           )}
         </AdminField>

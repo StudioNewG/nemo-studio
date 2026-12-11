@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils'
 import { fetchProspects, fetchTeamMembers, prospectKeys } from '@/lib/api/prospects'
 import { filterProspects, type ProspectFilters } from '@/logic/prospects/filter/filter'
 import { paginate, type PageChoice } from '@/logic/prospects/pagination/pagination'
+import { sortProspects, type ProspectSort } from '@/logic/prospects/sort/sort'
 import { statusCounts } from '@/logic/prospects/statusCounts/statusCounts'
 import type { Prospect } from '@/types/apiContract'
 
@@ -43,6 +44,7 @@ export default function ProspectsScreen({ email }: { email: string }) {
   const [isImportOpen, setIsImportOpen] = useState(false)
   const [view, setView] = useState<View>('prospects')
   const [pageChoice, setPageChoice] = useState<PageChoice>(1)
+  const [sort, setSort] = useState<ProspectSort>('name')
   const [selectedIds, setSelectedIds] = useState<ReadonlySet<string>>(new Set())
   const [deletion, setDeletion] = useState<{ isOpen: boolean; prospects: Prospect[] }>({
     isOpen: false,
@@ -69,7 +71,7 @@ export default function ProspectsScreen({ email }: { email: string }) {
     [teamMembers],
   )
   const prospects = useMemo(() => prospectsQuery.data ?? [], [prospectsQuery.data])
-  const visibleProspects = filterProspects(prospects, filters)
+  const visibleProspects = sortProspects(filterProspects(prospects, filters), sort)
   const page = paginate(visibleProspects, pageChoice)
   const selectedProspects = prospects.filter((prospect) => selectedIds.has(prospect.id))
   const currentMember = teamMembers.find((member) => member.email === email.toLowerCase())
@@ -231,6 +233,11 @@ export default function ProspectsScreen({ email }: { email: string }) {
                   prospects={page.items}
                   selectedIds={selectedIds}
                   isScrollable={pageChoice === 'all'}
+                  sort={sort}
+                  onSortChange={(next) => {
+                    setSort(next)
+                    if (pageChoice !== 'all') setPageChoice(1)
+                  }}
                   onOpen={(prospect) => setPanel({ isOpen: true, prospect })}
                   onToggle={(id) => toggleSelection([id], !selectedIds.has(id))}
                   onToggleAll={(isSelected) =>

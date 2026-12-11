@@ -64,6 +64,7 @@ export function buildImport(
       phone: null,
       email: null,
       status: 'to_contact',
+      score: null,
     }
     mapping.forEach((field, column) => {
       const value = row[column]?.trim() ?? ''

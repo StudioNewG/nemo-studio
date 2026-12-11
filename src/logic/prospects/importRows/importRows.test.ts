@@ -30,6 +30,7 @@ describe('buildImport', () => {
         phone: '01 42 78 31 70',
         email: 'bonjour@songheng.fr',
         status: 'contacted',
+        score: null,
       },
     ])
   })

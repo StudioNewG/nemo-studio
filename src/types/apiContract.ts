@@ -26,8 +26,6 @@ export type ContactErrorCode =
 
 export type ContactErrorResponse = { error: ContactErrorCode }
 
-// Table public.prospects de Supabase (supabase/migrations). Le dashboard n'en lit que ces colonnes.
-
 export type ProspectStatus = 'to_contact' | 'contacted' | 'client'
 
 export type Prospect = {
@@ -40,13 +38,21 @@ export type Prospect = {
   web_need: string | null
   pitch_reason: string | null
   approach: string | null
+  score: number | null
+  assignee_ids: string[]
   created_at: string
 }
 
 export type ProspectInput = Omit<
   Prospect,
-  'id' | 'created_at' | 'address' | 'web_need' | 'pitch_reason' | 'approach'
+  'id' | 'created_at' | 'address' | 'web_need' | 'pitch_reason' | 'approach' | 'assignee_ids'
 >
+
+export type Assignee = {
+  id: string
+  name: string
+  color: string
+}
 
 // Table public.prospect_events, remplie par un déclencheur à chaque ajout ou modification.
 
