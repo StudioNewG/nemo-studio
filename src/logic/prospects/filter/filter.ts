@@ -1,8 +1,10 @@
+import { arrondissementOf } from '@/logic/prospects/arrondissement/arrondissement'
 import type { Prospect, ProspectStatus } from '@/types/apiContract'
 
 export type ProspectFilters = {
   status: ProspectStatus | 'all'
   query: string
+  arrondissement: number | 'all'
 }
 
 export function normalizeForSearch(text: string): string {
@@ -29,6 +31,8 @@ export function filterProspects(
   return prospects.filter(
     (prospect) =>
       (filters.status === 'all' || prospect.status === filters.status) &&
+      (filters.arrondissement === 'all' ||
+        arrondissementOf(prospect.address) === filters.arrondissement) &&
       matchesQuery(prospect, query),
   )
 }

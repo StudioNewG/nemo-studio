@@ -115,7 +115,31 @@ export default function ProspectsTable({
               <th className={headClassName}>{columns.business}</th>
               <th className={headClassName}>{columns.phone}</th>
               <th className={headClassName}>{columns.email}</th>
-              <th className={headClassName}>{columns.address}</th>
+              <th
+                className={headClassName}
+                aria-sort={sort === 'arrondissement' ? 'ascending' : undefined}
+              >
+                <button
+                  type="button"
+                  title={
+                    sort === 'arrondissement'
+                      ? prospectsScreen.sortByName
+                      : prospectsScreen.sortByArrondissement
+                  }
+                  onClick={() =>
+                    onSortChange(sort === 'arrondissement' ? 'name' : 'arrondissement')
+                  }
+                  className={cn(
+                    '-ml-2 flex h-8 cursor-pointer items-center gap-1 rounded-md px-2 hover:bg-muted focus-visible:outline-2 focus-visible:outline-accent',
+                    sort === 'arrondissement' && 'font-medium text-primary',
+                  )}
+                >
+                  {columns.address}
+                  {sort === 'arrondissement' && (
+                    <ArrowDownIcon className="size-3.5" strokeWidth={1.5} />
+                  )}
+                </button>
+              </th>
               <th className={headClassName} aria-sort={sort === 'score' ? 'descending' : undefined}>
                 <button
                   type="button"

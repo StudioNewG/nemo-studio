@@ -19,18 +19,34 @@ import OwnerName from '@/components/pages/Admin/OwnerName'
 import ProspectPanel from '@/components/pages/Admin/ProspectPanel'
 import ProspectsTable from '@/components/pages/Admin/ProspectsTable'
 import StatusTabs from '@/components/pages/Admin/StatusTabs'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { adminNav, importDialog, noAccess, prospectsScreen } from '@/data/admin'
 import { site } from '@/data/site'
 import { signOut } from '@/lib/api/auth'
 import { cn } from '@/lib/utils'
 import { fetchProspects, fetchTeamMembers, prospectKeys } from '@/lib/api/prospects'
+import { arrondissementCounts } from '@/logic/prospects/arrondissement/arrondissement'
 import { filterProspects, type ProspectFilters } from '@/logic/prospects/filter/filter'
 import { paginate, type PageChoice } from '@/logic/prospects/pagination/pagination'
 import { sortProspects, type ProspectSort } from '@/logic/prospects/sort/sort'
 import { statusCounts } from '@/logic/prospects/statusCounts/statusCounts'
 import type { Prospect } from '@/types/apiContract'
 
-const noFilters: ProspectFilters = { status: 'all', query: '' }
+const noFilters: ProspectFilters = { status: 'all', query: '', arrondissement: 'all' }
+
+const arrondissementItems = [
+  { value: 'all' as const, label: prospectsScreen.allArrondissements },
+  ...Array.from({ length: 20 }, (_, index) => ({
+    value: index + 1,
+    label: prospectsScreen.arrondissement(index + 1),
+  })),
+]
 
 type View = 'prospects' | 'history'
 
@@ -73,6 +89,9 @@ export default function ProspectsScreen({ email }: { email: string }) {
   const prospects = useMemo(() => prospectsQuery.data ?? [], [prospectsQuery.data])
   const visibleProspects = sortProspects(filterProspects(prospects, filters), sort)
   const page = paginate(visibleProspects, pageChoice)
+  const countsByArrondissement = arrondissementCounts(
+    filterProspects(prospects, { ...filters, arrondissement: 'all' }),
+  )
   const selectedProspects = prospects.filter((prospect) => selectedIds.has(prospect.id))
   const currentMember = teamMembers.find((member) => member.email === email.toLowerCase())
 
@@ -182,6 +201,28 @@ export default function ProspectsScreen({ email }: { email: string }) {
                   className="h-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder"
                 />
               </label>
+              <Select<number | 'all'>
+                items={arrondissementItems}
+                value={filters.arrondissement}
+                onValueChange={(arrondissement) =>
+                  arrondissement !== null && updateFilters({ ...filters, arrondissement })
+                }
+              >
+                <SelectTrigger
+                  aria-label={prospectsScreen.arrondissementLabel}
+                  className="h-8 w-[200px]"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {arrondissementItems.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                      <span className="text-horse-grey">{countsByArrondissement[item.value]}</span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               {selectedProspects.length > 0 && (
                 <div className="ml-auto flex items-center gap-2">
                   <span className="text-horse-grey">

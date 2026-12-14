@@ -34,6 +34,10 @@ export const prospectsScreen = {
   searchLabel: 'Rechercher',
   searchPlaceholder: 'Rechercher un restaurant, un téléphone, un email',
   allStatuses: 'Tous',
+  arrondissementLabel: 'Arrondissement',
+  allArrondissements: 'Tous les arrondissements',
+  arrondissement: (arrondissement: number) =>
+    arrondissement === 1 ? '1er arrondissement' : `${arrondissement}e arrondissement`,
   columns: {
     business: 'Restaurant',
     phone: 'Téléphone',
@@ -44,6 +48,7 @@ export const prospectsScreen = {
     status: 'Statut',
   },
   sortByScore: 'Trier par score, du plus haut au plus bas',
+  sortByArrondissement: 'Trier par arrondissement, du 1er au 20e',
   sortByName: 'Revenir à l’ordre alphabétique',
   noScore: 'Aucun',
   noAssignee: 'Personne',
@@ -82,7 +87,7 @@ export const prospectsScreen = {
   emptyTitle: 'Aucun prospect pour l’instant',
   emptyDescription: 'Ajoutez le premier restaurant à démarcher.',
   noMatchTitle: 'Aucun prospect ne correspond',
-  noMatchDescription: 'Essayez un autre mot ou un autre statut.',
+  noMatchDescription: 'Essayez un autre mot, un autre statut ou un autre arrondissement.',
   clearFilters: 'Effacer la recherche',
   loadFailed: 'Les prospects n’ont pas pu être chargés.',
   retry: 'Réessayer',

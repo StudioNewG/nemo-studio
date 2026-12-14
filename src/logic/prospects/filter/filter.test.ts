@@ -32,7 +32,7 @@ const marceau = prospect({
   status: 'contacted',
 })
 const prospects = [crispy, marceau]
-const noFilter = { status: 'all', query: '' } as const
+const noFilter = { status: 'all', query: '', arrondissement: 'all' } as const
 
 describe('filterProspects', () => {
   test('garde tout quand aucun filtre n’est posé', () => {
@@ -50,5 +50,15 @@ describe('filterProspects', () => {
   test('trouve un prospect par son téléphone ou son email', () => {
     expect(filterProspects(prospects, { ...noFilter, query: '45 67' })).toEqual([crispy])
     expect(filterProspects(prospects, { ...noFilter, query: 'marceau.fr' })).toEqual([marceau])
+  })
+
+  test('garde les prospects de l’arrondissement choisi', () => {
+    const chabrol = prospect({ business_name: 'Back to Back', address: '26 rue de Chabrol, 75010' })
+    const louvre = prospect({ business_name: 'Bokko', address: '3 rue du Louvre, 75001' })
+    const noAddress = prospect({ business_name: 'Trigo' })
+
+    expect(
+      filterProspects([chabrol, louvre, noAddress], { ...noFilter, arrondissement: 10 }),
+    ).toEqual([chabrol])
   })
 })
